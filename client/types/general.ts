@@ -143,6 +143,8 @@ export interface Tip {
   tipReplies?: TipReply[];
   source?: TipSourceEnum;
   patronLevelName?: string;
+  likesCount?: number;
+  likedByMe?: boolean;
 }
 
 export interface TipTier {
@@ -157,6 +159,8 @@ export interface TipReply {
   message: string;
   createdAt?: string;
   updatedAt?: string;
+  likesCount?: number;
+  likedByMe?: boolean;
 }
 
 export interface TipTierField {

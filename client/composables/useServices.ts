@@ -136,6 +136,20 @@ export const useServices = () => {
     return res.data;
   };
 
+  const toggleTipLike = async (tipId: number) => {
+    const res = await axios.post<{ liked: boolean; likesCount: number }>(
+      `/tip-likes/tips/${tipId}`,
+    );
+    return res.data;
+  };
+
+  const toggleReplyLike = async (replyId: number) => {
+    const res = await axios.post<{ liked: boolean; likesCount: number }>(
+      `/tip-likes/replies/${replyId}`,
+    );
+    return res.data;
+  };
+
   const getMyPage = async () => {
     const res = await axios.get<{ page: StreamerPage }>("/pages");
     return res.data;
@@ -238,6 +252,8 @@ export const useServices = () => {
     getPrice,
     getStreamerPage,
     getTips,
+    toggleTipLike,
+    toggleReplyLike,
     getMyPage,
     updateStreamer,
     forgotPassword,
