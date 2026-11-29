@@ -32,6 +32,7 @@ import { MembershipLevelEntity } from 'src/patrons/membership-level.entity';
 import { PatronMembershipEntity } from 'src/patrons/patron-membership.entity';
 import { PatronContactEntity } from 'src/patrons/patron-contact.entity';
 import { PatronMessageEntity } from 'src/patrons/patron-message.entity';
+import { TipLike } from 'src/tip-likes/tip-like.entity';
 
 @Module({
   imports: [
@@ -74,6 +75,7 @@ import { PatronMessageEntity } from 'src/patrons/patron-message.entity';
           PatronMembershipEntity,
           PatronContactEntity,
           PatronMessageEntity,
+          TipLike,
         ],
         namingStrategy: new SnakeNamingStrategy(),
         migrationsRun: process.env.NODE_ENV === 'production',

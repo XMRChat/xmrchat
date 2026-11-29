@@ -38,6 +38,7 @@ import { TipsBroadcastGateway } from 'src/tips-broadcast/tips-broadcast.gateway'
 import { getErrorMessage } from 'src/shared/utils/errors';
 import { PatronsService } from 'src/patrons/patrons.service';
 import { PatronEntity } from 'src/patrons/patron.entity';
+import { TipLikesService } from 'src/tip-likes/tip-likes.service';
 
 @Injectable()
 export class TipsService {
@@ -57,6 +58,7 @@ export class TipsService {
     private paymentFlowService: PaymentFlowService,
     private tipsBroadcastGateway: TipsBroadcastGateway,
     private patronsService: PatronsService,
+    private tipLikesService: TipLikesService,
     @InjectRepository(Tip) private repo: Repository<Tip>,
   ) {}
 
@@ -65,7 +67,7 @@ export class TipsService {
     return this.repo.findOneBy({ id });
   }
 
-  async getTipsByPageSlug(slug: string, user?: User) {
+  async getTipsByPageSlug(slug: string, user?: User, patron?: PatronEntity) {
     const page = await this.pagesService.findByPath(slug);
 
     if (!page) throw new NotFoundException('Page is not found');
@@ -81,9 +83,10 @@ export class TipsService {
       .orderBy('tip.created_at', 'DESC')
       .getMany();
 
+    await this.tipLikesService.attachLikes(result, patron?.id);
+
     const tips = result.map((tip) => {
       const tier = getTipTier(tip.payment.amount, page.pageTipTiers);
-
       return { ...tip, pageTipTier: tier };
     });
 

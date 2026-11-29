@@ -39,8 +39,17 @@ export class TipsController {
 
   @Get('/page/:slug')
   @IsPublic()
-  async getPageTips(@Param('slug') slug: string, @CurrentUser() user: User) {
-    const { tips, page } = await this.tipsService.getTipsByPageSlug(slug, user);
+  @UseGuards(OptionalPatronAuthGuard)
+  async getPageTips(
+    @Param('slug') slug: string,
+    @CurrentUser() user: User,
+    @CurrentPatron() patron?: PatronEntity,
+  ) {
+    const { tips, page } = await this.tipsService.getTipsByPageSlug(
+      slug,
+      user,
+      patron,
+    );
     const isStreamer = page.userId == user?.id;
     const serialized = serializer(TipDto, tips, {
       groups: isStreamer ? ['streamer'] : [],

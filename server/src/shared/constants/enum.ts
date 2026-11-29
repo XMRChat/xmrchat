@@ -216,3 +216,8 @@ export enum PatronMessageStatus {
   SCHEDULED = 'scheduled',
   SENT = 'sent',
 }
+
+export enum TipLikeTargetType {
+  TIP = 'tip',
+  REPLY = 'reply',
+}

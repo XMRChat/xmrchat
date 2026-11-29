@@ -41,6 +41,12 @@ export class BaseTipDto {
   patronLevelName?: string;
 
   @Expose()
+  likesCount: number;
+
+  @Expose()
+  likedByMe: boolean;
+
+  @Expose()
   @Type(() => PaymentDto)
   payment: PaymentDto;
 

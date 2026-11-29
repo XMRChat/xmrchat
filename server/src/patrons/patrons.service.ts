@@ -196,6 +196,17 @@ export class PatronsService {
     return membership.name || membership.membershipLevel?.name || null;
   }
 
+  async hasActiveMembership(patronId: string, pageId: number) {
+    const membership = await this.membershipRepo.findOne({
+      where: {
+        patron: { id: patronId },
+        page: { id: pageId },
+        status: PatronMembershipStatus.ACTIVE,
+      },
+    });
+    return Boolean(membership);
+  }
+
   async findActiveMembers(page: Page) {
     const memberships = await this.membershipRepo.find({
       where: {

@@ -16,6 +16,7 @@ import { PageRecipientsModule } from 'src/page-recipients/page-recipients.module
 import { PaymentFlowModule } from 'src/payment-flow/payment-flow.module';
 import { TipsBroadcastModule } from 'src/tips-broadcast/tips-broadcast.module';
 import { PatronsModule } from 'src/patrons/patrons.module';
+import { TipLikesModule } from 'src/tip-likes/tip-likes.module';
 
 @Module({
   controllers: [TipsController],
@@ -34,6 +35,7 @@ import { PatronsModule } from 'src/patrons/patrons.module';
     PaymentFlowModule,
     TipsBroadcastModule,
     PatronsModule,
+    TipLikesModule,
   ],
   exports: [TipsService, TipsGateway],
 })
