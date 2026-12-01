@@ -27,7 +27,7 @@ import {
 import { PageRecipientsService } from 'src/page-recipients/page-recipients.service';
 import { PaymentFlowService } from 'src/payment-flow/payment-flow.service';
 import { User } from 'src/users/user.entity';
-import { ILike, In, LessThanOrEqual, Repository } from 'typeorm';
+import { And, ILike, In, LessThanOrEqual, MoreThan, Repository } from 'typeorm';
 import { CreateMembershipDto } from './dtos/create-membership.dto';
 import { CreateMembershipLevelDto } from './dtos/create-membership-level.dto';
 import { CreatePatronMessageDto } from './dtos/create-patron-message.dto';
@@ -148,6 +148,39 @@ export class PatronsService {
     if (result.affected) {
       this.logger.log(`Expired ${result.affected} patron memberships.`);
     }
+  }
+
+  // Enqueues a 1-day-before-expiry reminder for active memberships in the window.
+  @Cron(CronExpression.EVERY_5_MINUTES)
+  async scheduleExpiryReminders() {
+    const now = new Date();
+
+    const MS_PER_DAY = 24 * 60 * 60 * 1000;
+    const endDate = new Date(now.getTime() + 1 * MS_PER_DAY);
+    const memberships = await this.membershipRepo.find({
+      where: {
+        status: PatronMembershipStatus.ACTIVE,
+        expiryReminderSent: false,
+        durationEnd: And(MoreThan(now), LessThanOrEqual(endDate)),
+      },
+    });
+
+    if (!memberships.length) return;
+
+    await this.patronMessagesQueue.addBulk(
+      memberships.map((membership) => ({
+        name: 'send-expiry-reminder',
+        data: {
+          membershipId: membership.id,
+          durationEnd: membership.durationEnd.toISOString(),
+        },
+        opts: {
+          jobId: `patron-expiry-reminder-${membership.id}-${membership.durationEnd.getTime()}`,
+        },
+      })),
+    );
+
+    this.logger.log(`Scheduled ${memberships.length} patron expiry reminders.`);
   }
 
   async findExpiredMemberships(user: User) {
@@ -755,6 +788,7 @@ export class PatronsService {
       membership.durationStart = now;
     }
     membership.durationEnd = durationEnd;
+    membership.expiryReminderSent = false;
 
     await this.membershipRepo.save(membership);
 

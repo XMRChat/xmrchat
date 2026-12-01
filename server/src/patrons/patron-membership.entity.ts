@@ -57,6 +57,9 @@ export class PatronMembershipEntity {
   @Column({ type: 'timestamptz' })
   durationEnd: Date;
 
+  @Column({ type: 'boolean', default: false })
+  expiryReminderSent: boolean;
+
   @OneToMany(() => Payment, (p: Payment) => p.membership)
   payments: Payment[];
 
