@@ -1,12 +1,15 @@
 <script setup lang="ts">
+import { ConfirmModal } from "#components";
 import type { MembershipLevel } from "~/types";
 
 const { t } = useI18n();
 const { toCreateStreamerMembershipLevel, toEditStreamerMembershipLevel } =
   useRouteLocation();
 const { axios } = useApp();
+const modal = useModal();
+const toast = useToast();
 
-const { data, pending } = useLazyAsyncData(
+const { data, pending, refresh } = useLazyAsyncData(
   async () => {
     const { data } = await axios.get<{ membershipLevels: MembershipLevel[] }>(
       `/patrons/membership-levels`
@@ -39,6 +42,31 @@ const columns = [
     key: "actions",
   },
 ];
+
+const handleDeleteClick = (id: number) => {
+  modal.open(ConfirmModal, {
+    color: "red",
+    title: "Delete membership level",
+    text: "Are you sure you want to delete this membership level? Existing patrons will keep their membership.",
+    onConfirm: () => handleDelete(id),
+  });
+};
+
+const handleDelete = async (id: number) => {
+  try {
+    await axios.delete(`/patrons/membership-levels/${id}`);
+    toast.add({
+      description: "Membership level deleted.",
+      color: "green",
+    });
+    await refresh();
+  } catch (error) {
+    toast.add({
+      description: getErrorMessage(error),
+      color: "red",
+    });
+  }
+};
 </script>
 
 <template>
@@ -79,7 +107,11 @@ const columns = [
           >
             {{ $t("edit") }}
           </UButton>
-          <UButton variant="ghost" color="red">
+          <UButton
+            variant="ghost"
+            color="red"
+            @click="handleDeleteClick(row.id)"
+          >
             {{ $t("delete") }}
           </UButton>
         </div>

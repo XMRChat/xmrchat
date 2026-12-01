@@ -565,6 +565,19 @@ export class PatronsService {
     return this.levelRepo.save(level);
   }
 
+  async deleteMembershipLevel(id: number, user: User) {
+    const level = await this.levelRepo.findOne({ where: { id } });
+    if (!level) throw new NotFoundException('Membership level is not found');
+
+    const ability = await this.casl.createForUser(user);
+    if (!ability.can(Action.Delete, level))
+      throw new UnauthorizedException(
+        'You are not authorized to delete a membership level.',
+      );
+
+    await this.levelRepo.remove(level);
+  }
+
   async createMembershipLevel(dto: CreateMembershipLevelDto, user: User) {
     const page = await this.pagesService.findMyPage(user);
     if (!page) throw new NotFoundException('Page is not found');

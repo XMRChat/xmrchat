@@ -17,7 +17,7 @@ export class StreamerMembershipDto {
 
   @Expose()
   @Type(() => MembershipLevelDto)
-  membershipLevel: MembershipLevelDto;
+  membershipLevel?: MembershipLevelDto;
 
   @Expose()
   durationStart: Date;

@@ -352,7 +352,7 @@ export interface StreamerMembership {
   memberName: string;
   name: string;
   description: string;
-  membershipLevel: MembershipLevel;
+  membershipLevel?: MembershipLevel;
   durationStart: string;
   durationEnd: string;
 }

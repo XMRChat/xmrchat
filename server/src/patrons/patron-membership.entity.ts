@@ -33,11 +33,14 @@ export class PatronMembershipEntity {
   @RelationId((m: PatronMembershipEntity) => m.page)
   pageId: number;
 
-  @ManyToOne(() => MembershipLevelEntity, { nullable: false })
-  membershipLevel: MembershipLevelEntity;
+  @ManyToOne(() => MembershipLevelEntity, {
+    nullable: true,
+    onDelete: 'SET NULL',
+  })
+  membershipLevel?: MembershipLevelEntity;
 
   @RelationId((m: PatronMembershipEntity) => m.membershipLevel)
-  membershipLevelId: number;
+  membershipLevelId?: number;
 
   @Column({ nullable: true })
   name?: string;

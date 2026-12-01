@@ -200,6 +200,15 @@ export class PatronsController {
     return { message: 'Membership level updated.' };
   }
 
+  @Delete('/membership-levels/:id')
+  async deleteMembershipLevel(
+    @Param('id', ParseIntPipe) id: number,
+    @CurrentUser() user: User,
+  ) {
+    await this.patronsService.deleteMembershipLevel(id, user);
+    return { message: 'Membership level deleted.' };
+  }
+
   @Get('/messages')
   @Serialize(PatronMessagesRO)
   async findPatronMessages(@CurrentUser() user: User) {
