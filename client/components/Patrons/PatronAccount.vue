@@ -126,7 +126,6 @@ const handleUpdateContacts = async () => {
                 <div class="flex flex-col items-end gap-1">
                   <UBadge
                     :color="getPatronMembershipStatus(m.status)?.color as any"
-                    variant="subtle"
                   >
                     {{ getPatronMembershipStatus(m.status)?.label || m.status }}
                   </UBadge>

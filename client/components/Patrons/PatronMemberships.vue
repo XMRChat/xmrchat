@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { PatronPageMembership } from "~/types";
+import { PatronMembershipStatus } from "~/types/enums";
 
 defineProps<{
   memberships: PatronPageMembership[];
@@ -9,7 +10,10 @@ const emit = defineEmits<{
   logout: [];
 }>();
 
-const isActive = (m: PatronPageMembership) => m.status === "active";
+const { getPatronMembershipStatus } = useConstants();
+
+const isActive = (m: PatronPageMembership) =>
+  m.status === PatronMembershipStatus.ACTIVE;
 </script>
 
 <template>
@@ -36,8 +40,10 @@ const isActive = (m: PatronPageMembership) => m.status === "active";
         <span class="text-pale">{{ m.name }}</span>
       </div>
       <div class="flex flex-col items-end gap-1">
-        <UBadge :color="isActive(m) ? 'primary' : 'gray'" variant="subtle">
-          {{ isActive(m) ? "Active" : "Inactive" }}
+        <UBadge
+          :color="(getPatronMembershipStatus(m.status)?.color as any) || 'gray'"
+        >
+          {{ getPatronMembershipStatus(m.status)?.label || m.status }}
         </UBadge>
         <span class="text-pale">
           {{ isActive(m) ? "Expires" : "Ended" }}
