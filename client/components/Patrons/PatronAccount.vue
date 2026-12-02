@@ -144,7 +144,7 @@ const handleUpdateContacts = async () => {
       <div>
         <h2 class="text-lg font-medium">Contacts</h2>
         <p class="text-sm text-pale mb-4">
-          How creators can reach you about your memberships.
+          Receive Patron renewal reminder 24 hours before expiration.
         </p>
 
         <div class="">
