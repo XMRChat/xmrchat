@@ -177,9 +177,30 @@ watch(
             <UIcon name="i-heroicons-clock" class="opacity-80" />
           </UTooltip>
         </div>
-        <span :class="['flex pb-1 font-medium ', amountClass]">
-          {{ computedPrice }}
-        </span>
+        <div class="flex items-center justify-between gap-2 pb-1">
+          <span :class="['flex font-medium ', amountClass]">
+            {{ computedPrice }}
+          </span>
+          <div class="flex items-center gap-1">
+            <UButton
+              v-if="item.likesCount || canLike"
+              type="button"
+              variant="ghost"
+              :disabled="!canLike"
+              :padded="false"
+              :class="[
+                'hover:text-primary hover:bg-transparent',
+                item.likedByMe ? 'text-primary' : 'text-default',
+              ]"
+              @click="handleTipLike"
+            >
+              <UIcon :name="likeIcon(item.likedByMe)" size="16" />
+              <span v-if="item.likesCount" class="text-sm">{{
+                item.likesCount
+              }}</span>
+            </UButton>
+          </div>
+        </div>
       </div>
 
       <div :style="messageStyle" v-if="message || item.private">
@@ -188,26 +209,6 @@ watch(
         </p>
         <div v-else v-html="message" />
       </div>
-    </div>
-
-    <div class="mt-1 flex items-center gap-1">
-      <UButton
-        v-if="item.likesCount || canLike"
-        type="button"
-        variant="ghost"
-        :disabled="!canLike"
-        :padded="false"
-        :class="[
-          'hover:text-primary hover:bg-transparent',
-          item.likedByMe ? 'text-primary' : 'text-default',
-        ]"
-        @click="handleTipLike"
-      >
-        <UIcon :name="likeIcon(item.likedByMe)" size="16" />
-        <span v-if="item.likesCount" class="text-sm">{{
-          item.likesCount
-        }}</span>
-      </UButton>
     </div>
 
     <div v-if="reply">
