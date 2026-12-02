@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Delete,
@@ -33,10 +34,7 @@ import {
   MembershipLevelsRO,
 } from './dtos/membership-level.dto';
 import { PatronMembersRO } from './dtos/patron-member.dto';
-import {
-  PatronMessageRO,
-  PatronMessagesRO,
-} from './dtos/patron-message.dto';
+import { PatronMessageRO, PatronMessagesRO } from './dtos/patron-message.dto';
 import {
   PatronPageMembershipsRO,
   StreamerMembershipsRO,
@@ -212,6 +210,7 @@ export class PatronsController {
   @Get('/messages')
   @Serialize(PatronMessagesRO)
   async findPatronMessages(@CurrentUser() user: User) {
+    throw new BadRequestException('Not active yet');
     const messages = await this.patronsService.findPatronMessages(user);
     return { messages };
   }
@@ -222,6 +221,7 @@ export class PatronsController {
     @Body() dto: CreatePatronMessageDto,
     @CurrentUser() user: User,
   ) {
+    throw new BadRequestException('Not active yet');
     const message = await this.patronsService.createPatronMessage(dto, user);
     return { message };
   }
@@ -231,6 +231,7 @@ export class PatronsController {
     @Param('id', ParseIntPipe) id: number,
     @CurrentUser() user: User,
   ) {
+    throw new BadRequestException('Not active yet');
     await this.patronsService.deletePatronMessage(id, user);
     return { message: 'Patron message deleted.' };
   }

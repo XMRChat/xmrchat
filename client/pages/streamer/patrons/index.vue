@@ -7,7 +7,7 @@
     />
     <div class="flex flex-col gap-20">
       <MembershipLevels />
-      <PatronMessages />
+      <!-- <PatronMessages /> -->
       <ActiveMemberships />
       <ExpiredMemberships />
     </div>
