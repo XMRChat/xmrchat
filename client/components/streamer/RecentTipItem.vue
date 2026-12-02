@@ -229,7 +229,7 @@ watch(
             {{ replyPreview.toggleLabel }}
           </UButton>
         </p>
-        <div class="mt-1 flex items-center gap-1">
+        <div class="mt-1 flex items-center justify-end gap-1">
           <UButton
             v-if="reply?.likesCount || canLike"
             type="button"
