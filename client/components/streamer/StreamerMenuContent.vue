@@ -119,6 +119,11 @@ const items = computed(() => {
             to: toStreamerTipGoal(),
           },
           {
+            label: "Patrons",
+            icon: "i-heroicons-star",
+            to: toStreamerPatrons(),
+          },
+          {
             label: "Notifications",
             icon: "i-heroicons-bell",
             to: toStreamerNotificationPreferences(),
@@ -127,11 +132,6 @@ const items = computed(() => {
             label: "SuperDMs",
             icon: "i-heroicons-chat-bubble-left-right",
             to: toStreamerSuperDms(),
-          },
-          {
-            label: "Patrons",
-            icon: "i-heroicons-star",
-            to: toStreamerPatrons(),
           },
           {
             label: "Integrations",
