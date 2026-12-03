@@ -157,11 +157,19 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
             Thank you for being a Patron of {{ pageName }}! You can extend your
             membership or update your Patron name below.
           </p>
-          <p v-else>
-            Become a Patron of {{ pageName }} by choosing a membership level.
-            The name you choose can only be used by you while your membership is
-            active, others are prevented from using it when sending tips.
-          </p>
+          <div v-else>
+            Become a Patron of {{ pageName }}! Choose a membership level and
+            your Patron Name. As a Patron, you'll enjoy:
+
+            <ul class="list-disc list-inside pt-2">
+              <li>
+                Unique name - while your membership is active, only you will be
+                able to send xmrchats with your chosen name
+              </li>
+              <li>Patron xmrchats are marked with a star icon</li>
+              <li>Ability to Like xmrchats</li>
+            </ul>
+          </div>
         </div>
         <PatronContent
           ref="contentRef"

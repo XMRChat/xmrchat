@@ -167,10 +167,7 @@ defineExpose({
         </UFormGroup>
 
         <template v-if="!patronStore.isLoggedIn">
-          <p>
-            Receive messages from {{ pageName }}, welcome message and renewal
-            reminder 24 hours before expiration.
-          </p>
+          <p>Receive renewal reminder 24 hours before expiration.</p>
 
           <UFormGroup
             size="lg"
@@ -225,9 +222,7 @@ defineExpose({
             :loading="state.loading"
             class="flex items-center gap-2 w-fit"
           >
-            {{
-              hasActiveMembership ? "Renew membership" : "Become a Patron"
-            }}
+            {{ hasActiveMembership ? "Renew membership" : "Become a Patron" }}
           </UButton>
           <UButton
             v-if="!patronStore.isLoggedIn"
