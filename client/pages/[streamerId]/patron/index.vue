@@ -169,7 +169,7 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
           :pageName="pageName"
           :membershipLevels="data.membershipLevels"
           :activeMembers="data.activeMembers"
-          :existingName="pageMemberships?.[0]?.name"
+          :existingName="pageMemberships?.[0]?.memberName"
           :hasActiveMembership="hasActiveMembership"
           @done="handlePayment"
           @login="loginModalActive = true"
