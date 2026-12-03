@@ -155,7 +155,7 @@ defineExpose({
       <div class="grid gap-6">
         <UFormGroup
           size="lg"
-          :label="$t('name')"
+          label="Patron name"
           :error="getValidationAttrs('name').error"
           name="name"
           help="Only letters, numbers and spaces. This name will only be usable by you while your membership is active."
