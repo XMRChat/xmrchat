@@ -12,13 +12,13 @@ const toast = useToast();
 const { data, pending, refresh } = useLazyAsyncData(
   async () => {
     const { data } = await axios.get<{ membershipLevels: MembershipLevel[] }>(
-      `/patrons/membership-levels`
+      `/patrons/membership-levels`,
     );
     return data.membershipLevels;
   },
   {
     server: false,
-  }
+  },
 );
 
 const columns = [
@@ -42,6 +42,10 @@ const columns = [
     key: "actions",
   },
 ];
+
+const createDisabled = computed(() => {
+  return (data.value?.length || 0) >= 5;
+});
 
 const handleDeleteClick = (id: number) => {
   modal.open(ConfirmModal, {
@@ -71,11 +75,15 @@ const handleDelete = async (id: number) => {
 
 <template>
   <div>
-    <div class="flex items-center justify-between flex-wrap gap-4">
-      <h2 class="text-lg font-medium mb-4">Membership Levels</h2>
+    <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
+      <h2 class="text-lg font-medium">Membership Levels</h2>
       <div class="flex justify-end">
-        <UButton :to="toCreateStreamerMembershipLevel()">
+        <UButton
+          :to="toCreateStreamerMembershipLevel()"
+          :disabled="createDisabled"
+        >
           Create Membership Level
+          <span v-if="createDisabled">( Max 5 levels )</span>
         </UButton>
       </div>
     </div>
