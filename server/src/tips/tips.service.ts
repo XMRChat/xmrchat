@@ -144,6 +144,12 @@ export class TipsService {
 
     if (!page) throw new NotFoundException('Page is not found.');
 
+    await this.patronsService.assertTipNameAvailable(
+      page,
+      payload.name,
+      patron?.id,
+    );
+
     const xmrUnits = MoneroUtils.xmrToAtomicUnits(payload.amount);
     const configMin = this.configService.get('MIN_TIP_AMOUNT');
 

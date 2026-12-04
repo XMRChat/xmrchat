@@ -329,7 +329,7 @@ const renderInputPadding = computed(
               </UTooltip>
             </div>
 
-            <div v-if="state.errorMessage">
+            <div v-if="state.errorMessage" class="mt-2">
               <UAlert
                 color="red"
                 :description="state.errorMessage"

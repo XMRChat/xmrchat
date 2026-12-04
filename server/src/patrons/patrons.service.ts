@@ -273,12 +273,24 @@ export class PatronsService {
       .filter((c) => c.destination);
   }
 
+  // A tip cannot use an active patron's profile name on this page unless the
+  // tipper is that patron.
+  async assertTipNameAvailable(page: Page, name: string, patronId?: string) {
+    await this.validateMemberName(
+      page,
+      name.trim(),
+      patronId,
+      'This name is reserved by an active Patron.',
+    );
+  }
+
   // A name can not be used if an active member of the page is using it.
   // The patron that already has a membership on this page can keep their name.
   private async validateMemberName(
     page: Page,
     name: string,
     excludePatronId?: string,
+    message = 'This name is already used by an active member.',
   ) {
     const profiles = (
       await this.profileRepo.find({
@@ -294,10 +306,7 @@ export class PatronsService {
         status: PatronMembershipStatus.ACTIVE,
       },
     });
-    if (inUse)
-      throw new BadRequestException(
-        'This name is already used by an active member.',
-      );
+    if (inUse) throw new BadRequestException(message);
   }
 
   // When `existingPatron` is set, reuse that patron (no new recovery key or
