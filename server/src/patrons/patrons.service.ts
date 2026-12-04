@@ -44,6 +44,9 @@ import { PatronsGateway } from './patrons.gateway';
 
 type PatronJwtPayload = { patronId: string; type: 'patron' };
 
+const PATRON_NAME_HOLD_DAYS = 30;
+const DAY_MS = 24 * 60 * 60 * 1000;
+
 @Injectable()
 export class PatronsService {
   private logger = new Logger(PatronsService.name);
@@ -273,40 +276,92 @@ export class PatronsService {
       .filter((c) => c.destination);
   }
 
-  // A tip cannot use an active patron's profile name on this page unless the
-  // tipper is that patron.
+  // A tip cannot use a reserved patron name on this page unless the tipper
+  // is that patron. Active names and names expired within 30 days are reserved.
   async assertTipNameAvailable(page: Page, name: string, patronId?: string) {
     await this.validateMemberName(
       page,
       name.trim(),
       patronId,
-      'This name is reserved by an active Patron.',
+      'This name is reserved by a Patron.',
     );
   }
 
-  // A name can not be used if an active member of the page is using it.
-  // The patron that already has a membership on this page can keep their name.
+  // Names of active members, and of members expired for less than 30 days,
+  // stay reserved. The patron from the token can keep their own name.
+  async findReservedMemberNames(page: Page, excludePatronId?: string) {
+    const since = this.patronNameReserveStart();
+    const memberships = await this.membershipRepo.find({
+      where: [
+        {
+          page: { id: page.id },
+          status: PatronMembershipStatus.ACTIVE,
+        },
+        {
+          page: { id: page.id },
+          status: PatronMembershipStatus.EXPIRED,
+          durationEnd: MoreThan(since),
+        },
+      ],
+    });
+    if (!memberships.length) return [];
+
+    const profiles = await this.profileRepo.find({
+      where: {
+        page: { id: page.id },
+        patron: {
+          id: In(memberships.map((membership) => membership.patronId)),
+        },
+      },
+    });
+
+    return profiles
+      .filter((profile) => profile.patronId !== excludePatronId)
+      .map((profile) => profile.name);
+  }
+
   private async validateMemberName(
     page: Page,
     name: string,
     excludePatronId?: string,
-    message = 'This name is already used by an active member.',
+    message = 'This name is already reserved.',
+  ) {
+    const taken = await this.isMemberNameTaken(page, name, excludePatronId);
+    if (taken) throw new BadRequestException(message);
+  }
+
+  private patronNameReserveStart() {
+    return new Date(Date.now() - PATRON_NAME_HOLD_DAYS * DAY_MS);
+  }
+
+  private async isMemberNameTaken(
+    page: Page,
+    name: string,
+    excludePatronId?: string,
   ) {
     const profiles = (
       await this.profileRepo.find({
         where: { page: { id: page.id }, name: ILike(name) },
       })
     ).filter((p) => p.patronId !== excludePatronId);
-    if (!profiles.length) return;
+    if (!profiles.length) return false;
 
-    const inUse = await this.membershipRepo.exists({
-      where: {
-        page: { id: page.id },
-        patron: { id: In(profiles.map((p) => p.patronId)) },
-        status: PatronMembershipStatus.ACTIVE,
-      },
+    const since = this.patronNameReserveStart();
+    return this.membershipRepo.exists({
+      where: [
+        {
+          page: { id: page.id },
+          patron: { id: In(profiles.map((p) => p.patronId)) },
+          status: PatronMembershipStatus.ACTIVE,
+        },
+        {
+          page: { id: page.id },
+          patron: { id: In(profiles.map((p) => p.patronId)) },
+          status: PatronMembershipStatus.EXPIRED,
+          durationEnd: MoreThan(since),
+        },
+      ],
     });
-    if (inUse) throw new BadRequestException(message);
   }
 
   // When `existingPatron` is set, reuse that patron (no new recovery key or

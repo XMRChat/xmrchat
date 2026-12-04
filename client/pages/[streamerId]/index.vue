@@ -58,6 +58,17 @@ const { data, pending, refresh, error } = await useLazyAsyncData(
   },
 );
 
+const { data: reservedNames } = useLazyAsyncData(
+  `streamer-${streamerId.value}-reserved-names`,
+  async () => {
+    const { data } = await axios.get<{ names: string[] }>(
+      `/patrons/${streamerId.value}/reserved-names`,
+    );
+    return data.names;
+  },
+  { server: false },
+);
+
 const patronMemberName = computed(() => {
   const memberships =
     patronStore.patron?.memberships.filter(
@@ -120,6 +131,7 @@ useStreamerIdSeoMeta(computed(() => data.value?.page));
           :streamerPage="data.page"
           :superDmActive="data.superDmState.active"
           :tipReplySettings="data.tipReplySettings.settings"
+          :memberNames="reservedNames"
           :patronName="patronMemberName"
           @done="handlePayment"
         />

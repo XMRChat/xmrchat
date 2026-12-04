@@ -12,6 +12,7 @@ const props = defineProps<{
   pageName?: string;
   membershipLevels: MembershipLevel[];
   activeMembers: PatronMember[];
+  reservedNames?: string[] | null;
   // Prefill name when the patron already has a membership on this page.
   existingName?: string;
   hasActiveMembership?: boolean;
@@ -24,7 +25,8 @@ const emit = defineEmits<{
 
 const { axios } = useApp();
 const patronStore = usePatronStore();
-const { required, minLength, maxLength, alphanumericSpaces } = useValidations();
+const { required, minLength, maxLength, alphanumericSpaces, notMemberName } =
+  useValidations();
 
 interface State {
   form: PatronFormFields;
@@ -52,6 +54,10 @@ const v = useVuelidate<State["form"]>(
       minLength: minLength(2),
       maxLength: maxLength(40),
       alphanumericSpaces,
+      notMemberName: notMemberName(
+        computed(() => props.reservedNames || []),
+        "This name is already reserved.",
+      ),
     },
     email: { maxLength: maxLength(255) },
     signal: { maxLength: maxLength(255) },
@@ -158,7 +164,7 @@ defineExpose({
           label="Patron name"
           :error="getValidationAttrs('name').error"
           name="name"
-          help="Only letters, numbers and spaces. This name will only be usable by you while your membership is active."
+          help="Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires."
         >
           <UInput
             v-model="state.form.name"

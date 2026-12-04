@@ -55,6 +55,17 @@ const { data, pending, error, refresh } = await useLazyAsyncData(
   },
 );
 
+const { data: reservedNames, refresh: refreshReservedNames } = useLazyAsyncData(
+  `streamer-${streamerId.value}-reserved-names`,
+  async () => {
+    const { data } = await axios.get<{ names: string[] }>(
+      `/patrons/${streamerId.value}/reserved-names`,
+    );
+    return data.names;
+  },
+  { server: false },
+);
+
 const { data: pageMemberships, refresh: refreshPageMemberships } =
   await useLazyAsyncData(
     `streamer-${streamerId.value}-patron-memberships`,
@@ -74,6 +85,7 @@ watch(
   () => patronStore.token,
   () => {
     refreshPageMemberships();
+    refreshReservedNames();
   },
 );
 
@@ -177,6 +189,7 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
           :pageName="pageName"
           :membershipLevels="data.membershipLevels"
           :activeMembers="data.activeMembers"
+          :reservedNames="reservedNames"
           :existingName="pageMemberships?.[0]?.memberName"
           :hasActiveMembership="hasActiveMembership"
           @done="handlePayment"

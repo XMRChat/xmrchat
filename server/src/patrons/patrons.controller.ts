@@ -83,6 +83,23 @@ export class PatronsController {
     return { members };
   }
 
+  @Get('/:pageSlug/reserved-names')
+  @IsPublic()
+  @UseGuards(OptionalPatronAuthGuard)
+  async findReservedNames(
+    @Param('pageSlug') pageSlug: string,
+    @CurrentPatron() patron?: PatronEntity,
+  ) {
+    const page = await this.pagesService.findByPath(pageSlug);
+    if (!page) throw new NotFoundException('Page not found');
+
+    const names = await this.patronsService.findReservedMemberNames(
+      page,
+      patron?.id,
+    );
+    return { names };
+  }
+
   @Get('/:pageSlug/my-memberships')
   @IsPublic()
   @UseGuards(PatronAuthGuard)

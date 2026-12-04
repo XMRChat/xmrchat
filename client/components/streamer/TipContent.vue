@@ -14,11 +14,14 @@ const props = defineProps<{
   streamerPage?: StreamerPage | null;
   superDmActive?: boolean;
   tipReplySettings?: TipReplySettings;
+  memberNames?: string[] | null;
   // Prefill name when a logged in patron has a membership on this page.
   patronName?: string;
 }>();
 
-const { required, minLength, maxLength, minValue } = useValidations();
+const { required, minLength, maxLength, minValue, notMemberName } =
+  useValidations();
+
 const { toSuperDmCreate } = useRouteLocation();
 const { sendTipToStreamer: sendTipToStreamerApi } = useServices();
 const { axios } = useApp();
@@ -79,7 +82,15 @@ const v = useVuelidate<State["form"]>(
       ? minSwapFiatAmount.value
       : minFiatAmount.value;
     return {
-      name: { required, minLength: minLength(2), maxLength: maxLength(40) },
+      name: {
+        required,
+        minLength: minLength(2),
+        maxLength: maxLength(40),
+        nameReserved: notMemberName(
+          computed(() => props.memberNames || []),
+          "This name is reserved by a Patron.",
+        ),
+      },
       amount: {
         required,
         minValue: minValue(
