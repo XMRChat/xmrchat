@@ -24,7 +24,7 @@ export class PatronsGateway
   server: Namespace;
 
   async handleConnection(client: Socket) {
-    const membershipId = client.handshake.query.membershipId;
+    const membershipId = client.handshake.auth.membershipId;
 
     // This is used to trigger the connection recovery
     client.emit('dummyEvent');
