@@ -133,6 +133,13 @@ const handlePaid = () => {
   patronStore.getMe();
 };
 
+const handleNameUpdated = () => {
+  refreshPageMemberships();
+  refreshReservedNames();
+  refresh();
+  patronStore.getMe();
+};
+
 defineOgImage(false);
 useStreamerIdSeoMeta(computed(() => data.value?.page));
 
@@ -194,6 +201,7 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
           :hasActiveMembership="hasActiveMembership"
           @done="handlePayment"
           @login="loginModalActive = true"
+          @nameUpdated="handleNameUpdated"
         />
 
         <PatronLoginModal v-model="loginModalActive" />

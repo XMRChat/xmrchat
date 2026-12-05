@@ -41,6 +41,7 @@ import {
 } from './dtos/streamer-membership.dto';
 import { UpdateMembershipLevelDto } from './dtos/update-membership-level.dto';
 import { UpdatePatronContactsDto } from './dtos/update-patron-contacts.dto';
+import { UpdatePatronPageNameDto } from './dtos/update-patron-page-name.dto';
 import { PatronsService } from './patrons.service';
 
 @Controller('patrons')
@@ -116,6 +117,22 @@ export class PatronsController {
       page,
     );
     return { memberships };
+  }
+
+  @Put('/:pageSlug/name')
+  @IsPublic()
+  @UseGuards(PatronAuthGuard)
+  async updatePageName(
+    @Param('pageSlug') pageSlug: string,
+    @Body() dto: UpdatePatronPageNameDto,
+    @CurrentPatron() currentPatron: PatronEntity,
+  ) {
+    const name = await this.patronsService.updatePageName(
+      currentPatron.id,
+      pageSlug,
+      dto.name,
+    );
+    return { name };
   }
 
   @Post('/:pageSlug/memberships')

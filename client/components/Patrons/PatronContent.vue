@@ -21,6 +21,7 @@ const props = defineProps<{
 const emit = defineEmits<{
   done: [{ created: MembershipCreateResponse; form: PatronFormFields }];
   login: [];
+  nameUpdated: [];
 }>();
 
 const { axios } = useApp();
@@ -46,35 +47,35 @@ const state = reactive<State>({
   errorMessage: undefined,
 });
 
+const reservedNameRule = notMemberName(
+  computed(() => props.reservedNames || []),
+  "This name is already reserved.",
+);
+
 const v = useVuelidate<State["form"]>(
-  {
+  computed(() => ({
     membershipLevelId: { required },
-    name: {
-      required,
-      minLength: minLength(2),
-      maxLength: maxLength(40),
-      alphanumericSpaces,
-      notMemberName: notMemberName(
-        computed(() => props.reservedNames || []),
-        "This name is already reserved.",
-      ),
-    },
+    // Name is only collected here for a new patron. An existing name is
+    // changed with its own request.
+    ...(props.existingName
+      ? {}
+      : {
+          name: {
+            required,
+            minLength: minLength(2),
+            maxLength: maxLength(40),
+            alphanumericSpaces,
+            notMemberName: reservedNameRule,
+          },
+        }),
     email: { maxLength: maxLength(255) },
     signal: { maxLength: maxLength(255) },
     simplex: { maxLength: maxLength(255) },
-  },
+  })),
   toRef(state, "form"),
 );
 
 const { getValidationAttrs } = useValidations(v);
-
-watch(
-  () => props.existingName,
-  (name) => {
-    if (name && !state.form.name) state.form.name = name;
-  },
-  { immediate: true },
-);
 
 const handleSubmit = async () => {
   const valid = await v.value.$validate();
@@ -84,11 +85,13 @@ const handleSubmit = async () => {
   try {
     state.loading = true;
     // Contact fields are only for a new patron. Logged in patrons keep theirs.
+    // An existing page name is not sent as a change.
+    const name = props.existingName || state.form.name;
     const { data } = await axios.post<MembershipCreateResponse>(
       `/patrons/${props.streamerId}/memberships`,
       {
         membershipLevelId: state.form.membershipLevelId,
-        name: state.form.name,
+        name,
         ...(patronStore.isLoggedIn
           ? {}
           : {
@@ -98,7 +101,7 @@ const handleSubmit = async () => {
             }),
       },
     );
-    emit("done", { created: data, form: { ...state.form } });
+    emit("done", { created: data, form: { ...state.form, name } });
   } catch (error) {
     state.errorMessage = getErrorMessage(error);
   } finally {
@@ -160,6 +163,7 @@ defineExpose({
     <GeneralForm @submit="handleSubmit">
       <div class="grid gap-6">
         <UFormGroup
+          v-if="!existingName"
           size="lg"
           label="Patron name"
           :error="getValidationAttrs('name').error"
@@ -241,6 +245,14 @@ defineExpose({
         </div>
       </div>
     </GeneralForm>
+
+    <PatronNameForm
+      v-if="hasActiveMembership && existingName"
+      :streamerId="streamerId"
+      :name="existingName"
+      :reservedNames="reservedNames"
+      @updated="emit('nameUpdated')"
+    />
 
     <PatronActiveMembers :members="activeMembers" />
   </div>

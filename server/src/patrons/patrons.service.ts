@@ -33,6 +33,7 @@ import { CreateMembershipLevelDto } from './dtos/create-membership-level.dto';
 import { CreatePatronMessageDto } from './dtos/create-patron-message.dto';
 import { UpdateMembershipLevelDto } from './dtos/update-membership-level.dto';
 import { UpdatePatronContactsDto } from './dtos/update-patron-contacts.dto';
+import { UpdatePatronPageNameDto } from './dtos/update-patron-page-name.dto';
 import { MembershipLevelEntity } from './membership-level.entity';
 import { PatronContactEntity } from './patron-contact.entity';
 import { PatronEntity } from './patron.entity';
@@ -380,10 +381,23 @@ export class PatronsService {
     });
     if (!level) throw new NotFoundException('Membership level is not found');
 
-    const name = dto.name.trim();
-    if (name.length < 2)
-      throw new BadRequestException('Name must be at least 2 characters.');
-    await this.validateMemberName(page, name, existingPatron?.id);
+    const existingProfile = existingPatron
+      ? await this.profileRepo.findOne({
+          where: {
+            patron: { id: existingPatron.id },
+            page: { id: page.id },
+          },
+        })
+      : null;
+
+    // Name is set when the profile is created. A renewal keeps the current
+    // name; changes go through updatePageName.
+    const profileName = existingProfile ? null : dto.name.trim();
+    if (profileName !== null) {
+      if (profileName.length < 2)
+        throw new BadRequestException('Name must be at least 2 characters.');
+      await this.validateMemberName(page, profileName, existingPatron?.id);
+    }
 
     const amountInXmr = MoneroUtils.atomicUnitsToXmr(level.price);
 
@@ -410,21 +424,13 @@ export class PatronsService {
             }),
           ));
 
-        // A patron has one profile (name) per page.
-        const profile = await manager.findOne(PatronPageProfileEntity, {
-          where: { patron: { id: patron.id }, page: { id: page.id } },
-        });
-        if (profile) {
-          if (profile.name !== name) {
-            profile.name = name;
-            await manager.save(profile);
-          }
-        } else {
+        // A patron has one profile (name) per page. Renewals do not rename it.
+        if (profileName !== null) {
           await manager.save(
             manager.create(PatronPageProfileEntity, {
               patron: { id: patron.id },
               page: { id: page.id },
-              name,
+              name: profileName,
             }),
           );
         }
@@ -614,6 +620,42 @@ export class PatronsService {
     }
 
     return this.getPatron(patronId);
+  }
+
+  // Changes the name used on one page. Only an active membership can be renamed.
+  async updatePageName(
+    patronId: string,
+    pageSlug: string,
+    name: UpdatePatronPageNameDto['name'],
+  ) {
+    const page = await this.pagesService.findByPath(pageSlug);
+    if (!page) throw new NotFoundException('Page is not found');
+
+    const trimmed = name.trim();
+    if (trimmed.length < 2)
+      throw new BadRequestException('Name must be at least 2 characters.');
+
+    const active = await this.hasActiveMembership(patronId, page.id);
+    if (!active)
+      throw new BadRequestException(
+        'You can only change your name while your membership is active.',
+      );
+
+    const profile = await this.profileRepo.findOne({
+      where: { patron: { id: patronId }, page: { id: page.id } },
+    });
+    if (!profile)
+      throw new NotFoundException(
+        'You do not have a patron name on this page.',
+      );
+
+    if (profile.name !== trimmed) {
+      await this.validateMemberName(page, trimmed, patronId);
+      profile.name = trimmed;
+      await this.profileRepo.save(profile);
+    }
+
+    return profile.name;
   }
 
   async isPatronActive(page: Page) {
