@@ -1,5 +1,5 @@
 import { Expose, Transform, Type } from 'class-transformer';
-import { MembershipLevelDto } from './membership-level.dto';
+import { MembershipLevelDto } from '../../membership-levels/dtos/membership-level.dto';
 
 export class StreamerMembershipDto {
   @Expose()

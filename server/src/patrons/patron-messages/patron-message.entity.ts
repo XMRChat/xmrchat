@@ -11,7 +11,7 @@ import {
   RelationId,
   UpdateDateColumn,
 } from 'typeorm';
-import { MembershipLevelEntity } from './membership-level.entity';
+import { MembershipLevelEntity } from '../membership-levels/membership-level.entity';
 
 @Entity({ name: 'patron_messages' })
 export class PatronMessageEntity {

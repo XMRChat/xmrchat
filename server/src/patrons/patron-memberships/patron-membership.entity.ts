@@ -12,8 +12,8 @@ import {
   Unique,
   UpdateDateColumn,
 } from 'typeorm';
-import { MembershipLevelEntity } from './membership-level.entity';
-import { PatronEntity } from './patron.entity';
+import { MembershipLevelEntity } from '../membership-levels/membership-level.entity';
+import { PatronEntity } from '../patron.entity';
 
 @Entity({ name: 'patron_memberships' })
 @Unique('UQ_patron_memberships_patron_page', ['patron', 'page'])

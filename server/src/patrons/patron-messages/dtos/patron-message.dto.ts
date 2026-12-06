@@ -1,6 +1,6 @@
 import { Expose, Type } from 'class-transformer';
 import { PatronMessageStatus } from 'src/shared/constants';
-import { MembershipLevelDto } from './membership-level.dto';
+import { MembershipLevelDto } from '../../membership-levels/dtos/membership-level.dto';
 
 export class PatronMessageDto {
   @Expose()

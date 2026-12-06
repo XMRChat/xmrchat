@@ -5,7 +5,7 @@ import {
   Post,
   UseGuards,
 } from '@nestjs/common';
-import { PatronAuthGuard } from 'src/patrons/patron-auth.guard';
+import { PatronAuthGuard } from 'src/patrons/patron-auth/patron-auth.guard';
 import { PatronEntity } from 'src/patrons/patron.entity';
 import { CurrentPatron } from 'src/shared/decorators/current-patron.decorator';
 import { IsPublic } from 'src/shared/decorators/is-public.decorator';

@@ -4,7 +4,7 @@ import {
   Injectable,
   UnauthorizedException,
 } from '@nestjs/common';
-import { PatronsService } from './patrons.service';
+import { PatronAuthService } from './patron-auth.service';
 
 export const PATRON_TOKEN_HEADER = 'x-patron-token';
 
@@ -14,13 +14,13 @@ export const PATRON_TOKEN_HEADER = 'x-patron-token';
  */
 @Injectable()
 export class PatronAuthGuard implements CanActivate {
-  constructor(private patronsService: PatronsService) {}
+  constructor(private patronAuthService: PatronAuthService) {}
 
   async canActivate(context: ExecutionContext) {
     const request = context.switchToHttp().getRequest();
     const token = request.headers?.[PATRON_TOKEN_HEADER];
 
-    const patron = await this.patronsService.validatePatronToken(token);
+    const patron = await this.patronAuthService.validatePatronToken(token);
     if (!patron) throw new UnauthorizedException('Invalid patron token.');
 
     request.patron = patron;
@@ -35,13 +35,13 @@ export class PatronAuthGuard implements CanActivate {
  */
 @Injectable()
 export class OptionalPatronAuthGuard implements CanActivate {
-  constructor(private patronsService: PatronsService) {}
+  constructor(private patronAuthService: PatronAuthService) {}
 
   async canActivate(context: ExecutionContext) {
     const request = context.switchToHttp().getRequest();
     const token = request.headers?.[PATRON_TOKEN_HEADER];
 
-    const patron = await this.patronsService.validatePatronToken(token);
+    const patron = await this.patronAuthService.validatePatronToken(token);
 
     request.patron = patron ?? undefined;
     return true;

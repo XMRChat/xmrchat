@@ -18,7 +18,7 @@ import { TipDto, TipDtoRO } from './dtos/tip.dto';
 import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import { User } from 'src/users/user.entity';
 import { UpdateTipDto } from './dtos/update-tip.dto';
-import { OptionalPatronAuthGuard } from 'src/patrons/patron-auth.guard';
+import { OptionalPatronAuthGuard } from 'src/patrons/patron-auth/patron-auth.guard';
 import { CurrentPatron } from 'src/shared/decorators/current-patron.decorator';
 import { PatronEntity } from 'src/patrons/patron.entity';
 

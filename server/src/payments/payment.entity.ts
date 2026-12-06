@@ -12,8 +12,8 @@ import {
   RelationId,
 } from 'typeorm';
 import { SuperDm } from 'src/super-dms/super-dm.entity';
-import { MembershipLevelEntity } from 'src/patrons/membership-level.entity';
-import { PatronMembershipEntity } from 'src/patrons/patron-membership.entity';
+import { MembershipLevelEntity } from 'src/patrons/membership-levels/membership-level.entity';
+import { PatronMembershipEntity } from 'src/patrons/patron-memberships/patron-membership.entity';
 
 @Entity({ name: 'payments' })
 export class Payment {

@@ -7,7 +7,7 @@ import {
   UpdateDateColumn,
 } from 'typeorm';
 import { PatronContactEntity } from './patron-contact.entity';
-import { PatronMembershipEntity } from './patron-membership.entity';
+import { PatronMembershipEntity } from './patron-memberships/patron-membership.entity';
 
 @Entity({ name: 'patrons' })
 export class PatronEntity {

@@ -5,7 +5,7 @@ import {
 } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { PatronEntity } from 'src/patrons/patron.entity';
-import { PatronsService } from 'src/patrons/patrons.service';
+import { PatronMembershipsService } from 'src/patrons/patron-memberships/patron-memberships.service';
 import { TipLikeTargetType } from 'src/shared/constants';
 import { TipReply } from 'src/tip-replies/tip-reply.entity';
 import { Tip } from 'src/tips/tip.entity';
@@ -26,7 +26,7 @@ export class TipLikesService {
     private tipRepo: Repository<Tip>,
     @InjectRepository(TipReply)
     private tipReplyRepo: Repository<TipReply>,
-    private patronsService: PatronsService,
+    private patronMembershipsService: PatronMembershipsService,
   ) {}
 
   async toggleTipLike(tipId: number, patron: PatronEntity) {
@@ -168,7 +168,7 @@ export class TipLikesService {
   }
 
   private async assertActiveMembership(patronId: string, pageId: number) {
-    const active = await this.patronsService.hasActiveMembership(
+    const active = await this.patronMembershipsService.hasActiveMembership(
       patronId,
       pageId,
     );

@@ -9,8 +9,8 @@ import {
   PatronMessageStatus,
 } from 'src/shared/constants';
 import { FindOptionsWhere, In, Repository } from 'typeorm';
-import { PatronContactEntity } from './patron-contact.entity';
-import { PatronMembershipEntity } from './patron-membership.entity';
+import { PatronContactEntity } from '../patron-contact.entity';
+import { PatronMembershipEntity } from '../patron-memberships/patron-membership.entity';
 import { PatronMessageEntity } from './patron-message.entity';
 
 @Processor('patron-messages')

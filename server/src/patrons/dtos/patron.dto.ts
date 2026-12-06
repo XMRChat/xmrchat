@@ -1,6 +1,6 @@
 import { Expose, Type } from 'class-transformer';
 import { PageDto } from 'src/pages/dtos/page.dto';
-import { StreamerMembershipDto } from './streamer-membership.dto';
+import { StreamerMembershipDto } from '../patron-memberships/dtos/streamer-membership.dto';
 
 // Membership of a patron on a page. The name is the one used on that page.
 export class PatronMembershipDetailDto extends StreamerMembershipDto {

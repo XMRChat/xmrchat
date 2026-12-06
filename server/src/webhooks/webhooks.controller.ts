@@ -21,7 +21,7 @@ import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import { Cache } from 'cache-manager';
 import { SuperDmsService } from 'src/super-dms/super-dms.service';
 import { SuperDmsGateway } from 'src/super-dms/super-dms.gateway';
-import { PatronsService } from 'src/patrons/patrons.service';
+import { PatronMembershipsService } from 'src/patrons/patron-memberships/patron-memberships.service';
 
 @Controller('webhooks')
 export class WebhooksController {
@@ -36,7 +36,7 @@ export class WebhooksController {
     private swapsService: SwapsService,
     private superDmsService: SuperDmsService,
     private superDmsGateway: SuperDmsGateway,
-    private patronsService: PatronsService,
+    private patronMembershipsService: PatronMembershipsService,
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
   ) {}
 
@@ -96,7 +96,7 @@ export class WebhooksController {
     else if (payment.superDm)
       return this.superDmsService.handleSuperDmPayment(payment, amount);
     else if (payment.membership)
-      return this.patronsService.handleMembershipPayment(payment, amount);
+      return this.patronMembershipsService.handleMembershipPayment(payment, amount);
   }
 
   @IsPublic()

@@ -36,7 +36,7 @@ import { getDefaultMessageLength, getTipTier } from 'src/shared/utils';
 import { PaymentFlowService } from 'src/payment-flow/payment-flow.service';
 import { TipsBroadcastGateway } from 'src/tips-broadcast/tips-broadcast.gateway';
 import { getErrorMessage } from 'src/shared/utils/errors';
-import { PatronsService } from 'src/patrons/patrons.service';
+import { PatronMembershipsService } from 'src/patrons/patron-memberships/patron-memberships.service';
 import { PatronEntity } from 'src/patrons/patron.entity';
 import { TipLikesService } from 'src/tip-likes/tip-likes.service';
 
@@ -57,7 +57,7 @@ export class TipsService {
     private casl: CaslAbilityFactory,
     private paymentFlowService: PaymentFlowService,
     private tipsBroadcastGateway: TipsBroadcastGateway,
-    private patronsService: PatronsService,
+    private patronMembershipsService: PatronMembershipsService,
     private tipLikesService: TipLikesService,
     @InjectRepository(Tip) private repo: Repository<Tip>,
   ) {}
@@ -144,7 +144,7 @@ export class TipsService {
 
     if (!page) throw new NotFoundException('Page is not found.');
 
-    await this.patronsService.assertTipNameAvailable(
+    await this.patronMembershipsService.assertTipNameAvailable(
       page,
       payload.name,
       patron?.id,
@@ -232,7 +232,10 @@ export class TipsService {
     // }
 
     const patronLevelName = patron
-      ? await this.patronsService.findActivePatronLevelName(patron.id, page.id)
+      ? await this.patronMembershipsService.findActivePatronLevelName(
+          patron.id,
+          page.id,
+        )
       : undefined;
 
     // Create and save tip record
