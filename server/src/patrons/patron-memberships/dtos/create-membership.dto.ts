@@ -33,10 +33,10 @@ export class CreateMembershipDto {
   @MaxLength(400)
   signal?: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(400)
-  simplex?: string;
+  // @IsOptional()
+  // @IsString()
+  // @MaxLength(400)
+  // simplex?: string;
 }
 
 export class PatronMembershipDto {

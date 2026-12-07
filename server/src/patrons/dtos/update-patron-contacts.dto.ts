@@ -11,8 +11,8 @@ export class UpdatePatronContactsDto {
   @MaxLength(400)
   signal?: string;
 
-  @IsOptional()
-  @IsString()
-  @MaxLength(400)
-  simplex?: string;
+  // @IsOptional()
+  // @IsString()
+  // @MaxLength(400)
+  // simplex?: string;
 }

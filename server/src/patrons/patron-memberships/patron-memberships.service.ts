@@ -230,7 +230,7 @@ export class PatronMembershipsService {
     return [
       { channel: PatronContactChannel.EMAIL, destination: dto.email },
       { channel: PatronContactChannel.SIGNAL, destination: dto.signal },
-      { channel: PatronContactChannel.SIMPLEX, destination: dto.simplex },
+      // { channel: PatronContactChannel.SIMPLEX, destination: dto.simplex },
     ]
       .map((c) => ({ ...c, destination: c.destination?.trim() }))
       .filter((c) => c.destination);

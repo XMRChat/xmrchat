@@ -94,7 +94,7 @@ export class PatronsService {
     const desired = [
       { channel: PatronContactChannel.EMAIL, destination: dto.email },
       { channel: PatronContactChannel.SIGNAL, destination: dto.signal },
-      { channel: PatronContactChannel.SIMPLEX, destination: dto.simplex },
+      // { channel: PatronContactChannel.SIMPLEX, destination: dto.simplex },
     ].map((c) => ({
       channel: c.channel,
       destination: c.destination?.trim() || '',

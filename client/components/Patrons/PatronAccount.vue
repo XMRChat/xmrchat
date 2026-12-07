@@ -27,7 +27,7 @@ const state = reactive({
   form: {
     email: destinationOf("email"),
     signal: destinationOf("signal"),
-    simplex: destinationOf("simplex"),
+    // simplex: destinationOf("simplex"),
   },
   loading: false,
 });
@@ -37,7 +37,7 @@ watch(
   () => {
     state.form.email = destinationOf("email");
     state.form.signal = destinationOf("signal");
-    state.form.simplex = destinationOf("simplex");
+    // state.form.simplex = destinationOf("simplex");
   },
 );
 
@@ -45,7 +45,7 @@ const v = useVuelidate(
   {
     email: { maxLength: maxLength(255) },
     signal: { maxLength: maxLength(255) },
-    simplex: { maxLength: maxLength(255) },
+    // simplex: { maxLength: maxLength(255) },
   },
   state.form,
 );
@@ -61,7 +61,7 @@ const handleUpdateContacts = async () => {
     await updateContacts({
       email: state.form.email || undefined,
       signal: state.form.signal || undefined,
-      simplex: state.form.simplex || undefined,
+      // simplex: state.form.simplex || undefined,
     });
     toast.add({
       description: "Contact information updated.",
@@ -179,6 +179,7 @@ const handleUpdateContacts = async () => {
               />
             </UFormGroup>
 
+            <!-- 
             <UFormGroup
               label="SimpleX URL (Optional)"
               :error="getValidationAttrs('simplex').error"
@@ -188,6 +189,7 @@ const handleUpdateContacts = async () => {
                 @blur="getValidationAttrs('simplex').onBlur"
               />
             </UFormGroup>
+            -->
           </div>
 
           <div class="mt-4">

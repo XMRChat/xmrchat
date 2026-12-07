@@ -56,7 +56,7 @@ const state = reactive<State>({
     name: undefined,
     email: undefined,
     signal: undefined,
-    simplex: undefined,
+    // simplex: undefined,
   },
   loading: false,
   errorMessage: undefined,
@@ -85,7 +85,7 @@ const v = useVuelidate<State["form"]>(
         }),
     email: { maxLength: maxLength(255) },
     signal: { maxLength: maxLength(255) },
-    simplex: { maxLength: maxLength(255) },
+    // simplex: { maxLength: maxLength(255) },
   })),
   toRef(state, "form"),
 );
@@ -112,7 +112,7 @@ const handleSubmit = async () => {
           : {
               email: state.form.email || undefined,
               signal: state.form.signal || undefined,
-              simplex: state.form.simplex || undefined,
+              // simplex: state.form.simplex || undefined,
             }),
       },
     );
@@ -132,7 +132,7 @@ defineExpose({
       name: undefined,
       email: undefined,
       signal: undefined,
-      simplex: undefined,
+      // simplex: undefined,
     };
   },
 });
@@ -151,10 +151,7 @@ defineExpose({
           "
           :popper="{ placement: 'top' }"
         >
-          <TipValueToggle
-            v-model="generalState.tipDisplayValue"
-            :fiat="fiat"
-          />
+          <TipValueToggle v-model="generalState.tipDisplayValue" :fiat="fiat" />
         </UTooltip>
       </div>
       <div class="grid gap-3">
@@ -233,6 +230,7 @@ defineExpose({
             />
           </UFormGroup>
 
+          <!--
           <UFormGroup
             size="lg"
             label="SimpleX URL (Optional)"
@@ -244,6 +242,7 @@ defineExpose({
               @blur="getValidationAttrs('simplex').onBlur"
             />
           </UFormGroup>
+          -->
         </template>
 
         <div v-if="state.errorMessage">
