@@ -6,6 +6,7 @@ import type {
   PatronFormFields,
   PatronMember,
 } from "~/types";
+import { FiatEnum, TipDisplayMode } from "~/types/enums";
 
 const props = defineProps<{
   streamerId: string;
@@ -16,6 +17,7 @@ const props = defineProps<{
   // Prefill name when the patron already has a membership on this page.
   existingName?: string;
   hasActiveMembership?: boolean;
+  fiat?: FiatEnum;
 }>();
 
 const emit = defineEmits<{
@@ -26,8 +28,21 @@ const emit = defineEmits<{
 
 const { axios } = useApp();
 const patronStore = usePatronStore();
+const { state: generalState } = useGeneralStore();
+const { xmrToFiat } = useXmrPrice();
+const { money } = useMoney();
+const { getFiat } = useConstants();
+const { t } = useI18n();
 const { required, minLength, maxLength, alphanumericSpaces, notMemberName } =
   useValidations();
+
+const getComputedPrice = (xmr?: number) => {
+  if (xmr == null) return "";
+  const fiat = xmrToFiat(xmr, props.fiat);
+  return generalState.tipDisplayValue === TipDisplayMode.XMR
+    ? `${xmr} XMR`
+    : money(fiat.toFixed(2), props.fiat);
+};
 
 interface State {
   form: PatronFormFields;
@@ -126,7 +141,22 @@ defineExpose({
 <template>
   <div class="pt-2 md:pt-5 grid gap-10">
     <div>
-      <h2 class="text-lg font-medium mb-4">Membership Levels</h2>
+      <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
+        <h2 class="text-lg font-medium">Membership Levels</h2>
+        <UTooltip
+          :text="
+            t('tipDisplayValueTooltip', {
+              fiat: getFiat(fiat || FiatEnum.USD).name,
+            })
+          "
+          :popper="{ placement: 'top' }"
+        >
+          <TipValueToggle
+            v-model="generalState.tipDisplayValue"
+            :fiat="fiat"
+          />
+        </UTooltip>
+      </div>
       <div class="grid gap-3">
         <div
           v-for="level in membershipLevels"
@@ -146,7 +176,7 @@ defineExpose({
             </span>
           </div>
           <div class="flex flex-col items-end">
-            <span class="font-medium">{{ level.price }} XMR</span>
+            <span class="font-medium">{{ getComputedPrice(level.price) }}</span>
             <span class="text-sm text-pale">{{ level.duration }} days</span>
           </div>
         </div>

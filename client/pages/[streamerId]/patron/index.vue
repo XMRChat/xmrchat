@@ -201,6 +201,7 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
           :reservedNames="reservedNames"
           :existingName="pageMemberships?.[0]?.memberName"
           :hasActiveMembership="hasActiveMembership"
+          :fiat="data.page.fiat"
           @done="handlePayment"
           @login="loginModalActive = true"
           @nameUpdated="handleNameUpdated"
