@@ -14,7 +14,7 @@ const emit = defineEmits<{
 const { updateContacts } = usePatronStore();
 const { getPatronMembershipStatus } = useConstants();
 const { dayjs } = useDate();
-const { toStreamer } = useRouteLocation();
+const { toStreamer, toPatronCreate } = useRouteLocation();
 const { maxLength } = useValidations();
 const toast = useToast();
 
@@ -125,6 +125,7 @@ const handleUpdateContacts = async () => {
               <div class="flex ms-auto">
                 <div class="flex flex-col items-end gap-1">
                   <UBadge
+                    variant="soft"
                     :color="getPatronMembershipStatus(m.status)?.color as any"
                   >
                     {{ getPatronMembershipStatus(m.status)?.label || m.status }}
@@ -133,6 +134,16 @@ const handleUpdateContacts = async () => {
                     {{ isActive(m.status) ? "Expires" : "Ended" }}
                     {{ dayjs(m.durationEnd).format("L LT") }}
                   </div>
+                  <UButton
+                    :to="toPatronCreate(m.page?.path)"
+                    variant="link"
+                    size="sm"
+                    class="mt-1"
+                    :padded="false"
+                  >
+                    Renew membership
+                    <UIcon name="i-heroicons-arrow-right" />
+                  </UButton>
                 </div>
               </div>
             </div>

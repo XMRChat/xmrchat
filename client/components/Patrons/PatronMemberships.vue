@@ -41,6 +41,7 @@ const isActive = (m: PatronPageMembership) =>
       </div>
       <div class="flex flex-col items-end gap-1">
         <UBadge
+          variant="soft"
           :color="(getPatronMembershipStatus(m.status)?.color as any) || 'gray'"
         >
           {{ getPatronMembershipStatus(m.status)?.label || m.status }}

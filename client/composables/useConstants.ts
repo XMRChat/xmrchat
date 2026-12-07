@@ -438,7 +438,7 @@ export const useConstants = () => {
     },
     [PatronMembershipStatus.ACTIVE]: {
       label: "Active",
-      color: "primary",
+      color: "green",
     },
     [PatronMembershipStatus.EXPIRED]: {
       label: "Expired",

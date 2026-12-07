@@ -157,9 +157,11 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
               variant="logo"
               class="logo w-20 h-20"
             />
-            <span class="text-lg lg:text-2xl font-bold">{{ pageName }}</span>
+            <span class="text-lg lg:text-2xl font-bold flex-1">{{
+              pageName
+            }}</span>
           </div>
-          <UButton variant="soft" :to="toPatronAccount()">
+          <UButton variant="soft" class="ms-auto" :to="toPatronAccount()">
             My Patron Account
           </UButton>
         </div>
