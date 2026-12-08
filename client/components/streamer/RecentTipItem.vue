@@ -46,6 +46,17 @@ const amountClass = computed(() => {
   return tierColor.value ? "" : "text-primary";
 });
 
+const tipLikeClass = computed(() => {
+  if (tierColor.value) {
+    return "tip-like hover:bg-transparent";
+  }
+
+  return [
+    "hover:text-primary hover:bg-transparent",
+    props.item.likedByMe ? "text-primary" : "text-default",
+  ];
+});
+
 const REPLY_PREVIEW_LENGTH = 180;
 
 const reply = computed(() => props.item.tipReplies?.[0]);
@@ -188,10 +199,7 @@ watch(
               variant="ghost"
               :disabled="!canLike"
               :padded="false"
-              :class="[
-                'hover:text-primary hover:bg-transparent',
-                item.likedByMe ? 'text-primary' : 'text-default',
-              ]"
+              :class="tipLikeClass"
               @click="handleTipLike"
             >
               <UIcon :name="likeIcon(item.likedByMe)" size="16" />
@@ -255,6 +263,14 @@ watch(
   a {
     color: inherit !important;
     text-decoration-color: inherit !important;
+  }
+
+  .tip-like {
+    color: inherit !important;
+
+    &:hover {
+      color: inherit !important;
+    }
   }
 }
 </style>
