@@ -9,6 +9,8 @@ export const usePatronStore = defineStore(
       updatePatronContacts: updatePatronContactsApi,
     } = useServices();
 
+    const { savePatronKey } = usePatronKeys();
+
     const token = ref<string | undefined>(undefined);
     const patronData = ref<Patron | undefined>(undefined);
 
@@ -37,6 +39,8 @@ export const usePatronStore = defineStore(
       const res = await patronLoginApi(params);
       token.value = res.token;
       patronData.value = res.patron;
+
+      await savePatronKey({ mnemonic: params.mnemonic });
     };
 
     const updateContacts = async (params: {

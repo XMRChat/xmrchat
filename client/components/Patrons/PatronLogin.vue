@@ -4,19 +4,19 @@ import useVuelidate from "@vuelidate/core";
 
 const { required } = useValidations();
 const { login } = usePatronStore();
-const { getPatronSavedKeys, removePatronSavedKey } = usePatronKeys();
+const { getPatronSavedKey, removePatronSavedKey } = usePatronKeys();
 const toast = useToast();
 const modal = useModal();
 
 const state = reactive({
   phrase: "",
   loading: false,
-  removingMnemonic: undefined as string | undefined,
+  removing: false,
 });
 
-const { data: savedKeys, pending } = useLazyAsyncData(
-  "patron-saved-keys",
-  () => getPatronSavedKeys(),
+const { data: savedKey, pending } = useLazyAsyncData(
+  "patron-saved-key",
+  () => getPatronSavedKey(),
   { server: false },
 );
 
@@ -45,26 +45,24 @@ const handleLogin = async () => {
   }
 };
 
-const handleRemoveKey = async (mnemonic: string) => {
+const handleRemoveKey = async () => {
   try {
-    state.removingMnemonic = mnemonic;
-    await removePatronSavedKey({ mnemonic });
-    savedKeys.value = (savedKeys.value || []).filter(
-      (k) => k.mnemonic !== mnemonic,
-    );
+    state.removing = true;
+    await removePatronSavedKey();
+    savedKey.value = undefined;
   } catch (error) {
     toast.add({ description: getErrorMessage(error), color: "red" });
   } finally {
-    state.removingMnemonic = undefined;
+    state.removing = false;
   }
 };
 
-const removeKey = (mnemonic: string) => {
+const removeKey = () => {
   modal.open(ConfirmModal, {
     title: "Remove recovery key",
     text: "This removes the recovery key from this browser only. Make sure you have it saved elsewhere if you still need it.",
     color: "red",
-    onConfirm: () => handleRemoveKey(mnemonic),
+    onConfirm: () => handleRemoveKey(),
   });
 };
 </script>
@@ -78,44 +76,35 @@ const removeKey = (mnemonic: string) => {
 
     <div class="grid gap-3">
       <div>
-        <h2 class="text-lg font-medium">Saved recovery keys</h2>
+        <h2 class="text-lg font-medium">Saved recovery key</h2>
         <p class="text-sm text-pale">
-          List of recovery keys saved on this browser.
+          Recovery key saved on this browser.
         </p>
       </div>
 
       <div v-if="pending" class="grid gap-2">
         <USkeleton class="h-4 w-16" />
         <USkeleton class="h-10 w-full" />
-        <USkeleton class="h-10 w-full" />
       </div>
 
-      <template v-else-if="savedKeys?.length">
-        <div
-          v-for="(key, index) in savedKeys"
-          :key="key.mnemonic"
-          class="grid gap-1"
-        >
-          <div class="flex items-end gap-2">
-            <UFormGroup :label="`Key ${index + 1}`" class="flex-grow">
-              <CopyInput
-                :text="key.mnemonic"
-                :showIcon="false"
-                buttonVariant="soft"
-              />
-            </UFormGroup>
-            <UButton
-              color="red"
-              variant="soft"
-              icon="i-heroicons-trash"
-              :loading="state.removingMnemonic === key.mnemonic"
-              @click="removeKey(key.mnemonic)"
-            />
-          </div>
-        </div>
-      </template>
+      <div v-else-if="savedKey" class="flex items-end gap-2">
+        <UFormGroup label="Recovery key" class="flex-grow">
+          <CopyInput
+            :text="savedKey.mnemonic"
+            :showIcon="false"
+            buttonVariant="soft"
+          />
+        </UFormGroup>
+        <UButton
+          color="red"
+          variant="soft"
+          icon="i-heroicons-trash"
+          :loading="state.removing"
+          @click="removeKey"
+        />
+      </div>
 
-      <NoItems v-else text="No saved keys on this browser." />
+      <NoItems v-else text="No saved key on this browser." />
     </div>
 
     <div class="pt-4 grid gap-3">
