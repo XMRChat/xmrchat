@@ -1,17 +1,18 @@
 <script setup lang="ts">
-import { ConfirmModal } from "#components";
+// import { ConfirmModal } from "#components";
 import useVuelidate from "@vuelidate/core";
 
 const { required } = useValidations();
 const { login } = usePatronStore();
-const { getPatronSavedKey, removePatronSavedKey } = usePatronKeys();
+// const { getPatronSavedKey, removePatronSavedKey } = usePatronKeys();
+const { getPatronSavedKey } = usePatronKeys();
 const toast = useToast();
-const modal = useModal();
+// const modal = useModal();
 
 const state = reactive({
   phrase: "",
   loading: false,
-  removing: false,
+  // removing: false,
 });
 
 const { data: savedKey, pending } = useLazyAsyncData(
@@ -45,26 +46,26 @@ const handleLogin = async () => {
   }
 };
 
-const handleRemoveKey = async () => {
-  try {
-    state.removing = true;
-    await removePatronSavedKey();
-    savedKey.value = undefined;
-  } catch (error) {
-    toast.add({ description: getErrorMessage(error), color: "red" });
-  } finally {
-    state.removing = false;
-  }
-};
+// const handleRemoveKey = async () => {
+//   try {
+//     state.removing = true;
+//     await removePatronSavedKey();
+//     savedKey.value = undefined;
+//   } catch (error) {
+//     toast.add({ description: getErrorMessage(error), color: "red" });
+//   } finally {
+//     state.removing = false;
+//   }
+// };
 
-const removeKey = () => {
-  modal.open(ConfirmModal, {
-    title: "Remove recovery key",
-    text: "This removes the recovery key from this browser only. Make sure you have it saved elsewhere if you still need it.",
-    color: "red",
-    onConfirm: () => handleRemoveKey(),
-  });
-};
+// const removeKey = () => {
+//   modal.open(ConfirmModal, {
+//     title: "Remove recovery key",
+//     text: "This removes the recovery key from this browser only. Make sure you have it saved elsewhere if you still need it.",
+//     color: "red",
+//     onConfirm: () => handleRemoveKey(),
+//   });
+// };
 </script>
 
 <template>
@@ -95,13 +96,13 @@ const removeKey = () => {
             buttonVariant="soft"
           />
         </UFormGroup>
-        <UButton
+        <!-- <UButton
           color="red"
           variant="soft"
           icon="i-heroicons-trash"
           :loading="state.removing"
           @click="removeKey"
-        />
+        /> -->
       </div>
 
       <NoItems v-else text="No saved key on this browser." />
