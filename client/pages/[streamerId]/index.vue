@@ -121,6 +121,7 @@ useStreamerIdSeoMeta(computed(() => data.value?.page));
           :links="data.page.links"
           :superDmActive="data.superDmState.active"
           :patronActive="data.patronState.active"
+          :patronName="patronMemberName"
           :streamerId="streamerId"
           :bio="data.page.bio"
           :tipGoal="data.page.tipGoal"

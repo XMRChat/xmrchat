@@ -12,6 +12,7 @@ const props = withDefaults(
     streamerId?: string;
     superDmActive?: boolean;
     patronActive?: boolean;
+    patronName?: string;
     bio?: string;
     tipGoal?: TipGoal;
   }>(),
@@ -58,7 +59,18 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
                 variant="outline"
                 icon="i-heroicons-star"
               >
-                Patron
+                <span class="flex flex-col gap-0.5 items-start leading-none">
+                  <span>Patron</span>
+                  <ClientOnly>
+                    <span
+                      v-if="patronName"
+                      class="max-w-[80px] truncate text-[10px] leading-none"
+                      :title="patronName"
+                    >
+                      {{ patronName }}
+                    </span>
+                  </ClientOnly>
+                </span>
               </UButton>
             </div>
             <div v-if="superDmActive" class="relative">
