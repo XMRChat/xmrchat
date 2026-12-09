@@ -12,11 +12,18 @@ const emit = defineEmits<{
 }>();
 
 const { updateContacts } = usePatronStore();
+const { getPatronSavedKey } = usePatronKeys();
 const { getPatronMembershipStatus } = useConstants();
 const { dayjs } = useDate();
 const { toStreamer, toPatronCreate } = useRouteLocation();
 const { maxLength } = useValidations();
 const toast = useToast();
+
+const { data: savedKey, pending: keyPending } = useLazyAsyncData(
+  "patron-account-saved-key",
+  () => getPatronSavedKey(),
+  { server: false },
+);
 
 const isActive = (status: string) => status === PatronMembershipStatus.ACTIVE;
 
@@ -149,6 +156,28 @@ const handleUpdateContacts = async () => {
             </div>
           </UCard>
         </div>
+      </div>
+
+      <div>
+        <h2 class="text-lg font-medium">Recovery key</h2>
+        <p class="text-sm text-pale mb-4">
+          Recovery key saved on this browser.
+        </p>
+
+        <div v-if="keyPending" class="grid gap-2">
+          <USkeleton class="h-4 w-16" />
+          <USkeleton class="h-10 w-full" />
+        </div>
+
+        <UFormGroup v-else-if="savedKey" label="Recovery key">
+          <CopyInput
+            :text="savedKey.mnemonic"
+            :showIcon="false"
+            buttonVariant="soft"
+          />
+        </UFormGroup>
+
+        <NoItems v-else text="No saved key on this browser." />
       </div>
 
       <div>
