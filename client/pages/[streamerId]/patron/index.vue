@@ -20,6 +20,7 @@ const { getStreamerPage, getMyPageMemberships } = useServices();
 const { state: generalState } = useGeneralStore();
 const { savePatronKey } = usePatronKeys();
 const { toPatronAccount } = useRouteLocation();
+const toast = useToast();
 const contentRef = ref<InstanceType<typeof PatronContent> | undefined>();
 
 const patronStore = usePatronStore();
@@ -123,14 +124,27 @@ const cancelPayment = () => {
   form.value = undefined;
 };
 
-const handlePaid = () => {
+const handlePaid = async () => {
+  const mnemonic = created.value?.mnemonic;
+
   paymentModalActive.value = false;
   created.value = undefined;
   form.value = undefined;
   contentRef.value?.reset();
+
   refreshPageMemberships();
   refresh();
   patronStore.getMe();
+
+  if (!mnemonic) return;
+  try {
+    await patronStore.login({ mnemonic });
+  } catch (error) {
+    toast.add({
+      description: getErrorMessage(error),
+      color: "red",
+    });
+  }
 };
 
 const handleNameUpdated = () => {
