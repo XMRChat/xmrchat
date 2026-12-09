@@ -139,7 +139,7 @@ defineExpose({
 </script>
 
 <template>
-  <div class="pt-2 md:pt-5 grid gap-10">
+  <div class="pt-4 grid gap-10">
     <div>
       <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
         <h2 class="text-lg font-medium">Membership Levels</h2>
