@@ -12,7 +12,6 @@ import { XmrToAtomicTransform } from 'src/shared/decorators/xmr-to-atomic-transf
 
 export class CreateMembershipLevelDto {
   @IsString()
-  @MinLength(1)
   @MaxLength(50)
   name: string;
 

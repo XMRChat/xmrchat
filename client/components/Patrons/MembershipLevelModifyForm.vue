@@ -71,7 +71,7 @@ const handleSubmit = async () => {
 
 const v = useVuelidate<any>(
   {
-    name: { required, maxLength: maxLength(20) },
+    name: { required, maxLength: maxLength(50) },
     description: { maxLength: maxLength(255) },
     price: { numberic, required },
     duration: { integer, required },
