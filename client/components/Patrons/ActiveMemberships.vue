@@ -3,6 +3,7 @@ import type { StreamerMembership } from "~/types";
 
 const { t } = useI18n();
 const { axios } = useApp();
+const { dayjs } = useDate();
 
 const { data, pending } = useLazyAsyncData(
   async () => {
@@ -53,10 +54,10 @@ const columns = [
       }"
     >
       <template #durationStart-data="{ row }">
-        <span>{{ new Date(row.durationStart).toLocaleString() }}</span>
+        <span>{{ dayjs(row.durationStart).format("L LT") }}</span>
       </template>
       <template #durationEnd-data="{ row }">
-        <span>{{ new Date(row.durationEnd).toLocaleString() }}</span>
+        <span>{{ dayjs(row.durationEnd).format("L LT") }}</span>
       </template>
       <template #empty-state>
         <NoItems />
