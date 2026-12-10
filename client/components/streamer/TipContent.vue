@@ -14,9 +14,14 @@ const props = defineProps<{
   streamerPage?: StreamerPage | null;
   superDmActive?: boolean;
   tipReplySettings?: TipReplySettings;
+  memberNames?: string[] | null;
+  // Prefill name when a logged in patron has a membership on this page.
+  patronName?: string;
 }>();
 
-const { required, minLength, maxLength, minValue } = useValidations();
+const { required, minLength, maxLength, minValue, notMemberName } =
+  useValidations();
+
 const { toSuperDmCreate } = useRouteLocation();
 const { sendTipToStreamer: sendTipToStreamerApi } = useServices();
 const { axios } = useApp();
@@ -77,7 +82,15 @@ const v = useVuelidate<State["form"]>(
       ? minSwapFiatAmount.value
       : minFiatAmount.value;
     return {
-      name: { required, minLength: minLength(2), maxLength: maxLength(40) },
+      name: {
+        required,
+        minLength: minLength(2),
+        maxLength: maxLength(40),
+        nameReserved: notMemberName(
+          computed(() => props.memberNames || []),
+          "This name is reserved by a Patron.",
+        ),
+      },
       amount: {
         required,
         minValue: minValue(
@@ -96,6 +109,14 @@ const v = useVuelidate<State["form"]>(
 );
 
 const { getValidationAttrs } = useValidations(v);
+
+onMounted(() => {
+  updatePatronName(props.patronName);
+});
+
+const updatePatronName = (name?: string) => {
+  if (name && !state.form.name) state.form.name = name;
+};
 
 const handleSubmit = async () => {
   v.value.$touch();
@@ -319,7 +340,7 @@ const renderInputPadding = computed(
               </UTooltip>
             </div>
 
-            <div v-if="state.errorMessage">
+            <div v-if="state.errorMessage" class="mt-2">
               <UAlert
                 color="red"
                 :description="state.errorMessage"

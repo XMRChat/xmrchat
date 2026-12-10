@@ -22,6 +22,7 @@ const {
   toStreamerPageTiers,
   toStreamerSuperDms,
   toStreamerTipGoal,
+  toStreamerPatrons,
 } = useRouteLocation();
 
 const items = computed(() => {
@@ -116,6 +117,11 @@ const items = computed(() => {
             label: "Tip Goal",
             icon: "i-tabler-progress",
             to: toStreamerTipGoal(),
+          },
+          {
+            label: "Patrons",
+            icon: "i-heroicons-star",
+            to: toStreamerPatrons(),
           },
           {
             label: "Notifications",

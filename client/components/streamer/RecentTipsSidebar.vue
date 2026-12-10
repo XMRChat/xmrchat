@@ -91,6 +91,7 @@ const { getDisappearText } = useTip({
           <RecentTipItem
             v-for="item in data"
             :item="item"
+            :slug="slug"
             :disappearText="getDisappearText(item.createdAt)"
             :computedPrice="getComputedPrice(item.payment?.amount)"
             :message="markdownAndSanitize(item?.message)"

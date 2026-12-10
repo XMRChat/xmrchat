@@ -53,9 +53,18 @@ export const useRouteLocation = () => {
     toSuperDm: (streamerId: Numberic, superDmId: Numberic) =>
       localeRoute(`/${streamerId}/super-dm/${superDmId}`),
 
+    toPatronCreate: (streamerId: Numberic) =>
+      localeRoute(`/${streamerId}/patron`),
+    toPatronAccount: () => localeRoute("/patron"),
+
     toStreamerTipGoal: () => localeRoute("/streamer/tip-goal"),
     toCreateStreamerTipGoal: () => localeRoute("/streamer/tip-goal/create"),
     toEditStreamerTipGoal: () => localeRoute(`/streamer/tip-goal/edit`),
+    toStreamerPatrons: () => localeRoute("/streamer/patrons"),
+    toCreateStreamerMembershipLevel: () =>
+      localeRoute("/streamer/patrons/membership-levels/create"),
+    toEditStreamerMembershipLevel: (id: Numberic) =>
+      localeRoute(`/streamer/patrons/membership-levels/${id}/edit`),
     toCreateAd: () => localeRoute("/ads/create"),
   };
 };

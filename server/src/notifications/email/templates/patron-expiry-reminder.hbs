@@ -1,0 +1,26 @@
+{{#>layout title="Membership Expiration Reminder" }}
+
+  <div style="padding-bottom: 16px; background: #f8f9fa; border-radius: 8px; padding: 20px; margin-bottom: 20px;">
+    <h2 style="margin: 0 0 16px 0; color: #ff7f0a;">Membership expiring soon</h2>
+
+    <p style="margin: 0 0 12px 0; color: #333; line-height: 1.5;">
+      Your <strong>{{membershipName}}</strong> membership on <strong>{{pageName}}</strong>
+      expires in less than 1 day.
+    </p>
+
+    <p style="margin: 0; color: #555; line-height: 1.5;">
+      Expiration: {{expiresAt}}
+    </p>
+  </div>
+
+  {{#if pageUrl}}
+  <div style="text-align: center; margin-top: 24px;">
+    <a href="{{pageUrl}}" target="_blank"
+      style="padding: 12px 24px; border-radius: 4px; color: #FFF; background: #ff7f0a; display: inline-flex; text-decoration: none;">
+      Renew Membership
+    </a>
+  </div>
+  {{/if}}
+
+  {{>ending}}
+{{/layout}}

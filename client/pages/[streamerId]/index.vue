@@ -1,7 +1,7 @@
 <script lang="ts" setup>
 import type { TipContent } from "#components";
 import type { TipCreationResponse, TipReplySettings } from "~/types";
-import { TipDisplayMode } from "~/types/enums";
+import { PatronMembershipStatus, TipDisplayMode } from "~/types/enums";
 
 definePageMeta({
   hideHeaderLogin: true,
@@ -13,6 +13,7 @@ const streamerId = computed(() => route.params.streamerId as string);
 const { getStreamerPage } = useServices();
 const { state: generalState } = useGeneralStore();
 const contentRef = ref<InstanceType<typeof TipContent> | undefined>();
+const patronStore = usePatronStore();
 
 const { data, pending, refresh, error } = await useLazyAsyncData(
   `streamer-${streamerId.value}`,
@@ -26,12 +27,26 @@ const { data, pending, refresh, error } = await useLazyAsyncData(
       `/tip-replies/${streamerId.value}/settings`,
     );
 
-    const [page, { data: superDmState }, { data: tipReplySettings }] =
-      await Promise.all([pageR, superDmStateR, tipReplySettingsR]);
+    const patronStateR = axios.get<{ active: boolean }>(
+      `/patrons/${streamerId.value}/state`,
+    );
+
+    const [
+      page,
+      { data: superDmState },
+      { data: tipReplySettings },
+      { data: patronState },
+    ] = await Promise.all([
+      pageR,
+      superDmStateR,
+      tipReplySettingsR,
+      patronStateR,
+    ]);
     return {
       page,
       superDmState,
       tipReplySettings,
+      patronState,
     };
   },
   {
@@ -42,6 +57,28 @@ const { data, pending, refresh, error } = await useLazyAsyncData(
     },
   },
 );
+
+const { data: reservedNames } = useLazyAsyncData(
+  `streamer-${streamerId.value}-reserved-names`,
+  async () => {
+    const { data } = await axios.get<{ names: string[] }>(
+      `/patrons/${streamerId.value}/reserved-names`,
+    );
+    return data.names;
+  },
+  { server: false },
+);
+
+const patronMemberName = computed(() => {
+  const memberships =
+    patronStore.patron?.memberships.filter(
+      (m) => m.page.path === streamerId.value,
+    ) || [];
+  const active = memberships.find(
+    (m) => m.status === PatronMembershipStatus.ACTIVE,
+  );
+  return (active || memberships[0])?.memberName;
+});
 
 if (error.value) {
   throw createError(error.value);
@@ -83,6 +120,8 @@ useStreamerIdSeoMeta(computed(() => data.value?.page));
           :name="data.page.name"
           :links="data.page.links"
           :superDmActive="data.superDmState.active"
+          :patronActive="data.patronState.active"
+          :patronName="patronMemberName"
           :streamerId="streamerId"
           :bio="data.page.bio"
           :tipGoal="data.page.tipGoal"
@@ -93,6 +132,8 @@ useStreamerIdSeoMeta(computed(() => data.value?.page));
           :streamerPage="data.page"
           :superDmActive="data.superDmState.active"
           :tipReplySettings="data.tipReplySettings.settings"
+          :memberNames="reservedNames"
+          :patronName="patronMemberName"
           @done="handlePayment"
         />
         <TipPaymentModal

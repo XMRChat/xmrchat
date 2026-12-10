@@ -5,6 +5,9 @@ import type {
   MeResponse,
   Numberic,
   PageSetting,
+  PatronLoginResponse,
+  PatronPageMembershipsResponse,
+  PatronResponse,
   SlugReservationResponse,
   StreamerPage,
   Tip,
@@ -23,6 +26,32 @@ export const useServices = () => {
 
   const login = async (params: any) => {
     const res = await axios.post<LoginResponse>("/auth/login", params);
+    return res.data;
+  };
+
+  const patronLogin = async (params: { mnemonic: string }) => {
+    const res = await axios.post<PatronLoginResponse>("/patrons/login", params);
+    return res.data;
+  };
+
+  const getPatron = async () => {
+    const res = await axios.get<PatronResponse>("/patrons/me");
+    return res.data;
+  };
+
+  const updatePatronContacts = async (params: {
+    email?: string;
+    signal?: string;
+    simplex?: string;
+  }) => {
+    const res = await axios.put<PatronResponse>("/patrons/me/contacts", params);
+    return res.data;
+  };
+
+  const getMyPageMemberships = async (pageSlug: string) => {
+    const res = await axios.get<PatronPageMembershipsResponse>(
+      `/patrons/${pageSlug}/my-memberships`,
+    );
     return res.data;
   };
 
@@ -104,6 +133,20 @@ export const useServices = () => {
 
   const getTips = async (slug: string) => {
     const res = await axios.get<Tip[]>(`/tips/page/${slug}`);
+    return res.data;
+  };
+
+  const toggleTipLike = async (tipId: number) => {
+    const res = await axios.post<{ liked: boolean; likesCount: number }>(
+      `/tip-likes/tips/${tipId}`,
+    );
+    return res.data;
+  };
+
+  const toggleReplyLike = async (replyId: number) => {
+    const res = await axios.post<{ liked: boolean; likesCount: number }>(
+      `/tip-likes/replies/${replyId}`,
+    );
     return res.data;
   };
 
@@ -194,6 +237,10 @@ export const useServices = () => {
   return {
     me,
     login,
+    patronLogin,
+    getPatron,
+    updatePatronContacts,
+    getMyPageMemberships,
     signup,
     updatePassword,
     logout,
@@ -205,6 +252,8 @@ export const useServices = () => {
     getPrice,
     getStreamerPage,
     getTips,
+    toggleTipLike,
+    toggleReplyLike,
     getMyPage,
     updateStreamer,
     forgotPassword,
