@@ -62,11 +62,6 @@ const state = reactive<State>({
   errorMessage: undefined,
 });
 
-const reservedNameRule = notMemberName(
-  computed(() => props.reservedNames || []),
-  "This name is already reserved.",
-);
-
 const v = useVuelidate<State["form"]>(
   computed(() => ({
     membershipLevelId: { required },
@@ -80,7 +75,10 @@ const v = useVuelidate<State["form"]>(
             minLength: minLength(2),
             maxLength: maxLength(40),
             alphanumericSpaces,
-            notMemberName: reservedNameRule,
+            notMemberName: notMemberName(
+              computed(() => props.reservedNames || []),
+              "This name is already reserved.",
+            ),
           },
         }),
     email: { maxLength: maxLength(255) },
@@ -157,7 +155,6 @@ defineExpose({
       <div class="grid gap-3">
         <div
           v-for="level in membershipLevels"
-          :key="level.id"
           :class="[
             'border rounded-md p-4 cursor-pointer flex items-center justify-between flex-wrap gap-2',
             state.form.membershipLevelId === level.id
@@ -174,6 +171,7 @@ defineExpose({
           </div>
           <div class="flex flex-col items-end">
             <span class="font-medium">{{ getComputedPrice(level.price) }}</span>
+            <!-- TODO: make it using i18n count -->
             <span class="text-sm text-pale">{{ level.duration }} days</span>
           </div>
         </div>
