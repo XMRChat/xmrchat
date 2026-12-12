@@ -11,6 +11,7 @@ const emit = defineEmits<{
 }>();
 
 const { getPatronMembershipStatus } = useConstants();
+const { dayjs } = useDate();
 
 const isActive = (m: PatronPageMembership) =>
   m.status === PatronMembershipStatus.ACTIVE;
@@ -48,7 +49,7 @@ const isActive = (m: PatronPageMembership) =>
         </UBadge>
         <span class="text-pale">
           {{ isActive(m) ? "Expires" : "Ended" }}
-          {{ new Date(m.durationEnd).toLocaleString() }}
+          {{ dayjs(m.durationEnd).format("L LT") }}
         </span>
       </div>
     </div>
