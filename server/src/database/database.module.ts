@@ -26,6 +26,13 @@ import { TipReply } from 'src/tip-replies/tip-reply.entity';
 import { TipGoal } from 'src/tip-goals/tip-goal.entity';
 import { PushSubscription } from 'src/live-push/push-subscription.entity';
 import { LivePushState } from 'src/live-push/live-push-state.entity';
+import { PatronEntity } from 'src/patrons/patron.entity';
+import { PatronPageProfileEntity } from 'src/patrons/patron-page-profile.entity';
+import { MembershipLevelEntity } from 'src/patrons/membership-levels/membership-level.entity';
+import { PatronMembershipEntity } from 'src/patrons/patron-memberships/patron-membership.entity';
+import { PatronContactEntity } from 'src/patrons/patron-contact.entity';
+import { PatronMessageEntity } from 'src/patrons/patron-messages/patron-message.entity';
+import { TipLike } from 'src/tip-likes/tip-like.entity';
 
 @Module({
   imports: [
@@ -62,6 +69,13 @@ import { LivePushState } from 'src/live-push/live-push-state.entity';
           TipGoal,
           PushSubscription,
           LivePushState,
+          PatronEntity,
+          PatronPageProfileEntity,
+          MembershipLevelEntity,
+          PatronMembershipEntity,
+          PatronContactEntity,
+          PatronMessageEntity,
+          TipLike,
         ],
         namingStrategy: new SnakeNamingStrategy(),
         migrationsRun: process.env.NODE_ENV === 'production',

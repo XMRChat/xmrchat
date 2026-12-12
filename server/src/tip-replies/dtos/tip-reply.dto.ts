@@ -13,6 +13,12 @@ export class TipReplyDto {
   message: string;
 
   @Expose()
+  likesCount: number;
+
+  @Expose()
+  likedByMe: boolean;
+
+  @Expose()
   createdAt: Date;
 }
 

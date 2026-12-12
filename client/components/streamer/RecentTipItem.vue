@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import type { Tip, TipReplySettings } from "~/types";
-import { TipSourceEnum } from "~/types/enums";
+import { PatronMembershipStatus } from "~/types/enums";
 
 const props = defineProps<{
   item: Tip;
+  slug: string;
   disappearText?: string;
   computedPrice?: string;
   message?: string;
@@ -11,7 +12,9 @@ const props = defineProps<{
   name?: string;
 }>();
 
-const { getPageTierColor, getTipSource } = useConstants();
+const { getPageTierColor } = useConstants();
+const { toggleTipLike, toggleReplyLike } = useServices();
+const patronStore = usePatronStore();
 
 const tier = computed(() => props.item.pageTipTier);
 const tierColor = computed(() => tier.value?.color);
@@ -43,6 +46,17 @@ const amountClass = computed(() => {
   return tierColor.value ? "" : "text-primary";
 });
 
+const tipLikeClass = computed(() => {
+  if (tierColor.value) {
+    return "tip-like hover:bg-transparent";
+  }
+
+  return [
+    "hover:text-primary hover:bg-transparent",
+    props.item.likedByMe ? "text-primary" : "text-default",
+  ];
+});
+
 const REPLY_PREVIEW_LENGTH = 180;
 
 const reply = computed(() => props.item.tipReplies?.[0]);
@@ -67,6 +81,73 @@ const toggleReply = () => {
 
 const replyStyle = computed(() => tipReplyStyle(props.replySettings));
 
+const canLike = computed(() => {
+  if (!patronStore.isLoggedIn || !patronStore.patron) return false;
+  return patronStore.patron.memberships.some(
+    (m) =>
+      m.page.path === props.slug && m.status === PatronMembershipStatus.ACTIVE,
+  );
+});
+
+const tipLikePending = ref(false);
+const replyLikePending = ref(false);
+
+const applyLikeResult = (
+  target: { likesCount?: number; likedByMe?: boolean },
+  result: { liked: boolean; likesCount: number },
+) => {
+  target.likedByMe = result.liked;
+  target.likesCount = result.likesCount;
+};
+
+const handleTipLike = async () => {
+  if (!canLike.value || tipLikePending.value) return;
+
+  const previous = {
+    likedByMe: !!props.item.likedByMe,
+    likesCount: props.item.likesCount ?? 0,
+  };
+  props.item.likedByMe = !previous.likedByMe;
+  props.item.likesCount = previous.likesCount + (previous.likedByMe ? -1 : 1);
+
+  tipLikePending.value = true;
+  try {
+    const result = await toggleTipLike(props.item.id);
+    applyLikeResult(props.item, result);
+  } catch {
+    props.item.likedByMe = previous.likedByMe;
+    props.item.likesCount = previous.likesCount;
+  } finally {
+    tipLikePending.value = false;
+  }
+};
+
+const handleReplyLike = async () => {
+  const replyItem = reply.value;
+  if (!canLike.value || !replyItem || replyLikePending.value) return;
+
+  const previous = {
+    likedByMe: !!replyItem.likedByMe,
+    likesCount: replyItem.likesCount ?? 0,
+  };
+  replyItem.likedByMe = !previous.likedByMe;
+  replyItem.likesCount = previous.likesCount + (previous.likedByMe ? -1 : 1);
+
+  replyLikePending.value = true;
+  try {
+    const result = await toggleReplyLike(replyItem.id);
+    applyLikeResult(replyItem, result);
+  } catch {
+    replyItem.likedByMe = previous.likedByMe;
+    replyItem.likesCount = previous.likesCount;
+  } finally {
+    replyLikePending.value = false;
+  }
+};
+
+const likeIcon = (liked?: boolean) =>
+  liked ? "i-heroicons-hand-thumb-up-solid" : "i-heroicons-hand-thumb-up";
+
 watch(
   () => reply.value?.message,
   () => {
@@ -85,6 +166,13 @@ watch(
         <div class="flex justify-between items-center">
           <div class="flex items-center gap-1 pb-1">
             <TipSourceIcon v-if="item.source" :source="item.source" />
+            <UTooltip
+              v-if="item.patronLevelName"
+              :text="item.patronLevelName"
+              :popper="{ placement: 'top' }"
+            >
+              <UIcon name="i-heroicons-star" class="w-4 h-4" />
+            </UTooltip>
             <p
               class="text-base font-medium"
               :class="{ 'opacity-80': item.private }"
@@ -100,9 +188,27 @@ watch(
             <UIcon name="i-heroicons-clock" class="opacity-80" />
           </UTooltip>
         </div>
-        <span :class="['flex pb-1 font-medium ', amountClass]">
-          {{ computedPrice }}
-        </span>
+        <div class="flex items-center justify-between gap-2 pb-1">
+          <span :class="['flex font-medium ', amountClass]">
+            {{ computedPrice }}
+          </span>
+          <div class="flex items-center gap-1">
+            <UButton
+              v-if="item.likesCount || canLike"
+              type="button"
+              variant="ghost"
+              :disabled="!canLike"
+              :padded="false"
+              :class="tipLikeClass"
+              @click="handleTipLike"
+            >
+              <UIcon :name="likeIcon(item.likedByMe)" size="16" />
+              <span v-if="item.likesCount" class="text-sm">{{
+                item.likesCount
+              }}</span>
+            </UButton>
+          </div>
+        </div>
       </div>
 
       <div :style="messageStyle" v-if="message || item.private">
@@ -112,6 +218,7 @@ watch(
         <div v-else v-html="message" />
       </div>
     </div>
+
     <div v-if="reply">
       <div class="mt-1 p-1.5 rounded-md" :style="replyStyle">
         <span>{{ name }} replied:</span>
@@ -130,6 +237,22 @@ watch(
             {{ replyPreview.toggleLabel }}
           </UButton>
         </p>
+        <div class="mt-1 flex items-center justify-end gap-1">
+          <UButton
+            v-if="reply?.likesCount || canLike"
+            type="button"
+            variant="ghost"
+            :disabled="!canLike"
+            :padded="false"
+            :class="['hover:opacity-80 hover:bg-transparent text-inherit']"
+            @click="handleReplyLike"
+          >
+            <UIcon :name="likeIcon(reply?.likedByMe)" size="16" />
+            <span v-if="reply?.likesCount" class="text-sm">{{
+              reply?.likesCount
+            }}</span>
+          </UButton>
+        </div>
       </div>
     </div>
   </div>
@@ -140,6 +263,14 @@ watch(
   a {
     color: inherit !important;
     text-decoration-color: inherit !important;
+  }
+
+  .tip-like {
+    color: inherit !important;
+
+    &:hover {
+      color: inherit !important;
+    }
   }
 }
 </style>

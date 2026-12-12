@@ -14,6 +14,7 @@ import type {
   CohostInvitationStatusEnum,
   SuperDmMessageSenderTypeEnum,
   TipSourceEnum,
+  PatronMessageStatus,
 } from "./enums";
 
 export type Numberic = string | number;
@@ -141,6 +142,9 @@ export interface Tip {
   pageTipTier?: PageTipTier;
   tipReplies?: TipReply[];
   source?: TipSourceEnum;
+  patronLevelName?: string;
+  likesCount?: number;
+  likedByMe?: boolean;
 }
 
 export interface TipTier {
@@ -155,6 +159,8 @@ export interface TipReply {
   message: string;
   createdAt?: string;
   updatedAt?: string;
+  likesCount?: number;
+  likedByMe?: boolean;
 }
 
 export interface TipTierField {
@@ -317,6 +323,99 @@ export interface PageTipTier {
   messageLength?: number;
   color?: string;
   sound?: UploadedFile;
+}
+
+export interface MembershipLevel {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  duration: number;
+  createdAt: string;
+}
+
+export interface PatronMessage {
+  id: number;
+  body: string;
+  sendDatetime: string;
+  status: PatronMessageStatus;
+  createdAt: string;
+  membershipLevels: MembershipLevel[];
+}
+
+export interface PatronMember {
+  name: string;
+}
+
+export interface StreamerMembership {
+  id: number;
+  memberName: string;
+  name: string;
+  description: string;
+  membershipLevel?: MembershipLevel;
+  durationStart: string;
+  durationEnd: string;
+}
+
+export interface PatronFormFields {
+  membershipLevelId?: number;
+  name?: string;
+  email?: string;
+  signal?: string;
+  simplex?: string;
+}
+
+export interface PatronMembership {
+  id: number;
+}
+
+export interface MembershipCreateResponse {
+  amount: string;
+  paymentAddress: string;
+  membership: PatronMembership;
+  recipients: PageRecipientShare[];
+  url?: string;
+  expiresAt: string;
+  // Only set when a new patron is created, not when a logged in patron is reused.
+  mnemonic?: string;
+}
+
+export interface SavedPatronKey {
+  mnemonic: string;
+}
+
+// Membership of a patron on a page. The name is the one used on that page.
+export interface PatronMembershipDetail extends StreamerMembership {
+  status: string;
+  page: StreamerPage;
+}
+
+export interface PatronPageMembership extends StreamerMembership {
+  status: string;
+}
+
+export interface PatronPageMembershipsResponse {
+  memberships: PatronPageMembership[];
+}
+
+export interface PatronContact {
+  channel: string;
+  destination: string;
+  enabled: boolean;
+  verified: boolean;
+}
+
+export interface Patron {
+  memberships: PatronMembershipDetail[];
+  contacts: PatronContact[];
+}
+
+export interface PatronResponse {
+  patron: Patron;
+}
+
+export interface PatronLoginResponse extends PatronResponse {
+  token: string;
 }
 
 export interface SuperDmMessage {
