@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PatronPageMembership } from "~/types";
+import type { PatronMembership } from "~/types";
 import { PatronMembershipStatus } from "~/types/enums";
 
 defineProps<{
-  memberships: PatronPageMembership[];
+  memberships: PatronMembership[];
 }>();
 
 const emit = defineEmits<{
@@ -11,8 +11,9 @@ const emit = defineEmits<{
 }>();
 
 const { getPatronMembershipStatus } = useConstants();
+const { dayjs } = useDate();
 
-const isActive = (m: PatronPageMembership) =>
+const isActive = (m: PatronMembership) =>
   m.status === PatronMembershipStatus.ACTIVE;
 </script>
 
@@ -48,7 +49,7 @@ const isActive = (m: PatronPageMembership) =>
         </UBadge>
         <span class="text-pale">
           {{ isActive(m) ? "Expires" : "Ended" }}
-          {{ new Date(m.durationEnd).toLocaleString() }}
+          {{ dayjs(m.durationEnd).format("L LT") }}
         </span>
       </div>
     </div>

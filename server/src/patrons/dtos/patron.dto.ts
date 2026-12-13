@@ -1,12 +1,9 @@
 import { Expose, Type } from 'class-transformer';
 import { PageDto } from 'src/pages/dtos/page.dto';
-import { StreamerMembershipDto } from '../patron-memberships/dtos/streamer-membership.dto';
+import { PatronMembershipDto } from '../patron-memberships/dtos/patron-membership.dto';
 
 // Membership of a patron on a page. The name is the one used on that page.
-export class PatronMembershipDetailDto extends StreamerMembershipDto {
-  @Expose()
-  status: string;
-
+export class PatronMembershipDetailDto extends PatronMembershipDto {
   @Expose()
   @Type(() => PageDto)
   page: PageDto;

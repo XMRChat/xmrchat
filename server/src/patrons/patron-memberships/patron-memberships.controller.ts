@@ -14,20 +14,15 @@ import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import { IsPublic } from 'src/shared/decorators/is-public.decorator';
 import { Serialize } from 'src/shared/interceptors/serialize.interceptor';
 import { User } from 'src/users/user.entity';
-import {
-  OptionalPatronAuthGuard,
-  PatronAuthGuard,
-} from '../patron-auth/patron-auth.guard';
+import { OptionalPatronAuthGuard } from '../patron-auth/optional-patron-auth.guard';
+import { PatronAuthGuard } from '../patron-auth/patron-auth.guard';
 import { PatronEntity } from '../patron.entity';
 import {
   CreateMembershipDto,
   MembershipCreateRO,
 } from './dtos/create-membership.dto';
 import { PatronMembersRO } from './dtos/patron-member.dto';
-import {
-  PatronPageMembershipsRO,
-  StreamerMembershipsRO,
-} from './dtos/streamer-membership.dto';
+import { PatronMembershipsRO } from './dtos/patron-membership.dto';
 import { UpdatePatronPageNameDto } from './dtos/update-patron-page-name.dto';
 import { PatronMembershipsService } from './patron-memberships.service';
 
@@ -69,7 +64,7 @@ export class PatronMembershipsController {
   @Get('/:pageSlug/my-memberships')
   @IsPublic()
   @UseGuards(PatronAuthGuard)
-  @Serialize(PatronPageMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findMyMembershipsOnPage(
     @Param('pageSlug') pageSlug: string,
     @CurrentPatron() currentPatron: PatronEntity,
@@ -77,10 +72,11 @@ export class PatronMembershipsController {
     const page = await this.pagesService.findByPath(pageSlug);
     if (!page) throw new NotFoundException('Page not found');
 
-    const memberships = await this.patronMembershipsService.findMyMembershipsOnPage(
-      currentPatron.id,
-      page,
-    );
+    const memberships =
+      await this.patronMembershipsService.findMyMembershipsOnPage(
+        currentPatron.id,
+        page,
+      );
     return { memberships };
   }
 
@@ -90,10 +86,10 @@ export class PatronMembershipsController {
   async updatePageName(
     @Param('pageSlug') pageSlug: string,
     @Body() dto: UpdatePatronPageNameDto,
-    @CurrentPatron() currentPatron: PatronEntity,
+    @CurrentPatron() patron: PatronEntity,
   ) {
     const name = await this.patronMembershipsService.updatePageName(
-      currentPatron.id,
+      patron.id,
       pageSlug,
       dto.name,
     );
@@ -109,20 +105,26 @@ export class PatronMembershipsController {
     @Body() dto: CreateMembershipDto,
     @CurrentPatron() patron?: PatronEntity,
   ) {
-    return await this.patronMembershipsService.createMembership(pageSlug, dto, patron);
+    return await this.patronMembershipsService.createMembership(
+      pageSlug,
+      dto,
+      patron,
+    );
   }
 
   @Get('/memberships/active')
-  @Serialize(StreamerMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findActiveMemberships(@CurrentUser() user: User) {
-    const memberships = await this.patronMembershipsService.findActiveMemberships(user);
+    const memberships =
+      await this.patronMembershipsService.findActiveMemberships(user);
     return { memberships };
   }
 
   @Get('/memberships/expired')
-  @Serialize(StreamerMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findExpiredMemberships(@CurrentUser() user: User) {
-    const memberships = await this.patronMembershipsService.findExpiredMemberships(user);
+    const memberships =
+      await this.patronMembershipsService.findExpiredMemberships(user);
     return { memberships };
   }
 }

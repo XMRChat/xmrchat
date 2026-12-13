@@ -40,6 +40,7 @@ const v = useVuelidate(
 
 const { getValidationAttrs } = useValidations(v);
 
+// Can we try better way for updating the name?
 watch(
   () => props.name,
   (name) => {
@@ -69,32 +70,34 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <form class="grid gap-6" @submit.prevent="handleSubmit">
-    <UFormGroup
-      size="lg"
-      label="Patron name"
-      :error="getValidationAttrs('name').error"
-      name="patronName"
-      help="Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires."
-    >
-      <UInput v-model="state.name" @blur="getValidationAttrs('name').onBlur" />
-    </UFormGroup>
+  <GeneralForm @submit="handleSubmit">
+    <div class="grid gap-6">
+      <UFormGroup
+        size="lg"
+        label="Patron name"
+        :error="getValidationAttrs('name').error"
+        name="patronName"
+        help="Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires."
+      >
+        <UInput v-model="state.name" @blur="getValidationAttrs('name').onBlur" />
+      </UFormGroup>
 
-    <UAlert
-      v-if="state.errorMessage"
-      color="red"
-      :description="state.errorMessage"
-      title="Failed to update name"
-    />
+      <UAlert
+        v-if="state.errorMessage"
+        color="red"
+        :description="state.errorMessage"
+        title="Failed to update name"
+      />
 
-    <UButton
-      size="lg"
-      type="submit"
-      :loading="state.loading"
-      :disabled="!state.name?.trim() || state.name.trim() === name"
-      class="w-fit"
-    >
-      Update name
-    </UButton>
-  </form>
+      <UButton
+        size="lg"
+        type="submit"
+        :loading="state.loading"
+        :disabled="!state.name?.trim() || state.name.trim() === name"
+        class="w-fit"
+      >
+        Update name
+      </UButton>
+    </div>
+  </GeneralForm>
 </template>

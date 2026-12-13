@@ -347,7 +347,7 @@ export interface PatronMember {
   name: string;
 }
 
-export interface StreamerMembership {
+export interface PatronMembership {
   id: number;
   memberName: string;
   name: string;
@@ -355,6 +355,7 @@ export interface StreamerMembership {
   membershipLevel?: MembershipLevel;
   durationStart: string;
   durationEnd: string;
+  status: string;
 }
 
 export interface PatronFormFields {
@@ -365,14 +366,14 @@ export interface PatronFormFields {
   simplex?: string;
 }
 
-export interface PatronMembership {
+export interface CreatedMembership {
   id: number;
 }
 
 export interface MembershipCreateResponse {
   amount: string;
   paymentAddress: string;
-  membership: PatronMembership;
+  membership: CreatedMembership;
   recipients: PageRecipientShare[];
   url?: string;
   expiresAt: string;
@@ -385,17 +386,8 @@ export interface SavedPatronKey {
 }
 
 // Membership of a patron on a page. The name is the one used on that page.
-export interface PatronMembershipDetail extends StreamerMembership {
-  status: string;
+export interface PatronMembershipDetail extends PatronMembership {
   page: StreamerPage;
-}
-
-export interface PatronPageMembership extends StreamerMembership {
-  status: string;
-}
-
-export interface PatronPageMembershipsResponse {
-  memberships: PatronPageMembership[];
 }
 
 export interface PatronContact {

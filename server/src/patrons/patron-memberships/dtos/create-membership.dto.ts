@@ -39,7 +39,7 @@ export class CreateMembershipDto {
   // simplex?: string;
 }
 
-export class PatronMembershipDto {
+export class CreatedMembershipDto {
   @Expose()
   id: number;
 }
@@ -53,8 +53,8 @@ export class MembershipCreateRO {
   paymentAddress: string;
 
   @Expose()
-  @Type(() => PatronMembershipDto)
-  membership: PatronMembershipDto;
+  @Type(() => CreatedMembershipDto)
+  membership: CreatedMembershipDto;
 
   @Expose()
   @Type(() => PageRecipientShareDto)

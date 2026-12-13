@@ -110,13 +110,10 @@ const v = useVuelidate<State["form"]>(
 
 const { getValidationAttrs } = useValidations(v);
 
+// Better way to update patron name rather than direct prop?
 onMounted(() => {
-  updatePatronName(props.patronName);
+  if (props.patronName && !state.form.name) state.form.name = props.patronName;
 });
-
-const updatePatronName = (name?: string) => {
-  if (name && !state.form.name) state.form.name = name;
-};
 
 const handleSubmit = async () => {
   v.value.$touch();
