@@ -75,10 +75,11 @@ export class PatronMembershipsController {
     const page = await this.pagesService.findByPath(pageSlug);
     if (!page) throw new NotFoundException('Page not found');
 
-    const memberships = await this.patronMembershipsService.findMyMembershipsOnPage(
-      currentPatron.id,
-      page,
-    );
+    const memberships =
+      await this.patronMembershipsService.findMyMembershipsOnPage(
+        currentPatron.id,
+        page,
+      );
     return { memberships };
   }
 
@@ -88,10 +89,10 @@ export class PatronMembershipsController {
   async updatePageName(
     @Param('pageSlug') pageSlug: string,
     @Body() dto: UpdatePatronPageNameDto,
-    @CurrentPatron() currentPatron: PatronEntity,
+    @CurrentPatron() patron: PatronEntity,
   ) {
     const name = await this.patronMembershipsService.updatePageName(
-      currentPatron.id,
+      patron.id,
       pageSlug,
       dto.name,
     );
@@ -107,20 +108,26 @@ export class PatronMembershipsController {
     @Body() dto: CreateMembershipDto,
     @CurrentPatron() patron?: PatronEntity,
   ) {
-    return await this.patronMembershipsService.createMembership(pageSlug, dto, patron);
+    return await this.patronMembershipsService.createMembership(
+      pageSlug,
+      dto,
+      patron,
+    );
   }
 
   @Get('/memberships/active')
   @Serialize(StreamerMembershipsRO)
   async findActiveMemberships(@CurrentUser() user: User) {
-    const memberships = await this.patronMembershipsService.findActiveMemberships(user);
+    const memberships =
+      await this.patronMembershipsService.findActiveMemberships(user);
     return { memberships };
   }
 
   @Get('/memberships/expired')
   @Serialize(StreamerMembershipsRO)
   async findExpiredMemberships(@CurrentUser() user: User) {
-    const memberships = await this.patronMembershipsService.findExpiredMemberships(user);
+    const memberships =
+      await this.patronMembershipsService.findExpiredMemberships(user);
     return { memberships };
   }
 }
