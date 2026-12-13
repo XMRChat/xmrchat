@@ -1,7 +1,7 @@
 import { Expose, Transform, Type } from 'class-transformer';
 import { MembershipLevelDto } from '../../membership-levels/dtos/membership-level.dto';
 
-export class StreamerMembershipDto {
+export class PatronMembershipDto {
   @Expose()
   id: number;
 
@@ -24,21 +24,13 @@ export class StreamerMembershipDto {
 
   @Expose()
   durationEnd: Date;
-}
 
-export class StreamerMembershipsRO {
-  @Expose()
-  @Type(() => StreamerMembershipDto)
-  memberships: StreamerMembershipDto[];
-}
-
-export class PatronPageMembershipDto extends StreamerMembershipDto {
   @Expose()
   status: string;
 }
 
-export class PatronPageMembershipsRO {
+export class PatronMembershipsRO {
   @Expose()
-  @Type(() => PatronPageMembershipDto)
-  memberships: PatronPageMembershipDto[];
+  @Type(() => PatronMembershipDto)
+  memberships: PatronMembershipDto[];
 }

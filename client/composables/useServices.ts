@@ -6,9 +6,9 @@ import type {
   Numberic,
   PageSetting,
   PatronLoginResponse,
-  PatronPageMembershipsResponse,
   PatronResponse,
   SlugReservationResponse,
+  PatronMembership,
   StreamerPage,
   Tip,
   TipCreationResponse,
@@ -49,7 +49,7 @@ export const useServices = () => {
   };
 
   const getMyPageMemberships = async (pageSlug: string) => {
-    const res = await axios.get<PatronPageMembershipsResponse>(
+    const res = await axios.get<{ memberships: PatronMembership[] }>(
       `/patrons/${pageSlug}/my-memberships`,
     );
     return res.data;

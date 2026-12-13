@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StreamerMembership } from "~/types";
+import type { PatronMembership } from "~/types";
 
 const { t } = useI18n();
 const { axios } = useApp();
@@ -7,7 +7,7 @@ const { dayjs } = useDate();
 
 const { data, pending } = useLazyAsyncData(
   async () => {
-    const { data } = await axios.get<{ memberships: StreamerMembership[] }>(
+    const { data } = await axios.get<{ memberships: PatronMembership[] }>(
       `/patrons/memberships/active`,
     );
     return data.memberships;

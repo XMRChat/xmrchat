@@ -5,7 +5,7 @@ import type {
   MembershipLevel,
   PatronFormFields,
   PatronMember,
-  PatronPageMembership,
+  PatronMembership,
 } from "~/types";
 import { TipDisplayMode } from "~/types/enums";
 
@@ -71,7 +71,7 @@ const { data: pageMemberships, refresh: refreshPageMemberships } =
   await useLazyAsyncData(
     `streamer-${streamerId.value}-patron-memberships`,
     async () => {
-      if (!patronStore.token) return [] as PatronPageMembership[];
+      if (!patronStore.token) return [] as PatronMembership[];
       const { memberships } = await getMyPageMemberships(streamerId.value);
       return memberships;
     },

@@ -22,10 +22,7 @@ import {
   MembershipCreateRO,
 } from './dtos/create-membership.dto';
 import { PatronMembersRO } from './dtos/patron-member.dto';
-import {
-  PatronPageMembershipsRO,
-  StreamerMembershipsRO,
-} from './dtos/streamer-membership.dto';
+import { PatronMembershipsRO } from './dtos/patron-membership.dto';
 import { UpdatePatronPageNameDto } from './dtos/update-patron-page-name.dto';
 import { PatronMembershipsService } from './patron-memberships.service';
 
@@ -67,7 +64,7 @@ export class PatronMembershipsController {
   @Get('/:pageSlug/my-memberships')
   @IsPublic()
   @UseGuards(PatronAuthGuard)
-  @Serialize(PatronPageMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findMyMembershipsOnPage(
     @Param('pageSlug') pageSlug: string,
     @CurrentPatron() currentPatron: PatronEntity,
@@ -116,7 +113,7 @@ export class PatronMembershipsController {
   }
 
   @Get('/memberships/active')
-  @Serialize(StreamerMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findActiveMemberships(@CurrentUser() user: User) {
     const memberships =
       await this.patronMembershipsService.findActiveMemberships(user);
@@ -124,7 +121,7 @@ export class PatronMembershipsController {
   }
 
   @Get('/memberships/expired')
-  @Serialize(StreamerMembershipsRO)
+  @Serialize(PatronMembershipsRO)
   async findExpiredMemberships(@CurrentUser() user: User) {
     const memberships =
       await this.patronMembershipsService.findExpiredMemberships(user);

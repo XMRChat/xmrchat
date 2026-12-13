@@ -1,9 +1,9 @@
 <script setup lang="ts">
-import type { PatronPageMembership } from "~/types";
+import type { PatronMembership } from "~/types";
 import { PatronMembershipStatus } from "~/types/enums";
 
 defineProps<{
-  memberships: PatronPageMembership[];
+  memberships: PatronMembership[];
 }>();
 
 const emit = defineEmits<{
@@ -13,7 +13,7 @@ const emit = defineEmits<{
 const { getPatronMembershipStatus } = useConstants();
 const { dayjs } = useDate();
 
-const isActive = (m: PatronPageMembership) =>
+const isActive = (m: PatronMembership) =>
   m.status === PatronMembershipStatus.ACTIVE;
 </script>
 
