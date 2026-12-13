@@ -14,10 +14,8 @@ import { CurrentUser } from 'src/shared/decorators/current-user.decorator';
 import { IsPublic } from 'src/shared/decorators/is-public.decorator';
 import { Serialize } from 'src/shared/interceptors/serialize.interceptor';
 import { User } from 'src/users/user.entity';
-import {
-  OptionalPatronAuthGuard,
-  PatronAuthGuard,
-} from '../patron-auth/patron-auth.guard';
+import { OptionalPatronAuthGuard } from '../patron-auth/optional-patron-auth.guard';
+import { PatronAuthGuard } from '../patron-auth/patron-auth.guard';
 import { PatronEntity } from '../patron.entity';
 import {
   CreateMembershipDto,
