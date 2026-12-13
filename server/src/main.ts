@@ -6,6 +6,9 @@ import { useContainer } from 'class-validator';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
+  // Traefik is the only reverse-proxy hop; use its X-Forwarded-For for req.ip
+  // (throttler, logging). Keep hop count at 1 so client-spoofed headers are ignored.
+  app.set('trust proxy', 1);
   app.useGlobalPipes(new I18nValidationPipe({ whitelist: true }));
   app.useGlobalFilters(
     new I18nValidationExceptionFilter({ detailedErrors: false }),
