@@ -123,12 +123,12 @@ const linkProps = { padded: false, target: "_blank", variant: "link" } as any; /
             variant="ghost"
             color="gray"
             :items="[
+              { label: $t('forFans.title'), slot: 'one', defaultOpen: true },
               {
                 label: $t('forContentCreators.title'),
-                slot: 'one',
+                slot: 'two',
                 defaultOpen: true,
               },
-              { label: $t('forFans.title'), slot: 'two', defaultOpen: true },
             ]"
           >
             <template #default="{ item, open }">
@@ -148,6 +148,11 @@ const linkProps = { padded: false, target: "_blank", variant: "link" } as any; /
               </UButton>
             </template>
             <template #one>
+              <div>
+                <p>{{ $t("forFans.description") }}</p>
+              </div>
+            </template>
+            <template #two>
               <div class="">
                 <p class="pb-2">
                   {{ $t("forContentCreators.description.main") }}
@@ -227,12 +232,6 @@ const linkProps = { padded: false, target: "_blank", variant: "link" } as any; /
                     <p></p>
                   </div>
                 </div>
-              </div>
-            </template>
-
-            <template #two>
-              <div>
-                <p>{{ $t("forFans.description") }}</p>
               </div>
             </template>
           </UAccordion>
