@@ -12,7 +12,7 @@ import { UsersModule } from 'src/users/users.module';
 import { NotificationsModule } from 'src/notifications/notifications.module';
 import { UserTokensModule } from './user-tokens/user-tokens.module';
 import { PagesModule } from 'src/pages/pages.module';
-import { ThrottlerGuard } from '@nestjs/throttler';
+import { LoggingThrottlerGuard } from './guards/logging-throttler.guard';
 
 @Global()
 @Module({
@@ -46,7 +46,7 @@ import { ThrottlerGuard } from '@nestjs/throttler';
     },
     {
       provide: APP_GUARD,
-      useClass: ThrottlerGuard,
+      useClass: LoggingThrottlerGuard,
     },
   ],
   controllers: [AuthController],
