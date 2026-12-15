@@ -18,7 +18,7 @@ const { money } = useMoney();
       <h1 class="font-bold text-6xl">{{ t("xmrchat") }}</h1>
       <!-- <p class="description">{{ t("heroDescription") }}</p> -->
       <p class="description">
-        Content creators, make your own XMRChat tip page for only 0.01 XMR (${{
+        Content creators, make your own tip page for only 0.01 XMR (${{
           xmrToFiat(0.01).toFixed(2)
         }}), and start accepting crypto superchats for your podcast or live show
         today!
