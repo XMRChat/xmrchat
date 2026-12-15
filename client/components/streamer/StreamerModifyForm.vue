@@ -72,6 +72,7 @@ const state = reactive<State>({
     twitchChannel: undefined,
     isPublic: true,
     tipDisplayMode: undefined,
+    displayTipDates: false,
     fiat: undefined,
     bio: undefined,
   },
@@ -169,6 +170,7 @@ const handleSubmit = async () => {
         isPublic: state.form.isPublic,
         tipDisplayMode: state.form.tipDisplayMode,
         messageTipDisplayMode: state.form.messageTipDisplayMode,
+        displayTipDates: state.form.displayTipDates,
         fiat: state.form.fiat,
         minTipAmount: state.form.minTipAmount?.toString() || null,
         expirationMinutes: state.form.expirationMinutes || null,
@@ -234,6 +236,7 @@ const getPage = async () => {
     minTipAmount: page.minTipAmount,
     tipDisplayMode: page.tipDisplayMode,
     messageTipDisplayMode: page.messageTipDisplayMode,
+    displayTipDates: page.displayTipDates,
     fiat: page.fiat,
     expirationMinutes: page.expirationMinutes,
     tiers: page.tiers || [],
@@ -435,6 +438,15 @@ const handleBannerUpload = (file: UploadedFile) => {
           />
         </UFormGroup>
       </div>
+
+      <UFormGroup
+        v-if="editable"
+        size="lg"
+        label="Display tip dates"
+        help="Display datetime xmrchats are received on the Tip page"
+      >
+        <UToggle v-model="state.form.displayTipDates" class="mt-2" />
+      </UFormGroup>
 
       <div class="both" v-if="editable">
         <UFormGroup

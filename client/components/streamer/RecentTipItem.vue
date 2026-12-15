@@ -7,6 +7,7 @@ const props = defineProps<{
   slug: string;
   disappearText?: string;
   computedPrice?: string;
+  date?: string;
   message?: string;
   replySettings?: TipReplySettings;
   name?: string;
@@ -192,7 +193,7 @@ watch(
           <span :class="['flex font-medium ', amountClass]">
             {{ computedPrice }}
           </span>
-          <div class="flex items-center gap-1">
+          <div class="flex items-center gap-2">
             <UButton
               v-if="item.likesCount || canLike"
               type="button"
@@ -203,10 +204,11 @@ watch(
               @click="handleTipLike"
             >
               <UIcon :name="likeIcon(item.likedByMe)" size="16" />
-              <span v-if="item.likesCount" class="text-sm">{{
+              <span v-if="item.likesCount" class="text-xs">{{
                 item.likesCount
               }}</span>
             </UButton>
+            <span v-if="date" class="text-sm text-pale">{{ date }}</span>
           </div>
         </div>
       </div>

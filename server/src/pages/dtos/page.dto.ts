@@ -45,6 +45,9 @@ export class PageDto {
   messageTipDisplayMode: string;
 
   @Expose()
+  displayTipDates: boolean;
+
+  @Expose()
   expirationMinutes: number;
 
   @Expose()

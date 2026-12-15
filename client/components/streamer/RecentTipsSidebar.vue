@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StreamerPage, TipReplySettings } from "~/types";
+import type { StreamerPage, Tip, TipReplySettings } from "~/types";
 import { FiatEnum, TipDisplayMode } from "~/types/enums";
 
 const props = defineProps<{
@@ -43,6 +43,11 @@ const getComputedPrice = (amount?: string) => {
   return generalState.tipDisplayValue === TipDisplayMode.XMR
     ? `${xmr} XMR`
     : money(fiat.toFixed(2), props.page?.fiat);
+};
+
+const getTipDate = (item: Tip) => {
+  if (!props.page?.displayTipDates) return undefined;
+  return dayjs(item.createdAt).format("L LT");
 };
 
 const { getFiat } = useConstants();
@@ -94,6 +99,7 @@ const { getDisappearText } = useTip({
             :slug="slug"
             :disappearText="getDisappearText(item.createdAt)"
             :computedPrice="getComputedPrice(item.payment?.amount)"
+            :date="getTipDate(item)"
             :message="markdownAndSanitize(item?.message)"
             :name="page?.name || page?.path"
             :replySettings="tipReplySettings"
