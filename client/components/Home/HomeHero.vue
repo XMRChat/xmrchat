@@ -1,6 +1,8 @@
 <script lang="ts" setup>
 const { toStreamerDisplay, toCreators } = useRouteLocation();
 const { t } = useI18n();
+const { xmrToFiat } = useXmrPrice();
+const { money } = useMoney();
 </script>
 
 <template>
@@ -14,7 +16,13 @@ const { t } = useI18n();
     </div>
     <div class="content-side">
       <h1 class="font-bold text-6xl">{{ t("xmrchat") }}</h1>
-      <p class="description">{{ t("heroDescription") }}</p>
+      <!-- <p class="description">{{ t("heroDescription") }}</p> -->
+      <p class="description">
+        Content creators, make your own XMRChat tip page for only 0.01 XMR (${{
+          xmrToFiat(0.01).toFixed(2)
+        }}), and start accepting crypto superchats for your podcast or live show
+        today!
+      </p>
       <div class="flex gap-2 flex-wrap">
         <UButton size="xl" :to="toStreamerDisplay()">
           {{ t("creatorsStartHere") }}
