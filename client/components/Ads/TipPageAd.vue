@@ -3,12 +3,12 @@ const { toCreateAd } = useRouteLocation();
 
 const ads = [
   {
-    url: "https://www.youtube.com/@historia_ciencia_o_ficcion",
-    image: "/images/ads/image.png",
-  },
-  {
     url: "https://sageswap.io/",
     image: "/images/ads/image.jpg",
+  },
+  {
+    url: "https://www.youtube.com/@historia_ciencia_o_ficcion",
+    image: "/images/ads/image.png",
   },
 ];
 
