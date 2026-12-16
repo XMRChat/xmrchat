@@ -14,7 +14,7 @@ const { relativeDate, dayjs } = useDate();
 
 const { xmrToFiat } = useXmrPrice();
 const { money } = useMoney();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { markdownAndSanitize } = useMarkdown();
 
 const { data, refresh, pending, error } = useLazyAsyncData(
@@ -47,7 +47,13 @@ const getComputedPrice = (amount?: string) => {
 
 const getTipDate = (item: Tip) => {
   if (!props.page?.displayTipDates) return undefined;
-  return dayjs(item.createdAt).format("L LT");
+  const intlLocale = locale.value === "pcm" ? "en" : locale.value;
+  return new Intl.DateTimeFormat(intlLocale, {
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+  }).format(dayjs(item.createdAt).toDate());
 };
 
 const { getFiat } = useConstants();
