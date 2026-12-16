@@ -181,20 +181,38 @@ watch(
               {{ item.private ? $t("private.title") : item.name }}
             </p>
           </div>
-          <UTooltip
-            v-if="disappearText"
-            :popper="{ placement: 'top' }"
-            :text="disappearText"
-          >
-            <UIcon name="i-heroicons-clock" class="opacity-80" />
-          </UTooltip>
+          <div class="flex items-center gap-2">
+            <span v-if="date" class="text-sm opacity-80">{{ date }}</span>
+            <UTooltip
+              v-if="disappearText"
+              :popper="{ placement: 'top' }"
+              :text="disappearText"
+            >
+              <UIcon name="i-heroicons-clock" class="opacity-80" />
+            </UTooltip>
+          </div>
         </div>
         <div class="flex items-center justify-between gap-2 pb-1">
           <span :class="['flex font-medium ', amountClass]">
             {{ computedPrice }}
           </span>
-          <div class="flex items-center gap-2">
-            <span v-if="date" class="text-sm opacity-80">{{ date }}</span>
+          <div
+            v-if="item.likesCount || canLike"
+            class="flex items-center gap-2"
+          >
+            <UButton
+              type="button"
+              variant="ghost"
+              :disabled="!canLike"
+              :padded="false"
+              :class="tipLikeClass"
+              @click="handleTipLike"
+            >
+              <UIcon :name="likeIcon(item.likedByMe)" size="16" />
+              <span v-if="item.likesCount" class="text-xs">{{
+                item.likesCount
+              }}</span>
+            </UButton>
           </div>
         </div>
       </div>
@@ -204,22 +222,6 @@ watch(
           {{ $t("tipPrivateMessage") }}
         </p>
         <div v-else v-html="message" />
-
-        <div v-if="item.likesCount || canLike" class="flex justify-end pt-1">
-          <UButton
-            type="button"
-            variant="ghost"
-            :disabled="!canLike"
-            :padded="false"
-            :class="tipLikeClass"
-            @click="handleTipLike"
-          >
-            <UIcon :name="likeIcon(item.likedByMe)" size="16" />
-            <span v-if="item.likesCount" class="text-xs">{{
-              item.likesCount
-            }}</span>
-          </UButton>
-        </div>
       </div>
     </div>
 

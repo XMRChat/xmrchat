@@ -442,7 +442,7 @@ const handleBannerUpload = (file: UploadedFile) => {
       <UFormGroup
         v-if="editable"
         size="lg"
-        label="Display tip dates"
+        label="Display tip datetime"
         help="Display datetime xmrchats are received on the Tip page"
       >
         <UToggle v-model="state.form.displayTipDates" class="mt-2" />
