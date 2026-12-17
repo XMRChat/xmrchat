@@ -61,7 +61,8 @@ export default {
   donate: "Donar",
 
   xmrchat: "XMRChat",
-  heroDescription: "De propinas en criptomonedas a sus streamers favoritos.",
+  heroDescription:
+    "Creadores de contenido, ¡crea tu propia página de propinas por solo 0,01 XMR (${xmrToFiat}) y empieza hoy mismo a recibir superchats en cripto en tu pódcast o programa en directo!",
   findCreators: "Encontrar creadores",
   creatorsStartHere: "Los creadores comienzan aquí",
   fansTippingStats:

@@ -63,7 +63,7 @@ export default {
 
   xmrchat: "XMRChat",
   heroDescription:
-    "Offrez des pourboires en cryptomonnaie à vos streamers préférés.",
+    "Créateurs de contenu, créez votre propre page de pourboires pour seulement 0,01 XMR (${xmrToFiat}) et commencez dès aujourd'hui à recevoir des superchats en crypto pour votre podcast ou votre émission en direct !",
   findCreators: "Trouver des Créateurs",
   creatorsStartHere: "Les Créateurs commencent ici",
   fansTippingStats:

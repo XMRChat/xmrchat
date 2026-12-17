@@ -61,7 +61,8 @@ export default {
   donate: "Пожертвовать",
 
   xmrchat: "XMRChat",
-  heroDescription: "Поддержите любимого стримера криптовалютой.",
+  heroDescription:
+    "Авторы контента, создайте собственную страницу для донатов всего за 0,01 XMR (${xmrToFiat}) и уже сегодня начните принимать криптосуперчаты на своём подкасте или в прямом эфире!",
   findCreators: "Найти авторов",
   creatorsStartHere: "Начало для авторов",
   fansTippingStats:

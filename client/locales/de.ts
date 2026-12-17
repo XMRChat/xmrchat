@@ -61,7 +61,8 @@ export default {
   donate: "Spenden",
 
   xmrchat: "XMRChat",
-  heroDescription: "Unterstütze deinen Lieblings-Streamer mit Kryptowährung",
+  heroDescription:
+    "Content Creator, erstellt eure eigene Trinkgeldseite für nur 0,01 XMR (${xmrToFiat}) und empfangt noch heute Krypto-Superchats für euren Podcast oder eure Liveshow!",
   findCreators: "Creator finden",
   creatorsStartHere: "Creator starten hier",
   fansTippingStats:

@@ -61,7 +61,9 @@ export default {
   donate: "Donate",
 
   xmrchat: "XMRChat",
-  heroDescription: "Tip your favorite streamer in cryptocurrency.",
+  // heroDescription: "Tip your favorite streamer in cryptocurrency.",
+  heroDescription:
+    "Content creators, make your own tip page for only 0.01 XMR (${xmrToFiat}), and start accepting crypto superchats for your podcast or live show today!",
   findCreators: "Find Creators",
   creatorsStartHere: "Creators Start Here",
   fansTippingStats:

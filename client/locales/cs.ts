@@ -59,7 +59,8 @@ export default {
   donate: "Přispět",
 
   xmrchat: "XMRChat",
-  heroDescription: "Podpořte svého oblíbeného streamera kryptoměnou.",
+  heroDescription:
+    "Tvůrci obsahu, vytvořte si vlastní stránku pro spropitné za pouhých 0,01 XMR (${xmrToFiat}) a začněte ještě dnes přijímat krypto superchaty ve svém podcastu nebo živém vysílání!",
   findCreators: "Najít tvůrce",
   creatorsStartHere: "Tvůrci začínají zde",
   fansTippingStats:

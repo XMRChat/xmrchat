@@ -59,7 +59,8 @@ export default {
   donate: "Lahjoita",
 
   xmrchat: "XMRChat",
-  heroDescription: "Tue suosikkistriimaajaasi Monerolla.",
+  heroDescription:
+    "Sisällöntuottajat, tehkää oma tippisivunne vain 0,01 XMR:llä (${xmrToFiat}) ja alkakaa vastaanottaa kryptosuperchatteja podcastiinne tai live-lähetykseenne jo tänään!",
   findCreators: "Etsi sisällöntuottajia",
   creatorsStartHere: "Sisällöntuottajille: Aloita tästä",
   fansTippingStats:

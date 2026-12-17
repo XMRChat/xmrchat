@@ -58,7 +58,8 @@ export default {
   donate: "후원하기",
 
   xmrchat: "XMRChat",
-  heroDescription: "좋아하는 스트리머에게 암호화폐로 팁을 주세요.",
+  heroDescription:
+    "콘텐츠 크리에이터 여러분, 단 0.01 XMR(${xmrToFiat})로 나만의 후원 페이지를 만들고, 오늘부터 팟캐스트나 라이브 방송에서 암호화폐 슈퍼챗을 받아 보세요!",
   findCreators: "크리에이터 찾기",
   creatorsStartHere: "크리에이터는 여기서 시작하세요",
   fansTippingStats:

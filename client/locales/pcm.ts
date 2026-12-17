@@ -59,7 +59,8 @@ export default {
   donate: "Donate",
 
   xmrchat: "XMRChat",
-  heroDescription: "Send crypto tip give your best streamer.",
+  heroDescription:
+    "Content creators, make una own tip page for only 0.01 XMR (${xmrToFiat}), and start to dey collect crypto superchats for una podcast abi live show today!",
   findCreators: "Find Creators",
   creatorsStartHere: "Creators go start here",
   fansTippingStats:

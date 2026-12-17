@@ -58,7 +58,8 @@ export default {
   donate: "تبرع",
 
   xmrchat: "XMRChat",
-  heroDescription: "تبرّع لصانع المحتوى المفضل لديك بالعملات المشفرة",
+  heroDescription:
+    "صنّاع المحتوى، أنشئوا صفحة الإكراميات الخاصة بكم مقابل 0.01 XMR فقط (${xmrToFiat})، وابدؤوا اليوم في استقبال رسائل السوبر شات بالعملات المشفرة في البودكاست أو البث المباشر!",
   findCreators: "البحث عن صانعي المحتوى",
   creatorsStartHere: "اشترك الآن",
   fansTippingStats:
