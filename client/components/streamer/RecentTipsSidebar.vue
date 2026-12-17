@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import type { StreamerPage, TipReplySettings } from "~/types";
+import type { StreamerPage, Tip, TipReplySettings } from "~/types";
 import { FiatEnum, TipDisplayMode } from "~/types/enums";
 
 const props = defineProps<{
@@ -14,7 +14,7 @@ const { relativeDate, dayjs } = useDate();
 
 const { xmrToFiat } = useXmrPrice();
 const { money } = useMoney();
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const { markdownAndSanitize } = useMarkdown();
 
 const { data, refresh, pending, error } = useLazyAsyncData(
@@ -43,6 +43,17 @@ const getComputedPrice = (amount?: string) => {
   return generalState.tipDisplayValue === TipDisplayMode.XMR
     ? `${xmr} XMR`
     : money(fiat.toFixed(2), props.page?.fiat);
+};
+
+const getTipDate = (item: Tip) => {
+  if (!props.page?.displayTipDates) return undefined;
+  const intlLocale = locale.value === "pcm" ? "en" : locale.value;
+  return new Intl.DateTimeFormat(intlLocale, {
+    month: "numeric",
+    day: "numeric",
+    hour: "numeric",
+    minute: "numeric",
+  }).format(dayjs(item.createdAt).toDate());
 };
 
 const { getFiat } = useConstants();
@@ -94,6 +105,7 @@ const { getDisappearText } = useTip({
             :slug="slug"
             :disappearText="getDisappearText(item.createdAt)"
             :computedPrice="getComputedPrice(item.payment?.amount)"
+            :date="getTipDate(item)"
             :message="markdownAndSanitize(item?.message)"
             :name="page?.name || page?.path"
             :replySettings="tipReplySettings"

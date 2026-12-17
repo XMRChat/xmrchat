@@ -63,6 +63,10 @@ export class CreatePageBaseDto {
   messageTipDisplayMode?: TipDisplayMode;
 
   @IsBoolean()
+  @IsOptional()
+  displayTipDates?: boolean;
+
+  @IsBoolean()
   isPublic: boolean;
 
   @IsNumber()

@@ -74,6 +74,9 @@ export class Page {
   @Column({ nullable: true })
   messageTipDisplayMode: string; // xmr or fiat
 
+  @Column('boolean', { default: false })
+  displayTipDates: boolean;
+
   @Column({ nullable: true, default: 'usd' })
   fiat: string;
 
