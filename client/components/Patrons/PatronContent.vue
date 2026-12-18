@@ -140,7 +140,7 @@ defineExpose({
   <div class="pt-4 grid gap-10">
     <div>
       <div class="flex items-center justify-between gap-2 mb-4 flex-wrap">
-        <h2 class="text-lg font-medium">Membership Levels</h2>
+        <h2 class="text-lg font-medium">{{ $t("membershipLevels") }}</h2>
         <UTooltip
           :text="
             t('tipDisplayValueTooltip', {
@@ -190,10 +190,10 @@ defineExpose({
         <UFormGroup
           v-if="!existingName"
           size="lg"
-          label="Patron name"
+          :label="$t('patronName')"
           :error="getValidationAttrs('name').error"
           name="name"
-          help="Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires."
+          :help="$t('patronNameHelp')"
         >
           <UInput
             v-model="state.form.name"
@@ -202,11 +202,11 @@ defineExpose({
         </UFormGroup>
 
         <template v-if="!patronStore.isLoggedIn">
-          <p>Receive renewal reminder 24 hours before expiration.</p>
+          <p>{{ $t("receiveRenewalBeforeExpiration") }}</p>
 
           <UFormGroup
             size="lg"
-            label="Email  (Optional)"
+            :label="$t('emailOptional')"
             :error="getValidationAttrs('email').error"
             name="email"
           >
@@ -218,7 +218,7 @@ defineExpose({
 
           <UFormGroup
             size="lg"
-            label="Signal (Optional)"
+            :label="$t('signalOptional')"
             :error="getValidationAttrs('signal').error"
             name="signal"
           >
@@ -247,7 +247,7 @@ defineExpose({
           <UAlert
             color="red"
             :description="state.errorMessage"
-            title="Failed to start membership"
+            :title="$t('failedToStartMembership')"
           >
           </UAlert>
         </div>
@@ -259,7 +259,9 @@ defineExpose({
             :loading="state.loading"
             class="flex items-center gap-2 w-fit"
           >
-            {{ hasActiveMembership ? "Renew membership" : "Become a Patron" }}
+            {{
+              hasActiveMembership ? $t("renewMembership") : $t("becomePatron")
+            }}
           </UButton>
           <UButton
             v-if="!patronStore.isLoggedIn"
@@ -267,7 +269,7 @@ defineExpose({
             variant="soft"
             @click="emit('login')"
           >
-            Patron login
+            {{ $t("patronLogin") }}
           </UButton>
         </div>
       </div>

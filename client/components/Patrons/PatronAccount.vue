@@ -85,21 +85,21 @@ const handleUpdateContacts = async () => {
 <template>
   <div>
     <PageTitle
-      title="Patron account"
-      description="View your memberships across pages and your contact information."
+      :title="$t('patronAccount')"
+      :description="$t('patronAccountDes')"
     />
 
     <div class="flex justify-end mb-10">
       <UButton variant="soft" color="red" @click="emit('logout')">
-        Log out
+        {{ $t("logout") }}
       </UButton>
     </div>
 
     <div class="flex flex-col gap-16">
       <div>
-        <h2 class="text-lg font-medium">Memberships</h2>
+        <h2 class="text-lg font-medium">{{ $t("memberships") }}</h2>
         <p class="text-sm text-pale mb-4">
-          All pages you have joined as a Patron.
+          {{ $t("joinedPagesAsPatron") }}
         </p>
 
         <NoItems v-if="!patron?.memberships?.length" />
@@ -125,7 +125,11 @@ const handleUpdateContacts = async () => {
                   >
                     {{ m.page?.name || m.page?.path }}
                   </UButton>
-                  <span>Patron name: {{ m.memberName }}</span>
+                  <span>
+                    {{
+                      $t("patronNameMember", { memberName: m.memberName })
+                    }}</span
+                  >
                   <span class="text-pale">{{ m.name }}</span>
                 </div>
               </div>
@@ -148,7 +152,7 @@ const handleUpdateContacts = async () => {
                     class="mt-1"
                     :padded="false"
                   >
-                    Renew membership
+                    {{ $t("renewMembership") }}
                     <UIcon name="i-heroicons-arrow-right" />
                   </UButton>
                 </div>
@@ -159,9 +163,9 @@ const handleUpdateContacts = async () => {
       </div>
 
       <div>
-        <h2 class="text-lg font-medium">Recovery key</h2>
+        <h2 class="text-lg font-medium">{{ $t("recoveryKey") }}</h2>
         <p class="text-sm text-pale mb-4">
-          Recovery key saved on this browser.
+          {{ $t("recoverySavedBrowser") }}
         </p>
 
         <div v-if="keyPending" class="grid gap-2">
@@ -169,7 +173,7 @@ const handleUpdateContacts = async () => {
           <USkeleton class="h-10 w-full" />
         </div>
 
-        <UFormGroup v-else-if="savedKey" label="Recovery key">
+        <UFormGroup v-else-if="savedKey" :label="$t('recoveryKey')">
           <CopyInput
             :text="savedKey.mnemonic"
             :showIcon="false"
@@ -177,19 +181,19 @@ const handleUpdateContacts = async () => {
           />
         </UFormGroup>
 
-        <NoItems v-else text="No saved key on this browser." />
+        <NoItems v-else :text="$t('noSavedKeyBrowser')" />
       </div>
 
       <div>
-        <h2 class="text-lg font-medium">Contacts</h2>
+        <h2 class="text-lg font-medium">{{ $t("contacts") }}</h2>
         <p class="text-sm text-pale mb-4">
-          Receive Patron renewal reminder 24 hours before expiration.
+          {{ $t("receivePatronRenewalReminder") }}
         </p>
 
         <div class="">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <UFormGroup
-              label="Email (Optional)"
+              :label="$t('emailOptional')"
               :error="getValidationAttrs('email').error"
             >
               <UInput
@@ -199,7 +203,7 @@ const handleUpdateContacts = async () => {
             </UFormGroup>
 
             <UFormGroup
-              label="Signal (Optional)"
+              :label="$t('signalOptional')"
               :error="getValidationAttrs('signal').error"
             >
               <UInput
@@ -223,7 +227,7 @@ const handleUpdateContacts = async () => {
 
           <div class="mt-4">
             <UButton :loading="state.loading" @click="handleUpdateContacts">
-              Update contacts
+              {{ $t("updateContacts") }}
             </UButton>
           </div>
         </div>

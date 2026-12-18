@@ -92,7 +92,7 @@ provide("paymentModalProvideKey", {
       <div class="flex mb-2" v-if="!showKeys && hasKey">
         <UButton variant="link" :padded="false" @click="showKeys = true">
           <DirectionalArrow direction="backward" />
-          Show recovery key
+          {{ $t("showRecoveryKey") }}
         </UButton>
       </div>
 
@@ -105,11 +105,11 @@ provide("paymentModalProvideKey", {
       <template v-else>
         <div class="mb-4 text-sm">
           <p>
-            <span class="text-pale">Membership:</span>
+            <span class="text-pale">{{ $t("membershipPayment") }}</span>
             {{ levelName }} ({{ levelDuration }} days)
           </p>
           <p>
-            <span class="text-pale">Name:</span>
+            <span class="text-pale">{{ $t("namePayment") }}</span>
             {{ name }}
           </p>
         </div>
