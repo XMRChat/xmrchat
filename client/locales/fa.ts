@@ -58,6 +58,7 @@ export default {
   backToHome: "بازگشت به خانه",
   somethingWentWrong: "خطایی ناخواسته پیش آمده ",
   donate: "اهدا",
+  copyText: "کپی متن",
 
   xmrchat: "XMRChat",
   heroDescription:
@@ -605,4 +606,91 @@ export default {
     guide3: '۳. "Detailed information" را باز کنید',
     copyViewKey: '"View Key" را کپی کنید',
   },
+
+  // PATRON
+  patronLoginTitle: "ورود حامی",
+  patronLoginDes:
+    "با عبارت بازیابی‌ای که هنگام حامی شدن ذخیره کردید وارد شوید.",
+  recoveryKey: "کلید بازیابی",
+  savedRecoveryKey: "کلید بازیابی ذخیره‌شده",
+  recoverySavedBrowser: "کلید بازیابی روی این مرورگر ذخیره شده است.",
+  noSavedKeyBrowser: "هیچ کلید ذخیره‌شده‌ای روی این مرورگر وجود ندارد.",
+  recoveryPhrase: "عبارت بازیابی",
+  patronAccountTitle: "حساب حامی",
+  patronAccountDes:
+    "عضویت‌های خود را در صفحه‌های مختلف و اطلاعات تماس‌تان را مشاهده کنید.",
+  memberships: "عضویت‌ها",
+  joinedPagesAsPatron: "همهٔ صفحه‌هایی که به‌عنوان حامی به آن‌ها پیوسته‌اید.",
+  patronNameMember: "نام حامی: {memberName}",
+  renewMembership: "تمدید عضویت",
+  contacts: "اطلاعات تماس",
+  receivePatronRenewalReminder: "دریافت یادآور تمدید، ۲۴ ساعت پیش از انقضا.",
+  emailOptional: "ایمیل (اختیاری)",
+  signalOptional: "Signal (اختیاری)",
+  updateContacts: "به‌روزرسانی اطلاعات تماس",
+  myPatronAccount: "حساب حامی من",
+  extendOrUpdatePatron:
+    "از اینکه حامی {pageName} هستید سپاسگزاریم! می‌توانید در زیر عضویت خود را تمدید کنید یا نام حامی‌تان را به‌روزرسانی کنید.",
+  chooseMembershipLevelAndPatron:
+    "حامی {pageName} شوید! یک سطح عضویت و نام حامی خود را انتخاب کنید. به‌عنوان حامی از این امکانات بهره‌مند می‌شوید:",
+  beingPatronEnjoyList: {
+    item1:
+      "نام یکتا - تا زمانی که عضویت شما فعال است، فقط شما می‌توانید با نامی که انتخاب کرده‌اید xmrchat ارسال کنید",
+    item2: "xmrchatهای حامیان با نماد ستاره مشخص می‌شوند",
+    item3: "امکان لایک کردن xmrchatها",
+  },
+  loggedInAsPatron: "وارد شده به‌عنوان حامی",
+  membershipOnThisPage: "عضویت شما در این صفحه",
+  membershipLevels: "سطوح عضویت",
+  patronName: "نام حامی",
+  patronNameHelp:
+    "فقط حروف، اعداد و فاصله. این نام تا زمانی که عضویت شما فعال است و تا ۳۰ روز پس از انقضای آن برای شما محفوظ می‌ماند.",
+  receiveRenewalBeforeExpiration: "دریافت یادآور تمدید، ۲۴ ساعت پیش از انقضا.",
+  failedToStartMembership: "شروع عضویت ناموفق بود",
+  becomePatron: "حامی شوید",
+  patronLogin: "ورود حامی",
+  failedToUpdateName: "به‌روزرسانی نام ناموفق بود",
+  updateName: "به‌روزرسانی نام",
+  activeMembers: "اعضای فعال",
+  showRecoveryKey: "نمایش کلید بازیابی",
+  savePatronRecoveryKeyTitle: "کلید بازیابی حامی خود را ذخیره کنید",
+  savePatronRecoveryKeyDes:
+    "لطفاً این کلید بازیابی را ذخیره کنید. برای تمدید عضویت یا مدیریت حساب حامی به آن نیاز خواهید داشت. XMRChat کلید بازیابی شما را ذخیره نمی‌کند.",
+  ISavedRecoveryKey: "کلید بازیابی را ذخیره کردم",
+  membershipPayment: "عضویت:",
+  namePayment: "نام:",
+  streamerPatronsTitle: "حامیان",
+  streamerPatronsDes:
+    "حامیان طرفدارانی هستند که برای عضویت هزینه پرداخت می‌کنند. می‌توانید با قدردانی از حامیان در طول برنامه‌هایتان، هواداران را به عضویت حمایتی تشویق کنید. حامیان از این مزایا نیز برخوردارند:",
+  patronPerksList: {
+    item1:
+      "نام یکتا - نام‌هایی که حامیان انتخاب می‌کنند فقط توسط خودشان قابل استفاده است و دیگران نمی‌توانند از نام اعضای فعال استفاده کنند",
+    item2: "xmrchatهای حامیان با نماد ستاره مشخص می‌شوند",
+    item3: "امکان لایک کردن xmrchatها",
+  },
+  price: "قیمت",
+  duration: "مدت",
+  deleteMembershipLevelTitle: "حذف سطح عضویت",
+  deleteMembershipLevelText:
+    "آیا مطمئنید که می‌خواهید این سطح عضویت را حذف کنید؟ حامیان فعلی عضویت خود را حفظ خواهند کرد.",
+  createMembershipLevel: "ایجاد سطح عضویت",
+  createNewMembershipLevel: "ایجاد یک سطح عضویت جدید",
+  editMembershipLevelTitle: "ویرایش سطح عضویت",
+  editMembershipLevelDes: "ویرایش جزئیات سطح عضویت",
+  maxLevels: "( حداکثر ۵ سطح )",
+  membershipLevel: "سطح عضویت",
+  activeMemberships: "عضویت‌های فعال",
+  expiredMemberships: "عضویت‌های منقضی‌شده",
+  durationDays: "مدت (روز)",
+  deleteMessageTitle: "حذف پیام",
+  deleteMessageDes: "آیا مطمئنید که می‌خواهید این پیام را حذف کنید؟",
+  message: "پیام",
+  sendAt: "زمان ارسال",
+  status: "وضعیت",
+  levels: "سطوح",
+  messagesTitle: "پیام‌ها",
+  messagesDes:
+    "حامیانی که با SimpleX، Signal یا ایمیل ثبت‌نام کرده‌اند پیام شما را دریافت خواهند کرد.",
+  leaveEmptyToSendNow: "برای ارسال فوری خالی بگذارید",
+  previousMessages: "پیام‌های قبلی",
 };

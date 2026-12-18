@@ -18,6 +18,7 @@ const { axios } = useApp();
 const { dayjs } = useDate();
 const toast = useToast();
 const modal = useModal();
+const { t } = useI18n();
 
 const state: State = reactive({
   form: {
@@ -89,8 +90,8 @@ const handleSubmit = async () => {
 
 const handleDeleteClick = (message: PatronMessage) => {
   modal.open(ConfirmModal, {
-    title: "Delete message",
-    text: "Are you sure you want to delete this message?",
+    title: t("deleteMessageTitle"),
+    text: t("deleteMessageDes"),
     color: "red",
     onConfirm: () => handleDelete(message.id),
   });
@@ -126,26 +127,25 @@ const statusLabel = (status: PatronMessageStatus) => {
 };
 
 const columns = [
-  { key: "body", label: "Message" },
-  { key: "sendDatetime", label: "Send at" },
-  { key: "status", label: "Status" },
-  { key: "membershipLevels", label: "Levels" },
+  { key: "body", label: t("message") },
+  { key: "sendDatetime", label: t("sendAt") },
+  { key: "status", label: t("status") },
+  { key: "membershipLevels", label: t("levels") },
   { key: "actions" },
 ];
 </script>
 
 <template>
   <div>
-    <h2 class="text-lg font-medium mb-2">Messages</h2>
+    <h2 class="text-lg font-medium mb-2">{{ $t("messagesTitle") }}</h2>
     <p class="text-sm text-pale mb-4">
-      Patrons that signed up with SimpleX, Signal, or email will receive your
-      message.
+      {{ $t("messagesDes") }}
     </p>
 
     <GeneralForm @submit="handleSubmit">
       <div class="flex flex-col gap-4 max-w-[600px]">
         <UFormGroup
-          label="Message"
+          :label="$t('message')"
           :error="getValidationAttrs('body').error"
           :hint="`${state.form.body?.length || 0}/500`"
         >
@@ -157,20 +157,24 @@ const columns = [
           />
         </UFormGroup>
 
-        <UFormGroup label="Send at">
+        <UFormGroup :label="$t('sendAt')">
           <template #hint>
-            <span class="text-xs">Leave empty to send now</span>
+            <span class="text-xs">{{ $t("leaveEmptyToSendNow") }}</span>
           </template>
           <UInput v-model="state.form.sendDatetime" type="datetime-local" />
         </UFormGroup>
 
         <div>
-          <UButton type="submit" :loading="state.loading">Send</UButton>
+          <UButton type="submit" :loading="state.loading">{{
+            $t("send")
+          }}</UButton>
         </div>
       </div>
     </GeneralForm>
 
-    <h3 class="text-base font-medium mt-10 mb-4">Previous messages</h3>
+    <h3 class="text-base font-medium mt-10 mb-4">
+      {{ $t("previousMessages") }}
+    </h3>
     <UProgress
       v-if="pending"
       animation="carousel"

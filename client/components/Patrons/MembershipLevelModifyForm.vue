@@ -33,14 +33,14 @@ useLazyAsyncData(
   async () => {
     if (!id.value) return;
     const { data } = await axios.get<{ membershipLevel: MembershipLevel }>(
-      `/patrons/membership-levels/${id.value}`
+      `/patrons/membership-levels/${id.value}`,
     );
     state.form.name = data.membershipLevel.name;
     state.form.description = data.membershipLevel.description;
     state.form.price = data.membershipLevel.price;
     state.form.duration = data.membershipLevel.duration;
   },
-  { server: false }
+  { server: false },
 );
 
 const handleSubmit = async () => {
@@ -101,7 +101,7 @@ const { getValidationAttrs } = useValidations(v);
         />
       </UFormGroup>
       <UFormGroup
-        label="Duration (days)"
+        :label="$t('durationDays')"
         :error="getValidationAttrs('duration').error"
       >
         <UInput

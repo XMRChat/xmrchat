@@ -59,6 +59,7 @@ export default {
   backToHome: "Zurück zur Startseite",
   somethingWentWrong: "Etwas ist schiefgelaufen!",
   donate: "Spenden",
+  copyText: "Text kopieren",
 
   xmrchat: "XMRChat",
   heroDescription:
@@ -620,4 +621,95 @@ export default {
     guide3: '3. Erweitere "Detaillierte Informationen"',
     copyViewKey: 'Kopiere den "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Förderer-Anmeldung",
+  patronLoginDes:
+    "Melde dich mit der Wiederherstellungsphrase an, die du beim Werden eines Förderers gespeichert hast.",
+  recoveryKey: "Wiederherstellungsschlüssel",
+  savedRecoveryKey: "Gespeicherter Wiederherstellungsschlüssel",
+  recoverySavedBrowser:
+    "Wiederherstellungsschlüssel in diesem Browser gespeichert.",
+  noSavedKeyBrowser: "Kein gespeicherter Schlüssel in diesem Browser.",
+  recoveryPhrase: "Wiederherstellungsphrase",
+  patronAccountTitle: "Förderer-Konto",
+  patronAccountDes:
+    "Sieh dir deine Mitgliedschaften auf verschiedenen Seiten und deine Kontaktdaten an.",
+  memberships: "Mitgliedschaften",
+  joinedPagesAsPatron: "Alle Seiten, denen du als Förderer beigetreten bist.",
+  patronNameMember: "Förderername: {memberName}",
+  renewMembership: "Mitgliedschaft verlängern",
+  contacts: "Kontakte",
+  receivePatronRenewalReminder:
+    "Erinnerung zur Verlängerung 24 Stunden vor Ablauf erhalten.",
+  emailOptional: "E-Mail (optional)",
+  signalOptional: "Signal (optional)",
+  updateContacts: "Kontakte aktualisieren",
+  myPatronAccount: "Mein Förderer-Konto",
+  extendOrUpdatePatron:
+    "Danke, dass du Förderer von {pageName} bist! Unten kannst du deine Mitgliedschaft verlängern oder deinen Förderernamen ändern.",
+  chooseMembershipLevelAndPatron:
+    "Werde Förderer von {pageName}! Wähle eine Mitgliedschaftsstufe und deinen Förderernamen. Als Förderer genießt du:",
+  beingPatronEnjoyList: {
+    item1:
+      "Einzigartiger Name – solange deine Mitgliedschaft aktiv ist, kannst nur du xmrchats mit deinem gewählten Namen senden",
+    item2: "xmrchats von Förderern sind mit einem Sternsymbol gekennzeichnet",
+    item3: "Möglichkeit, xmrchats zu liken",
+  },
+  loggedInAsPatron: "Als Förderer angemeldet",
+  membershipOnThisPage: "Deine Mitgliedschaft auf dieser Seite",
+  membershipLevels: "Mitgliedschaftsstufen",
+  patronName: "Förderername",
+  patronNameHelp:
+    "Nur Buchstaben, Zahlen und Leerzeichen. Dieser Name bleibt für dich reserviert, solange deine Mitgliedschaft aktiv ist, sowie 30 Tage nach ihrem Ablauf.",
+  receiveRenewalBeforeExpiration:
+    "Erinnerung zur Verlängerung 24 Stunden vor Ablauf erhalten.",
+  failedToStartMembership: "Mitgliedschaft konnte nicht gestartet werden",
+  becomePatron: "Förderer werden",
+  patronLogin: "Förderer-Anmeldung",
+  failedToUpdateName: "Name konnte nicht aktualisiert werden",
+  updateName: "Namen aktualisieren",
+  activeMembers: "Aktive Mitglieder",
+  showRecoveryKey: "Wiederherstellungsschlüssel anzeigen",
+  savePatronRecoveryKeyTitle:
+    "Speichere deinen Förderer-Wiederherstellungsschlüssel",
+  savePatronRecoveryKeyDes:
+    "Bitte speichere diesen Wiederherstellungsschlüssel. Du brauchst ihn, um deine Mitgliedschaft zu verlängern oder dein Förderer-Konto zu verwalten. XMRChat speichert deinen Wiederherstellungsschlüssel nicht.",
+  ISavedRecoveryKey: "Ich habe den Wiederherstellungsschlüssel gespeichert",
+  membershipPayment: "Mitgliedschaft:",
+  namePayment: "Name:",
+  streamerPatronsTitle: "Förderer",
+  streamerPatronsDes:
+    "Förderer sind deine Unterstützer, die für eine Mitgliedschaft zahlen. Du kannst deine Fans ermutigen, Mitglied zu werden, indem du Förderer während deiner Shows würdigst. Förderer haben außerdem diese Vorteile:",
+  patronPerksList: {
+    item1:
+      "Einzigartiger Name – die von Förderern gewählten Namen können nur von ihnen verwendet werden, andere können die Namen aktiver Mitglieder nicht nutzen",
+    item2: "xmrchats von Förderern sind mit einem Sternsymbol gekennzeichnet",
+    item3: "Möglichkeit, xmrchats zu liken",
+  },
+  price: "Preis",
+  duration: "Dauer",
+  deleteMembershipLevelTitle: "Mitgliedschaftsstufe löschen",
+  deleteMembershipLevelText:
+    "Möchtest du diese Mitgliedschaftsstufe wirklich löschen? Bestehende Förderer behalten ihre Mitgliedschaft.",
+  createMembershipLevel: "Mitgliedschaftsstufe erstellen",
+  createNewMembershipLevel: "Neue Mitgliedschaftsstufe erstellen",
+  editMembershipLevelTitle: "Mitgliedschaftsstufe bearbeiten",
+  editMembershipLevelDes: "Details der Mitgliedschaftsstufe bearbeiten",
+  maxLevels: "( Max. 5 Stufen )",
+  membershipLevel: "Mitgliedschaftsstufe",
+  activeMemberships: "Aktive Mitgliedschaften",
+  expiredMemberships: "Abgelaufene Mitgliedschaften",
+  durationDays: "Dauer (Tage)",
+  deleteMessageTitle: "Nachricht löschen",
+  deleteMessageDes: "Möchtest du diese Nachricht wirklich löschen?",
+  message: "Nachricht",
+  sendAt: "Senden am",
+  status: "Status",
+  levels: "Stufen",
+  messagesTitle: "Nachrichten",
+  messagesDes:
+    "Förderer, die sich über SimpleX, Signal oder E-Mail registriert haben, erhalten deine Nachricht.",
+  leaveEmptyToSendNow: "Leer lassen, um sofort zu senden",
+  previousMessages: "Frühere Nachrichten",
 };

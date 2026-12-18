@@ -57,6 +57,7 @@ export default {
   backToHome: "Zpět na domovskou stránku",
   somethingWentWrong: "Něco se pokazilo!",
   donate: "Přispět",
+  copyText: "Kopírovat text",
 
   xmrchat: "XMRChat",
   heroDescription:
@@ -603,4 +604,94 @@ export default {
     guide3: '3. Rozbalte "Podrobné informace"',
     copyViewKey: 'Zkopírujte "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Přihlášení podporovatele",
+  patronLoginDes:
+    "Přihlaste se pomocí obnovovací fráze, kterou jste si uložili, když jste se stali podporovatelem.",
+  recoveryKey: "Obnovovací klíč",
+  savedRecoveryKey: "Uložený obnovovací klíč",
+  recoverySavedBrowser: "Obnovovací klíč je uložen v tomto prohlížeči.",
+  noSavedKeyBrowser: "V tomto prohlížeči není uložen žádný klíč.",
+  recoveryPhrase: "Obnovovací fráze",
+  patronAccountTitle: "Účet podporovatele",
+  patronAccountDes:
+    "Zobrazte si svá členství napříč stránkami a své kontaktní údaje.",
+  memberships: "Členství",
+  joinedPagesAsPatron:
+    "Všechny stránky, ke kterým jste se připojili jako podporovatel.",
+  patronNameMember: "Jméno podporovatele: {memberName}",
+  renewMembership: "Prodloužit členství",
+  contacts: "Kontakty",
+  receivePatronRenewalReminder:
+    "Dostávat připomenutí prodloužení 24 hodin před vypršením.",
+  emailOptional: "E-mail (nepovinné)",
+  signalOptional: "Signal (nepovinné)",
+  updateContacts: "Aktualizovat kontakty",
+  myPatronAccount: "Můj účet podporovatele",
+  extendOrUpdatePatron:
+    "Děkujeme, že jste podporovatelem {pageName}! Níže můžete prodloužit své členství nebo změnit jméno podporovatele.",
+  chooseMembershipLevelAndPatron:
+    "Staňte se podporovatelem {pageName}! Vyberte úroveň členství a své jméno podporovatele. Jako podporovatel získáte:",
+  beingPatronEnjoyList: {
+    item1:
+      "Jedinečné jméno – dokud je vaše členství aktivní, můžete xmrchaty pod zvoleným jménem posílat pouze vy",
+    item2: "xmrchaty podporovatelů jsou označeny ikonou hvězdičky",
+    item3: "Možnost dávat xmrchatům To se mi líbí",
+  },
+  loggedInAsPatron: "Přihlášen jako podporovatel",
+  membershipOnThisPage: "Vaše členství na této stránce",
+  membershipLevels: "Úrovně členství",
+  patronName: "Jméno podporovatele",
+  patronNameHelp:
+    "Pouze písmena, číslice a mezery. Toto jméno zůstává vyhrazeno pro vás, dokud je vaše členství aktivní, a dalších 30 dní po jeho vypršení.",
+  receiveRenewalBeforeExpiration:
+    "Dostávat připomenutí prodloužení 24 hodin před vypršením.",
+  failedToStartMembership: "Členství se nepodařilo zahájit",
+  becomePatron: "Stát se podporovatelem",
+  patronLogin: "Přihlášení podporovatele",
+  failedToUpdateName: "Jméno se nepodařilo aktualizovat",
+  updateName: "Aktualizovat jméno",
+  activeMembers: "Aktivní členové",
+  showRecoveryKey: "Zobrazit obnovovací klíč",
+  savePatronRecoveryKeyTitle: "Uložte si obnovovací klíč podporovatele",
+  savePatronRecoveryKeyDes:
+    "Uložte si prosím tento obnovovací klíč. Budete ho potřebovat k prodloužení členství nebo ke správě účtu podporovatele. XMRChat váš obnovovací klíč neukládá.",
+  ISavedRecoveryKey: "Obnovovací klíč jsem si uložil(a)",
+  membershipPayment: "Členství:",
+  namePayment: "Jméno:",
+  streamerPatronsTitle: "Podporovatelé",
+  streamerPatronsDes:
+    "Podporovatelé jsou vaši příznivci, kteří platí za členství. Své fanoušky můžete povzbudit, aby se stali podporujícími členy, tím, že podporovatele ocení během vašich vysílání. Podporovatelé mají také tyto výhody:",
+  patronPerksList: {
+    item1:
+      "Jedinečné jméno – jména zvolená podporovateli mohou používat pouze oni, ostatním je zabráněno používat jména aktivních členů",
+    item2: "xmrchaty podporovatelů jsou označeny ikonou hvězdičky",
+    item3: "Možnost dávat xmrchatům To se mi líbí",
+  },
+  price: "Cena",
+  duration: "Doba trvání",
+  deleteMembershipLevelTitle: "Smazat úroveň členství",
+  deleteMembershipLevelText:
+    "Opravdu chcete tuto úroveň členství smazat? Stávající podporovatelé si své členství ponechají.",
+  createMembershipLevel: "Vytvořit úroveň členství",
+  createNewMembershipLevel: "Vytvořit novou úroveň členství",
+  editMembershipLevelTitle: "Upravit úroveň členství",
+  editMembershipLevelDes: "Upravit podrobnosti úrovně členství",
+  maxLevels: "( Max. 5 úrovní )",
+  membershipLevel: "Úroveň členství",
+  activeMemberships: "Aktivní členství",
+  expiredMemberships: "Vypršelá členství",
+  durationDays: "Doba trvání (dny)",
+  deleteMessageTitle: "Smazat zprávu",
+  deleteMessageDes: "Opravdu chcete tuto zprávu smazat?",
+  message: "Zpráva",
+  sendAt: "Odeslat v",
+  status: "Stav",
+  levels: "Úrovně",
+  messagesTitle: "Zprávy",
+  messagesDes:
+    "Podporovatelé, kteří se zaregistrovali přes SimpleX, Signal nebo e-mail, obdrží vaši zprávu.",
+  leaveEmptyToSendNow: "Nechte prázdné pro okamžité odeslání",
+  previousMessages: "Předchozí zprávy",
 };
