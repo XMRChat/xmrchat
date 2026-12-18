@@ -155,8 +155,7 @@ const dropdownItems = computed<DropdownItem[][]>(() => {
           </UButton>
         </template>
 
-        <!-- <LanguageSelect v-if="config.public.showLocaleSelect" /> -->
-        <LanguageSelect />
+        <LanguageSelect v-if="config.public.showLocaleSelect" />
 
         <!-- <UButton
           square
