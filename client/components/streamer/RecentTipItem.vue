@@ -7,6 +7,7 @@ const props = defineProps<{
   slug: string;
   disappearText?: string;
   computedPrice?: string;
+  date?: string;
   message?: string;
   replySettings?: TipReplySettings;
   name?: string;
@@ -180,21 +181,26 @@ watch(
               {{ item.private ? $t("private.title") : item.name }}
             </p>
           </div>
-          <UTooltip
-            v-if="disappearText"
-            :popper="{ placement: 'top' }"
-            :text="disappearText"
-          >
-            <UIcon name="i-heroicons-clock" class="opacity-80" />
-          </UTooltip>
+          <div class="flex items-center gap-2">
+            <span v-if="date" class="text-sm opacity-80">{{ date }}</span>
+            <UTooltip
+              v-if="disappearText"
+              :popper="{ placement: 'top' }"
+              :text="disappearText"
+            >
+              <UIcon name="i-heroicons-clock" class="opacity-80" />
+            </UTooltip>
+          </div>
         </div>
         <div class="flex items-center justify-between gap-2 pb-1">
           <span :class="['flex font-medium ', amountClass]">
             {{ computedPrice }}
           </span>
-          <div class="flex items-center gap-1">
+          <div
+            v-if="item.likesCount || canLike"
+            class="flex items-center gap-2"
+          >
             <UButton
-              v-if="item.likesCount || canLike"
               type="button"
               variant="ghost"
               :disabled="!canLike"
@@ -203,7 +209,7 @@ watch(
               @click="handleTipLike"
             >
               <UIcon :name="likeIcon(item.likedByMe)" size="16" />
-              <span v-if="item.likesCount" class="text-sm">{{
+              <span v-if="item.likesCount" class="text-xs">{{
                 item.likesCount
               }}</span>
             </UButton>

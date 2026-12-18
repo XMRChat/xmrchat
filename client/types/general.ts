@@ -49,6 +49,7 @@ export interface CreateFormFields {
   isPublic?: boolean;
   tipDisplayMode?: TipDisplayMode;
   messageTipDisplayMode?: TipDisplayMode;
+  displayTipDates?: boolean;
   fiat?: FiatEnum;
   expirationMinutes?: number;
   bio?: string;
@@ -105,6 +106,7 @@ export interface StreamerPage {
   isPremium?: boolean;
   tipDisplayMode?: TipDisplayMode;
   messageTipDisplayMode?: TipDisplayMode;
+  displayTipDates?: boolean;
   fiat?: FiatEnum;
   links?: ContentLink[];
   user?: User;
