@@ -131,7 +131,7 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
     @apply w-full;
   }
   .options {
-    @apply flex justify-between items-center;
+    @apply flex justify-between;
   }
   .logo-and-name {
     @apply flex gap-2;
