@@ -37,7 +37,12 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
     <div v-else class="banner-container">
       <GeneralImage variant="banner" :url="bannerUrl" class="banner" />
     </div>
-    <div :class="['options gap-4', { 'flex-col md:flex-row': tipGoalActive }]">
+    <div
+      :class="[
+        'options gap-4',
+        { 'flex-col md:flex-row items-start md:items-center': tipGoalActive },
+      ]"
+    >
       <div class="logo-and-name">
         <div class="flex flex-col items-center ms-4">
           <GeneralImage
@@ -49,8 +54,23 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
 
           <div
             v-if="patronActive || superDmActive"
-            class="flex flex-wrap justify-center gap-2 mt-4"
+            class="flex flex-col items-center gap-2 mt-4"
           >
+            <div v-if="superDmActive" class="relative">
+              <!-- <UBadge class="absolute -top-2 right-0 text-xs" size="xs">
+                NEW
+              </UBadge> -->
+              <UButton
+                :to="toSuperDmCreate(String(streamerId))"
+                size="sm"
+                type="button"
+                variant="outline"
+                icon="i-heroicons-chat-bubble-left-right"
+              >
+                SuperDM
+              </UButton>
+            </div>
+
             <div v-if="patronActive" class="relative">
               <UButton
                 :to="toPatronCreate(String(streamerId))"
@@ -71,20 +91,6 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
                     </span>
                   </ClientOnly>
                 </span>
-              </UButton>
-            </div>
-            <div v-if="superDmActive" class="relative">
-              <!-- <UBadge class="absolute -top-2 right-0 text-xs" size="xs">
-                NEW
-              </UBadge> -->
-              <UButton
-                :to="toSuperDmCreate(String(streamerId))"
-                size="sm"
-                type="button"
-                variant="outline"
-                icon="i-heroicons-chat-bubble-left-right"
-              >
-                SuperDM
               </UButton>
             </div>
           </div>
