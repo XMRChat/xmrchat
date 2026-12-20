@@ -413,7 +413,7 @@ export default {
   // HEAD
   head: {
     description:
-      "People wey dey watch, fi send message and tip easy and private. Streamers fi hold most of dia tips instead make dem give 30-50% to big tech companies.",
+      "People wey dey watch, fi send message and tip easy and private. Streamers fi hold dia tips instead make dem lose 30-50% to big tech.",
     title: "Send Message and Tip with Monero",
     XMRChatTip: "XMRChat - Tip {path} with Monero",
     tip: "Tip {path}",

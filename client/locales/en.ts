@@ -429,7 +429,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Viewers, send messages and tips with ease and privacy. Streamers, keep nearly all of your tips instead of giving 30-50% to big tech.",
+      "Viewers, send messages and tips with ease and privacy. Streamers, keep your tips instead of losing 30-50% to big tech.",
     title: "Message and Tip with Monero",
     XMRChatTip: "XMRChat - Tip {path} with Monero",
     tip: "Tip {path}",

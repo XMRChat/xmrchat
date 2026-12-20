@@ -415,7 +415,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Katsojat, lähettäkää viestejä ja tippiä helposti ja yksityisesti. Striimaajat, pitäkää lähes kaikki tipit itsellänne sen sijaan, että annatte 30–50 % suurille teknologiayrityksille.",
+      "Katsojat, lähettäkää viestejä ja tippiä helposti ja yksityisesti. Striimaajat, pitäkää tippinne sen sijaan, että menetätte 30–50 % suurille teknologiayrityksille.",
     title: "Lähetä viesti ja tippaa Monerolla",
     XMRChatTip: "XMRChat – Tippaa {path} Monerolla",
     tip: "Tippaa {path}",

@@ -426,7 +426,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Zuschauer, sendet Nachrichten und Trinkgelder einfach und privat. Creator, behaltet fast alle eure Trinkgelder anstatt 30–50 % an Big Tech abzugeben.",
+      "Zuschauer, sendet Nachrichten und Trinkgelder einfach und privat. Creator, behaltet eure Trinkgelder, statt 30–50 % an Big Tech zu verlieren.",
     title: "Nachricht und Trinkgeld mit Monero",
     XMRChatTip: "XMRChat – unterstütze {path} mit Monero",
     tip: "Trinkgeld an {path}",

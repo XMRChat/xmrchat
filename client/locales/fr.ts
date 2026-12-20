@@ -435,7 +435,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Spectateurs, envoyez des messages et des pourboires facilement et en toute confidentialité. Streamers, gardez presque tous vos pourboires au lieu d'en donner 30 à 50 % aux géants de la tech.",
+      "Spectateurs, envoyez des messages et des pourboires facilement et en toute confidentialité. Streamers, gardez vos pourboires au lieu d'en perdre 30 à 50 % au profit des géants de la tech.",
     title: "Envoyez un message et un pourboire avec Monero",
     XMRChatTip: "XMRChat - Donnez un pourboire à {path} avec Monero",
     tip: "Donner un pourboire à {path}",

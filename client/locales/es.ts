@@ -426,7 +426,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Espectadores, envíen mensajes y propinas con facilidad y privacidad. Streamers, conserven casi todas sus propinas en lugar de dar el 30-50% a las grandes tecnológicas.",
+      "Espectadores, envíen mensajes y propinas con facilidad y privacidad. Streamers, conserven sus propinas en lugar de perder el 30-50% a favor de las grandes tecnológicas.",
     title: "Mensajea y da propina con Monero",
     XMRChatTip: "XMRChat - Da propina a {path} con Monero",
     tip: "Dar propina a {path}",

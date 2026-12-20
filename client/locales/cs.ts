@@ -416,7 +416,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Diváci, posílejte zprávy a tipy snadno a soukromě. Streameři, zachovejte si téměř všechny své tipy místo odevzdání 30–50 % velkým technologickým firmám.",
+      "Diváci, posílejte zprávy a tipy snadno a soukromě. Streameři, zachovejte si své tipy místo ztráty 30–50 % ve prospěch velkých technologických firem.",
     title: "Zprávy a tipy s Monerem",
     XMRChatTip: "XMRChat – Tip pro {path} s Monerem",
     tip: "Tip pro {path}",
