@@ -85,7 +85,7 @@ const handleUpdateContacts = async () => {
 <template>
   <div>
     <PageTitle
-      :title="$t('patronAccount')"
+      :title="$t('patronAccountTitle')"
       :description="$t('patronAccountDes')"
     />
 
