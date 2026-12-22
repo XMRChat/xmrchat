@@ -56,9 +56,11 @@ export default {
   backToHome: "العودة إلى الصفحة الرئيسية",
   somethingWentWrong: "حدث خطأ ما!",
   donate: "تبرع",
+  copyText: "نسخ النص",
 
   xmrchat: "XMRChat",
-  heroDescription: "تبرّع لصانع المحتوى المفضل لديك بالعملات المشفرة",
+  heroDescription:
+    "صنّاع المحتوى، أنشئوا صفحة الإكراميات الخاصة بكم مقابل 0.01 XMR فقط (${xmrToFiat})، وابدؤوا اليوم في استقبال رسائل السوبر شات بالعملات المشفرة في البودكاست أو البث المباشر!",
   findCreators: "البحث عن صانعي المحتوى",
   creatorsStartHere: "اشترك الآن",
   fansTippingStats:
@@ -591,4 +593,93 @@ export default {
     guide3: '3. وسّع "المعلومات التفصيلية"',
     copyViewKey: 'انسخ "مفتاح العرض"',
   },
+
+  // PATRON
+  patronLoginTitle: "تسجيل دخول الداعم",
+  patronLoginDes:
+    "سجّل الدخول باستخدام عبارة الاسترداد التي حفظتها عندما أصبحت داعمًا.",
+  recoveryKey: "مفتاح الاسترداد",
+  savedRecoveryKey: "مفتاح الاسترداد المحفوظ",
+  recoverySavedBrowser: "تم حفظ مفتاح الاسترداد على هذا المتصفح.",
+  noSavedKeyBrowser: "لا يوجد مفتاح محفوظ على هذا المتصفح.",
+  recoveryPhrase: "عبارة الاسترداد",
+  patronAccountTitle: "حساب الداعم",
+  patronAccountDes:
+    "اطّلع على عضوياتك عبر الصفحات وعلى معلومات الاتصال الخاصة بك.",
+  memberships: "العضويات",
+  joinedPagesAsPatron: "جميع الصفحات التي انضممت إليها كداعم.",
+  patronNameMember: "اسم الداعم: {memberName}",
+  renewMembership: "تجديد العضوية",
+  contacts: "جهات الاتصال",
+  receivePatronRenewalReminder:
+    "تلقّي تذكير بالتجديد قبل 24 ساعة من انتهاء الصلاحية.",
+  emailOptional: "البريد الإلكتروني (اختياري)",
+  signalOptional: "Signal (اختياري)",
+  updateContacts: "تحديث جهات الاتصال",
+  myPatronAccount: "حسابي كداعم",
+  extendOrUpdatePatron:
+    "شكرًا لكونك داعمًا لـ {pageName}! يمكنك تمديد عضويتك أو تحديث اسم الداعم الخاص بك أدناه.",
+  chooseMembershipLevelAndPatron:
+    "كن داعمًا لـ {pageName}! اختر مستوى العضوية واسم الداعم الخاص بك. بصفتك داعمًا ستستمتع بما يلي:",
+  beingPatronEnjoyList: {
+    item1:
+      "اسم فريد - طالما أن عضويتك نشطة، ستكون وحدك قادرًا على إرسال xmrchats بالاسم الذي اخترته",
+    item2: "تُميَّز xmrchats الخاصة بالداعمين بأيقونة نجمة",
+    item3: "إمكانية الإعجاب بـ xmrchats",
+  },
+  loggedInAsPatron: "تم تسجيل الدخول كداعم",
+  membershipOnThisPage: "عضويتك في هذه الصفحة",
+  membershipLevels: "مستويات العضوية",
+  patronName: "اسم الداعم",
+  patronNameHelp:
+    "أحرف وأرقام ومسافات فقط. يبقى هذا الاسم محجوزًا لك طالما أن عضويتك نشطة ولمدة 30 يومًا بعد انتهائها.",
+  receiveRenewalBeforeExpiration:
+    "تلقّي تذكير بالتجديد قبل 24 ساعة من انتهاء الصلاحية.",
+  failedToStartMembership: "فشل بدء العضوية",
+  becomePatron: "كن داعمًا",
+  patronLogin: "تسجيل دخول الداعم",
+  failedToUpdateName: "فشل تحديث الاسم",
+  updateName: "تحديث الاسم",
+  activeMembers: "الأعضاء النشطون",
+  showRecoveryKey: "عرض مفتاح الاسترداد",
+  savePatronRecoveryKeyTitle: "احفظ مفتاح الاسترداد الخاص بالداعم",
+  savePatronRecoveryKeyDes:
+    "يرجى حفظ مفتاح الاسترداد هذا. ستحتاج إليه لتجديد عضويتك أو إدارة حساب الداعم الخاص بك. لا يخزّن XMRChat مفتاح الاسترداد الخاص بك.",
+  ISavedRecoveryKey: "لقد حفظت مفتاح الاسترداد",
+  membershipPayment: "العضوية:",
+  namePayment: "الاسم:",
+  streamerPatronsTitle: "الداعمون",
+  streamerPatronsDes:
+    "الداعمون هم مؤيدوك الذين يدفعون مقابل العضوية. يمكنك تشجيع جمهورك على أن يصبحوا أعضاء داعمين من خلال تكريم الداعمين أثناء عروضك. كما يتمتع الداعمون بالمزايا التالية:",
+  patronPerksList: {
+    item1:
+      "اسم فريد - الأسماء التي يختارها الداعمون لا يستخدمها غيرهم، ويُمنع الآخرون من استخدام أسماء الأعضاء النشطين",
+    item2: "تُميَّز xmrchats الخاصة بالداعمين بأيقونة نجمة",
+    item3: "إمكانية الإعجاب بـ xmrchats",
+  },
+  price: "السعر",
+  duration: "المدة",
+  deleteMembershipLevelTitle: "حذف مستوى العضوية",
+  deleteMembershipLevelText:
+    "هل أنت متأكد من أنك تريد حذف مستوى العضوية هذا؟ سيحتفظ الداعمون الحاليون بعضويتهم.",
+  createMembershipLevel: "إنشاء مستوى عضوية",
+  createNewMembershipLevel: "إنشاء مستوى عضوية جديد",
+  editMembershipLevelTitle: "تعديل مستوى العضوية",
+  editMembershipLevelDes: "تعديل تفاصيل مستوى العضوية",
+  maxLevels: "( 5 مستويات كحد أقصى )",
+  membershipLevel: "مستوى العضوية",
+  activeMemberships: "العضويات النشطة",
+  expiredMemberships: "العضويات المنتهية",
+  durationDays: "المدة (بالأيام)",
+  deleteMessageTitle: "حذف الرسالة",
+  deleteMessageDes: "هل أنت متأكد من أنك تريد حذف هذه الرسالة؟",
+  message: "الرسالة",
+  sendAt: "وقت الإرسال",
+  status: "الحالة",
+  levels: "المستويات",
+  messagesTitle: "الرسائل",
+  messagesDes:
+    "سيتلقى الداعمون الذين سجّلوا عبر SimpleX أو Signal أو البريد الإلكتروني رسالتك.",
+  leaveEmptyToSendNow: "اتركه فارغًا للإرسال الآن",
+  previousMessages: "الرسائل السابقة",
 };

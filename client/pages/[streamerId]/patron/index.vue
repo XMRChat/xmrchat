@@ -176,7 +176,7 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
             }}</span>
           </div>
           <UButton variant="soft" class="ms-auto" :to="toPatronAccount()">
-            My Patron Account
+            {{ $t("myPatronAccount") }}
           </UButton>
         </div>
 
@@ -189,20 +189,17 @@ const pageName = computed(() => data.value?.page.name || data.value?.page.path);
 
         <div class="text-sm text-pale pt-6">
           <p v-if="hasActiveMembership">
-            Thank you for being a Patron of {{ pageName }}! You can extend your
-            membership or update your Patron name below.
+            {{ $t("extendOrUpdatePatron", { pageName: pageName }) }}
           </p>
           <div v-else>
-            Become a Patron of {{ pageName }}! Choose a membership level and
-            your Patron Name. As a Patron, you'll enjoy:
+            {{ $t("chooseMembershipLevelAndPatron", { pageName: pageName }) }}
 
             <ul class="list-disc list-inside pt-2">
               <li>
-                Unique name - while your membership is active, only you will be
-                able to send xmrchats with your chosen name
+                {{ $t("beingPatronEnjoyList.item1") }}
               </li>
-              <li>Patron xmrchats are marked with a star icon</li>
-              <li>Ability to Like xmrchats</li>
+              <li>{{ $t("beingPatronEnjoyList.item2") }}</li>
+              <li>{{ $t("beingPatronEnjoyList.item3") }}</li>
             </ul>
           </div>
         </div>

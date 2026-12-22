@@ -57,9 +57,11 @@ export default {
   backToHome: "Go back to home",
   somethingWentWrong: "Wetin wey no correct happen!",
   donate: "Donate",
+  copyText: "Copy Text",
 
   xmrchat: "XMRChat",
-  heroDescription: "Send crypto tip give your best streamer.",
+  heroDescription:
+    "Content creators, make una own tip page for only 0.01 XMR (${xmrToFiat}), and start to dey collect crypto superchats for una podcast abi live show today!",
   findCreators: "Find Creators",
   creatorsStartHere: "Creators go start here",
   fansTippingStats:
@@ -597,4 +599,93 @@ export default {
     guide3: '3. Expand "Detailed information"',
     copyViewKey: 'Copy "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Patron login",
+  patronLoginDes:
+    "Log in with the recovery phrase wey you save when you become Patron.",
+  recoveryKey: "Recovery key",
+  savedRecoveryKey: "Recovery key wey you don save",
+  recoverySavedBrowser: "Recovery key don save for this browser.",
+  noSavedKeyBrowser: "No key dey saved for this browser.",
+  recoveryPhrase: "Recovery phrase",
+  patronAccountTitle: "Patron account",
+  patronAccountDes:
+    "See all your memberships for different pages and your contact information.",
+  memberships: "Memberships",
+  joinedPagesAsPatron: "All the pages wey you don join as Patron.",
+  patronNameMember: "Patron name: {memberName}",
+  renewMembership: "Renew membership",
+  contacts: "Contacts",
+  receivePatronRenewalReminder:
+    "Get Patron renewal reminder 24 hours before e expire.",
+  emailOptional: "Email (You fit skip am)",
+  signalOptional: "Signal (You fit skip am)",
+  updateContacts: "Update contacts",
+  myPatronAccount: "My Patron Account",
+  extendOrUpdatePatron:
+    "Thank you say you be Patron of {pageName}! You fit extend your membership or change your Patron name below.",
+  chooseMembershipLevelAndPatron:
+    "Become Patron of {pageName}! Choose membership level and your Patron Name. As Patron, you go enjoy:",
+  beingPatronEnjoyList: {
+    item1:
+      "Special name - as long as your membership still dey active, na only you fit send xmrchats with the name wey you choose",
+    item2: "Dem dey put star icon for Patron xmrchats",
+    item3: "You fit Like xmrchats",
+  },
+  loggedInAsPatron: "You don log in as Patron",
+  membershipOnThisPage: "Your membership for this page",
+  membershipLevels: "Membership Levels",
+  patronName: "Patron name",
+  patronNameHelp:
+    "Na only letters, numbers and spaces. This name go dey reserved for you as long as your membership dey active and for 30 days after e don expire.",
+  receiveRenewalBeforeExpiration:
+    "Get renewal reminder 24 hours before e expire.",
+  failedToStartMembership: "Membership no start",
+  becomePatron: "Become a Patron",
+  patronLogin: "Patron login",
+  failedToUpdateName: "Name no update",
+  updateName: "Update name",
+  activeMembers: "Active Members",
+  showRecoveryKey: "Show recovery key",
+  savePatronRecoveryKeyTitle: "Save your Patron recovery key",
+  savePatronRecoveryKeyDes:
+    "Abeg save this recovery key. You go need am to renew your membership or manage your Patron account. XMRChat no dey keep your recovery key.",
+  ISavedRecoveryKey: "I don save the recovery key",
+  membershipPayment: "Membership:",
+  namePayment: "Name:",
+  streamerPatronsTitle: "Patrons",
+  streamerPatronsDes:
+    "Patrons na your supporters wey dey pay for membership. You fit encourage your fans to become supporting members by dey recognize Patrons for your shows. Patrons also get these perks:",
+  patronPerksList: {
+    item1:
+      "Special name - na only Patrons fit use the names wey dem choose, other people no fit use names of active members",
+    item2: "Dem dey put star icon for Patron xmrchats",
+    item3: "You fit Like xmrchats",
+  },
+  price: "Price",
+  duration: "Duration",
+  deleteMembershipLevelTitle: "Delete membership level",
+  deleteMembershipLevelText:
+    "You sure say you wan delete this membership level? Patrons wey dey already go still keep their membership.",
+  createMembershipLevel: "Create Membership Level",
+  createNewMembershipLevel: "Create new membership level",
+  editMembershipLevelTitle: "Edit Membership Level",
+  editMembershipLevelDes: "Edit the membership level details",
+  maxLevels: "( Max 5 levels )",
+  membershipLevel: "Membership Level",
+  activeMemberships: "Active Memberships",
+  expiredMemberships: "Expired Memberships",
+  durationDays: "Duration (days)",
+  deleteMessageTitle: "Delete message",
+  deleteMessageDes: "You sure say you wan delete this message?",
+  message: "Message",
+  sendAt: "Send at",
+  status: "Status",
+  levels: "Levels",
+  messagesTitle: "Messages",
+  messagesDes:
+    "Patrons wey sign up with SimpleX, Signal, or email go receive your message.",
+  leaveEmptyToSendNow: "Leave am empty to send now",
+  previousMessages: "Previous messages",
 };

@@ -74,19 +74,22 @@ const handleSubmit = async () => {
     <div class="grid gap-6">
       <UFormGroup
         size="lg"
-        label="Patron name"
+        :label="$t('patronName')"
         :error="getValidationAttrs('name').error"
         name="patronName"
-        help="Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires."
+        :help="$t('patronNameHelp')"
       >
-        <UInput v-model="state.name" @blur="getValidationAttrs('name').onBlur" />
+        <UInput
+          v-model="state.name"
+          @blur="getValidationAttrs('name').onBlur"
+        />
       </UFormGroup>
 
       <UAlert
         v-if="state.errorMessage"
         color="red"
         :description="state.errorMessage"
-        title="Failed to update name"
+        :title="$t('failedToUpdateName')"
       />
 
       <UButton
@@ -96,7 +99,7 @@ const handleSubmit = async () => {
         :disabled="!state.name?.trim() || state.name.trim() === name"
         class="w-fit"
       >
-        Update name
+        {{ $t("updateName") }}
       </UButton>
     </div>
   </GeneralForm>

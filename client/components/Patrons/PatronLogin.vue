@@ -71,15 +71,15 @@ const handleLogin = async () => {
 <template>
   <div class="grid gap-4">
     <PageTitle
-      title="Patron login"
-      description="Log in with the recovery phrase you saved when you became a Patron."
+      :title="$t('patronLoginTitle')"
+      :description="$t('patronLoginDes')"
     />
 
     <div class="grid gap-3">
       <div>
-        <h2 class="text-lg font-medium">Saved recovery key</h2>
+        <h2 class="text-lg font-medium">{{ $t("savedRecoveryKey") }}</h2>
         <p class="text-sm text-pale">
-          Recovery key saved on this browser.
+          {{ $t("recoverySavedBrowser") }}
         </p>
       </div>
 
@@ -89,7 +89,7 @@ const handleLogin = async () => {
       </div>
 
       <div v-else-if="savedKey" class="flex items-end gap-2">
-        <UFormGroup label="Recovery key" class="flex-grow">
+        <UFormGroup :label="$t('recoveryKey')" class="flex-grow">
           <CopyInput
             :text="savedKey.mnemonic"
             :showIcon="false"
@@ -105,12 +105,12 @@ const handleLogin = async () => {
         /> -->
       </div>
 
-      <NoItems v-else text="No saved key on this browser." />
+      <NoItems v-else :text="$t('noSavedKeyBrowser')" />
     </div>
 
     <div class="pt-4 grid gap-3">
       <UFormGroup
-        label="Recovery phrase"
+        :label="$t('recoveryPhrase')"
         :error="getValidationAttrs('phrase').error"
       >
         <UTextarea
