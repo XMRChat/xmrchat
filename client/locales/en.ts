@@ -59,9 +59,12 @@ export default {
   backToHome: "Back to Home",
   somethingWentWrong: "Something went wrong!",
   donate: "Donate",
+  copyText: "Copy Text",
 
   xmrchat: "XMRChat",
-  heroDescription: "Tip your favorite streamer in cryptocurrency.",
+  // heroDescription: "Tip your favorite streamer in cryptocurrency.",
+  heroDescription:
+    "Content creators, make your own tip page for only 0.01 XMR (${xmrToFiat}), and start accepting crypto superchats for your podcast or live show today!",
   findCreators: "Find Creators",
   creatorsStartHere: "Creators Start Here",
   fansTippingStats:
@@ -613,4 +616,93 @@ export default {
     guide3: '3. Expand "Detailed information"',
     copyViewKey: 'Copy "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Patron login",
+  patronLoginDes:
+    "Log in with the recovery phrase you saved when you became a Patron.",
+  recoveryKey: "Recovery key",
+  savedRecoveryKey: "Saved recovery key",
+  recoverySavedBrowser: "Recovery key saved on this browser.",
+  noSavedKeyBrowser: "No saved key on this browser.",
+  recoveryPhrase: "Recovery phrase",
+  patronAccountTitle: "Patron account",
+  patronAccountDes:
+    "View your memberships across pages and your contact information.",
+  memberships: "Memberships",
+  joinedPagesAsPatron: "All pages you have joined as a Patron.",
+  patronNameMember: "Patron name: {memberName}",
+  renewMembership: "Renew membership",
+  contacts: "Contacts",
+  receivePatronRenewalReminder:
+    "Receive Patron renewal reminder 24 hours before expiration.",
+  emailOptional: "Email (Optional)",
+  signalOptional: "Signal (Optional)",
+  updateContacts: "Update contacts",
+  myPatronAccount: "My Patron Account",
+  extendOrUpdatePatron:
+    "Thank you for being a Patron of {pageName}! You can extend your membership or update your Patron name below.",
+  chooseMembershipLevelAndPatron:
+    "Become a Patron of {pageName}! Choose a membership level and your Patron Name. As a Patron, you'll enjoy:",
+  beingPatronEnjoyList: {
+    item1:
+      "Unique name - while your membership is active, only you will be able to send xmrchats with your chosen name",
+    item2: "Patron xmrchats are marked with a star icon",
+    item3: "Ability to Like xmrchats",
+  },
+  loggedInAsPatron: "Logged in as Patron",
+  membershipOnThisPage: "Your membership on this page",
+  membershipLevels: "Membership Levels",
+  patronName: "Patron name",
+  patronNameHelp:
+    "Only letters, numbers and spaces. This name stays reserved for you while your membership is active and for 30 days after it expires.",
+  receiveRenewalBeforeExpiration:
+    "Receive renewal reminder 24 hours before expiration.",
+  failedToStartMembership: "Failed to start membership",
+  becomePatron: "Become a Patron",
+  patronLogin: "Patron login",
+  failedToUpdateName: "Failed to update name",
+  updateName: "Update name",
+  activeMembers: "Active Members",
+  showRecoveryKey: "Show recovery key",
+  savePatronRecoveryKeyTitle: "Save your Patron recovery key",
+  savePatronRecoveryKeyDes:
+    "Please save this recovery key. You will need it to renew your membership or manage your Patron account. XMRChat will not store your recovery key.",
+  ISavedRecoveryKey: "I saved the recovery key",
+  membershipPayment: "Membership:",
+  namePayment: "Name:",
+  streamerPatronsTitle: "Patrons",
+  streamerPatronsDes:
+    "Patrons are your supporters that pay for membership. You can encourage your fans to become supporting members by recognizing Patrons during shows. Patrons also have these perks:",
+  patronPerksList: {
+    item1:
+      "Unique name - the names chosen by Patrons can only be used by them, others are prevented from using names of active members",
+    item2: "Patron xmrchats are marked with a star icon",
+    item3: "Ability to Like xmrchats",
+  },
+  price: "Price",
+  duration: "Duration",
+  deleteMembershipLevelTitle: "Delete membership level",
+  deleteMembershipLevelText:
+    "Are you sure you want to delete this membership level? Existing patrons will keep their membership.",
+  createMembershipLevel: "Create Membership Level",
+  createNewMembershipLevel: "Create a new membership level",
+  editMembershipLevelTitle: "Edit Membership Level",
+  editMembershipLevelDes: "Edit the membership level details",
+  maxLevels: "( Max 5 levels )",
+  membershipLevel: "Membership Level",
+  activeMemberships: "Active Memberships",
+  expiredMemberships: "Expired Memberships",
+  durationDays: "Duration (days)",
+  deleteMessageTitle: "Delete message",
+  deleteMessageDes: "Are you sure you want to delete this message?",
+  message: "Message",
+  sendAt: "Send at",
+  status: "Status",
+  levels: "Levels",
+  messagesTitle: "Messages",
+  messagesDes:
+    "Patrons that signed up with SimpleX, Signal, or email will receive your message.",
+  leaveEmptyToSendNow: "Leave empty to send now",
+  previousMessages: "Previous messages",
 };

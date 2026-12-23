@@ -11,19 +11,18 @@ const emit = defineEmits<{
 <template>
   <div class="grid gap-2 mb-4">
     <UAlert color="primary" variant="subtle">
-      <template #title> Save your Patron recovery key </template>
+      <template #title> {{ $t("savePatronRecoveryKeyTitle") }} </template>
       <template #description>
-        Please save this recovery key. You will need it to renew your membership
-        or manage your Patron account. XMRChat will not store your recovery key.
+        {{ $t("savePatronRecoveryKeyDes") }}
       </template>
     </UAlert>
 
-    <UFormGroup label="Recovery key">
+    <UFormGroup :label="$t('recoveryKey')">
       <CopyInput :text="mnemonic" :showIcon="false" buttonVariant="soft" />
     </UFormGroup>
     <div class="flex justify-center">
       <UButton @click="emit('saved')" size="lg">
-        I saved the recovery key
+        {{ $t("ISavedRecoveryKey") }}
       </UButton>
     </div>
   </div>
