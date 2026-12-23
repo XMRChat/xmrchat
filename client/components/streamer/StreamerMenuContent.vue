@@ -53,7 +53,7 @@ const items = computed(() => {
         exact: true,
       },
       {
-        label: t("accounts"),
+        label: t("account"),
         icon: "i-heroicons-user",
         to: toStreamerAccount(),
       },
@@ -173,8 +173,6 @@ const items = computed(() => {
 
         <VerifiedBadge :links="page?.links" />
       </div>
-      <UBadge v-if="authStore.isPremium">{{ $t("premium") }}</UBadge>
-      <span class="text-pale text-sm">{{ state.user?.email }}</span>
     </div>
     <div class="flex flex-col gap-1 mt-6 px-4 pb-4 overflow-y-auto">
       <template v-for="item in items">
