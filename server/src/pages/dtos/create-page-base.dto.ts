@@ -8,7 +8,7 @@ import {
   MinLength,
   Validate,
 } from 'class-validator';
-import { FiatEnum, TipDisplayMode } from 'src/shared/constants';
+import { FiatEnum, TipDisplayMode, XmrUnit } from 'src/shared/constants';
 import { IsMoneroPrimaryAdrress } from 'src/shared/validations/monero-primary-address.validation';
 import { IsMoneroSecretView } from 'src/shared/validations/monero-secret-view.validation';
 
@@ -53,6 +53,10 @@ export class CreatePageBaseDto {
   @IsEnum(FiatEnum)
   @IsOptional()
   fiat?: FiatEnum;
+
+  @IsEnum(XmrUnit)
+  @IsOptional()
+  xmrUnit?: XmrUnit;
 
   @IsEnum(TipDisplayMode)
   @IsOptional()

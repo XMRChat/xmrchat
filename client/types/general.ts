@@ -10,6 +10,7 @@ import type {
   RolesEnum,
   SwapStatusEnum,
   TipDisplayMode,
+  XmrUnit,
   LiveStreamPlatformEnum,
   CohostInvitationStatusEnum,
   SuperDmMessageSenderTypeEnum,
@@ -51,6 +52,7 @@ export interface CreateFormFields {
   messageTipDisplayMode?: TipDisplayMode;
   displayTipDates?: boolean;
   fiat?: FiatEnum;
+  xmrUnit?: XmrUnit;
   expirationMinutes?: number;
   bio?: string;
   name?: string;
@@ -108,6 +110,7 @@ export interface StreamerPage {
   messageTipDisplayMode?: TipDisplayMode;
   displayTipDates?: boolean;
   fiat?: FiatEnum;
+  xmrUnit?: XmrUnit;
   links?: ContentLink[];
   user?: User;
   totalTips?: number;
