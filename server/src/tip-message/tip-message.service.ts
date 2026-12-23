@@ -4,7 +4,7 @@ import { MoneroUtils } from 'monero-ts';
 import { Page } from 'src/pages/page.entity';
 import { PricesService } from 'src/prices/prices.service';
 import { FiatEnum, TipDisplayMode } from 'src/shared/constants';
-import { clearMessage } from 'src/shared/utils';
+import { clearMessage, formatXmrAmount } from 'src/shared/utils';
 import { Tip } from 'src/tips/tip.entity';
 import { Repository } from 'typeorm';
 import Handlebars from 'handlebars';
@@ -38,7 +38,7 @@ export class TipMessageService {
     );
 
     const xmrValue = MoneroUtils.atomicUnitsToXmr(tip.payment.amount);
-    const xmrValueDisplay = `${xmrValue} XMR`;
+    const xmrValueDisplay = formatXmrAmount(xmrValue, page.xmrUnit);
 
     const fiatValue = `${FIAT_VALUES[page.fiat].symbol}${(xmrValue * fiatPrice).toFixed(2)}`;
 

@@ -8,7 +8,7 @@ import type {
   StreamerPage,
   UploadedFile,
 } from "~/types";
-import type { FiatEnum } from "~/types/enums";
+import { XmrUnit, type FiatEnum } from "~/types/enums";
 
 const { toStreamerDisplay, toGuides } = useRouteLocation();
 const { t } = useI18n();
@@ -74,6 +74,7 @@ const state = reactive<State>({
     tipDisplayMode: undefined,
     displayTipDates: false,
     fiat: undefined,
+    xmrUnit: undefined,
     bio: undefined,
   },
   slugAvailable: false,
@@ -172,6 +173,7 @@ const handleSubmit = async () => {
         messageTipDisplayMode: state.form.messageTipDisplayMode,
         displayTipDates: state.form.displayTipDates,
         fiat: state.form.fiat,
+        xmrUnit: state.form.xmrUnit,
         minTipAmount: state.form.minTipAmount?.toString() || null,
         expirationMinutes: state.form.expirationMinutes || null,
         bio: state.form.bio || null,
@@ -238,6 +240,7 @@ const getPage = async () => {
     messageTipDisplayMode: page.messageTipDisplayMode,
     displayTipDates: page.displayTipDates,
     fiat: page.fiat,
+    xmrUnit: page.xmrUnit,
     expirationMinutes: page.expirationMinutes,
     tiers: page.tiers || [],
     bio: page.bio,
@@ -439,14 +442,22 @@ const handleBannerUpload = (file: UploadedFile) => {
         </UFormGroup>
       </div>
 
-      <UFormGroup
-        v-if="editable"
-        size="lg"
-        label="Display tip datetime"
-        help="Display datetime xmrchats are received on the Tip page"
-      >
-        <UToggle v-model="state.form.displayTipDates" class="mt-2" />
-      </UFormGroup>
+      <div class="both" v-if="editable">
+        <UFormGroup
+          size="lg"
+          label="Display tip datetime"
+          help="Display datetime xmrchats are received on the Tip page"
+        >
+          <UToggle v-model="state.form.displayTipDates" class="mt-2" />
+        </UFormGroup>
+        <UFormGroup
+          size="lg"
+          label="XMR unit"
+          help="Display all values in XMR or mXMR (millinero)."
+        >
+          <XmrUnitToggle v-model="state.form.xmrUnit" class="mt-2" />
+        </UFormGroup>
+      </div>
 
       <div class="both" v-if="editable">
         <UFormGroup
@@ -456,6 +467,9 @@ const handleBannerUpload = (file: UploadedFile) => {
         >
           <FiatSelect v-model="state.form.fiat" />
         </UFormGroup>
+      </div>
+
+      <div class="both" v-if="editable">
         <div class="grid gap-2">
           <UFormGroup
             size="lg"
