@@ -453,7 +453,7 @@ const handleBannerUpload = (file: UploadedFile) => {
         <UFormGroup
           size="lg"
           label="XMR unit"
-          help="Display all values in XMR or mXMR (millinero)."
+          help="Display values in XMR or mXMR (millinero) on the Recent Tips section of your tip page, OBS, Twitch messages and Goals."
         >
           <XmrUnitToggle v-model="state.form.xmrUnit" class="mt-2" />
         </UFormGroup>
