@@ -51,7 +51,7 @@ const v = useVuelidate(
     password: { required, minLength: minLength(6), maxLength: maxLength(72) },
     repeatPassword: { sameAs: sameAs(state.password, t("password")) },
   })),
-  state
+  state,
 );
 
 const { getValidationAttrs } = useValidations(v);
@@ -95,14 +95,6 @@ const { getValidationAttrs } = useValidations(v);
         <UButton type="submit" class="mt-2" block :loading="loadingSubmit">
           {{ t("changePassword") }}
         </UButton>
-
-        <UAlert
-          :ui="{ description: 'text-xs' }"
-          color="primary"
-          variant="soft"
-          :description="t('contactSupportForEmailChange')"
-          class="mt-2"
-        />
       </div>
     </GeneralForm>
   </div>
