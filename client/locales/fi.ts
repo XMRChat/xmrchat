@@ -57,9 +57,11 @@ export default {
   backToHome: "Takaisin kotiin",
   somethingWentWrong: "Jotain meni pieleen!",
   donate: "Lahjoita",
+  copyText: "Kopioi teksti",
 
   xmrchat: "XMRChat",
-  heroDescription: "Tue suosikkistriimaajaasi Monerolla.",
+  heroDescription:
+    "Sisällöntuottajat, tehkää oma tippisivunne vain 0,01 XMR:llä (${xmrToFiat}) ja alkakaa vastaanottaa kryptosuperchatteja podcastiinne tai live-lähetykseenne jo tänään!",
   findCreators: "Etsi sisällöntuottajia",
   creatorsStartHere: "Sisällöntuottajille: Aloita tästä",
   fansTippingStats:
@@ -415,7 +417,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Katsojat, lähettäkää viestejä ja tippiä helposti ja yksityisesti. Striimaajat, pitäkää lähes kaikki tipit itsellänne sen sijaan, että annatte 30–50 % suurille teknologiayrityksille.",
+      "Katsojat, lähettäkää viestejä ja tippiä helposti ja yksityisesti. Striimaajat, pitäkää tippinne sen sijaan, että menetätte 30–50 % suurille teknologiayrityksille.",
     title: "Lähetä viesti ja tippaa Monerolla",
     XMRChatTip: "XMRChat – Tippaa {path} Monerolla",
     tip: "Tippaa {path}",
@@ -602,4 +604,92 @@ export default {
     guide3: '3. Laajenna "Yksityiskohtaiset tiedot"',
     copyViewKey: 'Kopioi "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Tukijan kirjautuminen",
+  patronLoginDes:
+    "Kirjaudu sisään palautuslauseella, jonka tallensit liittyessäsi tukijaksi.",
+  recoveryKey: "Palautusavain",
+  savedRecoveryKey: "Tallennettu palautusavain",
+  recoverySavedBrowser: "Palautusavain tallennettu tähän selaimeen.",
+  noSavedKeyBrowser: "Tässä selaimessa ei ole tallennettua avainta.",
+  recoveryPhrase: "Palautuslause",
+  patronAccountTitle: "Tukijan tili",
+  patronAccountDes: "Tarkastele jäsenyyksiäsi eri sivuilla ja yhteystietojasi.",
+  memberships: "Jäsenyydet",
+  joinedPagesAsPatron: "Kaikki sivut, joihin olet liittynyt tukijana.",
+  patronNameMember: "Tukijan nimi: {memberName}",
+  renewMembership: "Uusi jäsenyys",
+  contacts: "Yhteystiedot",
+  receivePatronRenewalReminder:
+    "Saa uusimismuistutus 24 tuntia ennen jäsenyyden päättymistä.",
+  emailOptional: "Sähköposti (valinnainen)",
+  signalOptional: "Signal (valinnainen)",
+  updateContacts: "Päivitä yhteystiedot",
+  myPatronAccount: "Oma tukijan tilini",
+  extendOrUpdatePatron:
+    "Kiitos, että olet sivun {pageName} tukija! Voit jatkaa jäsenyyttäsi tai päivittää tukijan nimesi alla.",
+  chooseMembershipLevelAndPatron:
+    "Ryhdy sivun {pageName} tukijaksi! Valitse jäsenyystaso ja tukijan nimesi. Tukijana saat:",
+  beingPatronEnjoyList: {
+    item1:
+      "Yksilöllisen nimen – jäsenyytesi ollessa voimassa vain sinä voit lähettää xmrchatteja valitsemallasi nimellä",
+    item2: "Tukijoiden xmrchatit on merkitty tähtikuvakkeella",
+    item3: "Mahdollisuuden tykätä xmrchateista",
+  },
+  loggedInAsPatron: "Kirjautuneena tukijana",
+  membershipOnThisPage: "Jäsenyytesi tällä sivulla",
+  membershipLevels: "Jäsenyystasot",
+  patronName: "Tukijan nimi",
+  patronNameHelp:
+    "Vain kirjaimia, numeroita ja välilyöntejä. Tämä nimi pysyy varattuna sinulle jäsenyytesi ollessa voimassa ja 30 päivän ajan sen päättymisen jälkeen.",
+  receiveRenewalBeforeExpiration:
+    "Saa uusimismuistutus 24 tuntia ennen jäsenyyden päättymistä.",
+  failedToStartMembership: "Jäsenyyden aloittaminen epäonnistui",
+  becomePatron: "Ryhdy tukijaksi",
+  patronLogin: "Tukijan kirjautuminen",
+  failedToUpdateName: "Nimen päivittäminen epäonnistui",
+  updateName: "Päivitä nimi",
+  activeMembers: "Aktiiviset jäsenet",
+  showRecoveryKey: "Näytä palautusavain",
+  savePatronRecoveryKeyTitle: "Tallenna tukijan palautusavaimesi",
+  savePatronRecoveryKeyDes:
+    "Tallenna tämä palautusavain. Tarvitset sitä jäsenyytesi uusimiseen tai tukijan tilisi hallintaan. XMRChat ei tallenna palautusavaintasi.",
+  ISavedRecoveryKey: "Olen tallentanut palautusavaimen",
+  membershipPayment: "Jäsenyys:",
+  namePayment: "Nimi:",
+  streamerPatronsTitle: "Tukijat",
+  streamerPatronsDes:
+    "Tukijat ovat kannattajiasi, jotka maksavat jäsenyydestä. Voit kannustaa faneja ryhtymään jäseniksi huomioimalla tukijat esitystesi aikana. Tukijoilla on myös nämä edut:",
+  patronPerksList: {
+    item1:
+      "Yksilöllinen nimi – tukijoiden valitsemia nimiä voivat käyttää vain he itse, muilta estetään aktiivisten jäsenten nimien käyttö",
+    item2: "Tukijoiden xmrchatit on merkitty tähtikuvakkeella",
+    item3: "Mahdollisuus tykätä xmrchateista",
+  },
+  price: "Hinta",
+  duration: "Kesto",
+  deleteMembershipLevelTitle: "Poista jäsenyystaso",
+  deleteMembershipLevelText:
+    "Haluatko varmasti poistaa tämän jäsenyystason? Nykyiset tukijat säilyttävät jäsenyytensä.",
+  createMembershipLevel: "Luo jäsenyystaso",
+  createNewMembershipLevel: "Luo uusi jäsenyystaso",
+  editMembershipLevelTitle: "Muokkaa jäsenyystasoa",
+  editMembershipLevelDes: "Muokkaa jäsenyystason tietoja",
+  maxLevels: "( Enintään 5 tasoa )",
+  membershipLevel: "Jäsenyystaso",
+  activeMemberships: "Aktiiviset jäsenyydet",
+  expiredMemberships: "Päättyneet jäsenyydet",
+  durationDays: "Kesto (päivää)",
+  deleteMessageTitle: "Poista viesti",
+  deleteMessageDes: "Haluatko varmasti poistaa tämän viestin?",
+  message: "Viesti",
+  sendAt: "Lähetysaika",
+  status: "Tila",
+  levels: "Tasot",
+  messagesTitle: "Viestit",
+  messagesDes:
+    "SimpleX:llä, Signalilla tai sähköpostilla rekisteröityneet tukijat saavat viestisi.",
+  leaveEmptyToSendNow: "Jätä tyhjäksi lähettääksesi heti",
+  previousMessages: "Aiemmat viestit",
 };

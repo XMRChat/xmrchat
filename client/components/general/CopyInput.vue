@@ -9,7 +9,7 @@ const props = withDefaults(
   {
     showIcon: true,
     size: "lg",
-  }
+  },
 );
 
 const toast = useToast();
@@ -41,7 +41,7 @@ const copy = () => {
       :icon="showIcon ? 'i-heroicons-clipboard' : undefined"
       :variant="buttonVariant"
     >
-      {{ showIcon ? "" : "Copy Text" }}
+      {{ showIcon ? "" : $t("copyText") }}
     </UButton>
   </div>
 </template>

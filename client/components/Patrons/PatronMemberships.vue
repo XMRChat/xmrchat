@@ -21,11 +21,11 @@ const isActive = (m: PatronMembership) =>
   <div class="border border-border rounded-md p-4 grid gap-4">
     <div class="flex items-center justify-between flex-wrap gap-2">
       <div>
-        <p class="text-sm text-pale">Logged in as Patron</p>
-        <h2 class="text-lg font-medium">Your membership on this page</h2>
+        <p class="text-sm text-pale">{{ $t("loggedInAsPatron") }}</p>
+        <h2 class="text-lg font-medium">{{ $t("membershipOnThisPage") }}</h2>
       </div>
       <UButton variant="soft" color="gray" @click="emit('logout')">
-        Log out
+        {{ $t("logout") }}
       </UButton>
     </div>
 

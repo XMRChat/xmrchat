@@ -1,12 +1,14 @@
 <script setup lang="ts">
 import type { Dayjs } from "dayjs";
 import type { TipGoal } from "~/types";
-import { TipDisplayMode, type FiatEnum } from "~/types/enums";
+import { TipDisplayMode, type FiatEnum, type XmrUnit } from "~/types/enums";
+import { formatXmrAmount } from "~/utils";
 
 const props = defineProps<{
   path?: string;
   fiat?: FiatEnum;
   tipGoal?: TipGoal;
+  xmrUnit?: XmrUnit;
 }>();
 
 const { axios } = useApp();
@@ -61,7 +63,7 @@ const getComputedPrice = (xmr?: number) => {
   if (!xmr) return 0;
   const fiat = xmrToFiat(xmr, props.fiat);
   return generalState.tipDisplayValue === TipDisplayMode.XMR
-    ? `${xmr} XMR`
+    ? formatXmrAmount(xmr, props.xmrUnit)
     : money(fiat.toFixed(2), props.fiat);
 };
 

@@ -60,10 +60,11 @@ export default {
   backToHome: "Retour à l'accueil",
   somethingWentWrong: "Une erreur s'est produite !",
   donate: "Faire un don",
+  copyText: "Copier le texte",
 
   xmrchat: "XMRChat",
   heroDescription:
-    "Offrez des pourboires en cryptomonnaie à vos streamers préférés.",
+    "Créateurs de contenu, créez votre propre page de pourboires pour seulement 0,01 XMR (${xmrToFiat}) et commencez dès aujourd'hui à recevoir des superchats en crypto pour votre podcast ou votre émission en direct !",
   findCreators: "Trouver des Créateurs",
   creatorsStartHere: "Les Créateurs commencent ici",
   fansTippingStats:
@@ -435,7 +436,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Spectateurs, envoyez des messages et des pourboires facilement et en toute confidentialité. Streamers, gardez presque tous vos pourboires au lieu d'en donner 30 à 50 % aux géants de la tech.",
+      "Spectateurs, envoyez des messages et des pourboires facilement et en toute confidentialité. Streamers, gardez vos pourboires au lieu d'en perdre 30 à 50 % au profit des géants de la tech.",
     title: "Envoyez un message et un pourboire avec Monero",
     XMRChatTip: "XMRChat - Donnez un pourboire à {path} avec Monero",
     tip: "Donner un pourboire à {path}",
@@ -627,4 +628,96 @@ export default {
     guide3: '3. Développez "Informations détaillées"',
     copyViewKey: 'Copiez la "Clé de vue"',
   },
+
+  // PATRON
+  patronLoginTitle: "Connexion mécène",
+  patronLoginDes:
+    "Connectez-vous avec la phrase de récupération que vous avez enregistrée en devenant mécène.",
+  recoveryKey: "Clé de récupération",
+  savedRecoveryKey: "Clé de récupération enregistrée",
+  recoverySavedBrowser: "Clé de récupération enregistrée sur ce navigateur.",
+  noSavedKeyBrowser: "Aucune clé enregistrée sur ce navigateur.",
+  recoveryPhrase: "Phrase de récupération",
+  patronAccountTitle: "Compte mécène",
+  patronAccountDes:
+    "Consultez vos adhésions sur les différentes pages et vos coordonnées.",
+  memberships: "Adhésions",
+  joinedPagesAsPatron:
+    "Toutes les pages que vous avez rejointes en tant que mécène.",
+  patronNameMember: "Nom de mécène : {memberName}",
+  renewMembership: "Renouveler l'adhésion",
+  contacts: "Contacts",
+  receivePatronRenewalReminder:
+    "Recevoir un rappel de renouvellement 24 heures avant l'expiration.",
+  emailOptional: "E-mail (facultatif)",
+  signalOptional: "Signal (facultatif)",
+  updateContacts: "Mettre à jour les contacts",
+  myPatronAccount: "Mon compte mécène",
+  extendOrUpdatePatron:
+    "Merci d'être mécène de {pageName} ! Vous pouvez prolonger votre adhésion ou modifier votre nom de mécène ci-dessous.",
+  chooseMembershipLevelAndPatron:
+    "Devenez mécène de {pageName} ! Choisissez un niveau d'adhésion et votre nom de mécène. En tant que mécène, vous profiterez de :",
+  beingPatronEnjoyList: {
+    item1:
+      "Nom unique : tant que votre adhésion est active, vous seul pourrez envoyer des xmrchats avec le nom que vous avez choisi",
+    item2:
+      "Les xmrchats des mécènes sont marqués d'une icône en forme d'étoile",
+    item3: "Possibilité d'aimer les xmrchats",
+  },
+  loggedInAsPatron: "Connecté en tant que mécène",
+  membershipOnThisPage: "Votre adhésion sur cette page",
+  membershipLevels: "Niveaux d'adhésion",
+  patronName: "Nom de mécène",
+  patronNameHelp:
+    "Uniquement des lettres, des chiffres et des espaces. Ce nom vous reste réservé tant que votre adhésion est active et pendant 30 jours après son expiration.",
+  receiveRenewalBeforeExpiration:
+    "Recevoir un rappel de renouvellement 24 heures avant l'expiration.",
+  failedToStartMembership: "Échec du démarrage de l'adhésion",
+  becomePatron: "Devenir mécène",
+  patronLogin: "Connexion mécène",
+  failedToUpdateName: "Échec de la mise à jour du nom",
+  updateName: "Mettre à jour le nom",
+  activeMembers: "Membres actifs",
+  showRecoveryKey: "Afficher la clé de récupération",
+  savePatronRecoveryKeyTitle: "Enregistrez votre clé de récupération de mécène",
+  savePatronRecoveryKeyDes:
+    "Veuillez enregistrer cette clé de récupération. Vous en aurez besoin pour renouveler votre adhésion ou gérer votre compte mécène. XMRChat ne conserve pas votre clé de récupération.",
+  ISavedRecoveryKey: "J'ai enregistré la clé de récupération",
+  membershipPayment: "Adhésion :",
+  namePayment: "Nom :",
+  streamerPatronsTitle: "Mécènes",
+  streamerPatronsDes:
+    "Les mécènes sont vos soutiens qui paient une adhésion. Vous pouvez encourager vos fans à devenir membres en mettant les mécènes à l'honneur pendant vos émissions. Les mécènes bénéficient aussi de ces avantages :",
+  patronPerksList: {
+    item1:
+      "Nom unique : les noms choisis par les mécènes ne peuvent être utilisés que par eux, les autres ne peuvent pas utiliser les noms des membres actifs",
+    item2:
+      "Les xmrchats des mécènes sont marqués d'une icône en forme d'étoile",
+    item3: "Possibilité d'aimer les xmrchats",
+  },
+  price: "Prix",
+  duration: "Durée",
+  deleteMembershipLevelTitle: "Supprimer le niveau d'adhésion",
+  deleteMembershipLevelText:
+    "Voulez-vous vraiment supprimer ce niveau d'adhésion ? Les mécènes existants conserveront leur adhésion.",
+  createMembershipLevel: "Créer un niveau d'adhésion",
+  createNewMembershipLevel: "Créer un nouveau niveau d'adhésion",
+  editMembershipLevelTitle: "Modifier le niveau d'adhésion",
+  editMembershipLevelDes: "Modifier les détails du niveau d'adhésion",
+  maxLevels: "( 5 niveaux maximum )",
+  membershipLevel: "Niveau d'adhésion",
+  activeMemberships: "Adhésions actives",
+  expiredMemberships: "Adhésions expirées",
+  durationDays: "Durée (jours)",
+  deleteMessageTitle: "Supprimer le message",
+  deleteMessageDes: "Voulez-vous vraiment supprimer ce message ?",
+  message: "Message",
+  sendAt: "Envoyer le",
+  status: "Statut",
+  levels: "Niveaux",
+  messagesTitle: "Messages",
+  messagesDes:
+    "Les mécènes inscrits via SimpleX, Signal ou e-mail recevront votre message.",
+  leaveEmptyToSendNow: "Laisser vide pour envoyer maintenant",
+  previousMessages: "Messages précédents",
 };

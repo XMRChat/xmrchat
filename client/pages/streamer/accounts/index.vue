@@ -16,6 +16,18 @@ const { state } = useAuthStore();
       <PageTitle title="Cohosts" description="Manage your cohosts" />
       <Cohosts />
     </template>
+    <UDivider class="my-10" />
+    <div class="pb-4">
+      <PageTitle :title="$t('email')" :description="state.user?.email" />
+      <div class="w-full max-w-[400px] m-auto">
+        <UAlert
+          :ui="{ description: 'text-sm' }"
+          color="primary"
+          variant="soft"
+          :description="$t('contactSupportForEmailChange')"
+        />
+      </div>
+    </div>
   </div>
 </template>
 

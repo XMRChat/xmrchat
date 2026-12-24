@@ -32,11 +32,11 @@ const columns = [
   },
   {
     key: "price",
-    label: "Price",
+    label: t("price"),
   },
   {
     key: "duration",
-    label: "Duration",
+    label: t("duration"),
   },
   {
     key: "actions",
@@ -50,8 +50,8 @@ const createDisabled = computed(() => {
 const handleDeleteClick = (id: number) => {
   modal.open(ConfirmModal, {
     color: "red",
-    title: "Delete membership level",
-    text: "Are you sure you want to delete this membership level? Existing patrons will keep their membership.",
+    title: t("deleteMembershipLevelTitle"),
+    text: t("deleteMembershipLevelText"),
     onConfirm: () => handleDelete(id),
   });
 };
@@ -76,14 +76,14 @@ const handleDelete = async (id: number) => {
 <template>
   <div>
     <div class="flex items-center justify-between flex-wrap gap-4 mb-4">
-      <h2 class="text-lg font-medium">Membership Levels</h2>
+      <h2 class="text-lg font-medium">{{ $t("membershipLevels") }}</h2>
       <div class="flex justify-end">
         <UButton
           :to="toCreateStreamerMembershipLevel()"
           :disabled="createDisabled"
         >
-          Create Membership Level
-          <span v-if="createDisabled">( Max 5 levels )</span>
+          {{ $t("createMembershipLevel") }}
+          <span v-if="createDisabled">{{ $t("maxLevels") }}</span>
         </UButton>
       </div>
     </div>

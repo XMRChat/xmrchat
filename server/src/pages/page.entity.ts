@@ -80,6 +80,9 @@ export class Page {
   @Column({ nullable: true, default: 'usd' })
   fiat: string;
 
+  @Column({ nullable: true, default: 'xmr' })
+  xmrUnit: string; // xmr or mxmr
+
   @Column('boolean', { default: true })
   isPublic: boolean;
 

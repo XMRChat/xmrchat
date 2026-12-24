@@ -375,6 +375,7 @@ export class PagesService {
       primaryAddress: payload.primaryAddress,
       secretViewKey: payload.secretViewKey,
       twitchChannel: payload.twitchChannel,
+      xmrUnit: payload.xmrUnit,
 
       coverImage: { id: payload.coverImage },
       logo: { id: payload.logo },
@@ -422,6 +423,7 @@ export class PagesService {
       userId: reserevdPage.userId,
       paymentId: payment.id,
       twitchChannel: reserevdPage.twitchChannel,
+      xmrUnit: reserevdPage.xmrUnit,
     });
 
     this.logger.log(`Sending page created event. Page Slug: ${page.path}`);

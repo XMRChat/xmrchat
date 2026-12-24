@@ -1,5 +1,6 @@
 <script lang="ts" setup>
 import type { ContentLink, LiveStream, TipGoal } from "~/types";
+import type { FiatEnum, XmrUnit } from "~/types/enums";
 
 const props = withDefaults(
   defineProps<{
@@ -15,6 +16,8 @@ const props = withDefaults(
     patronName?: string;
     bio?: string;
     tipGoal?: TipGoal;
+    fiat?: FiatEnum;
+    xmrUnit?: XmrUnit;
   }>(),
   {
     showTitle: true,
@@ -113,7 +116,13 @@ const tipGoalActive = computed(() => props.tipGoal?.isActive);
       </div>
 
       <div v-if="tipGoalActive" class="tip-goal w-full md:max-w-[380px]">
-        <TipGoal :path="streamerId" :tipGoal="tipGoal" class="w-full" />
+        <TipGoal
+          :path="streamerId"
+          :tipGoal="tipGoal"
+          :fiat="fiat"
+          :xmrUnit="xmrUnit"
+          class="w-full"
+        />
       </div>
       <div v-else-if="bio" class="bio hidden md:block">
         <p class="text-pale text-sm max-w-[400px]">

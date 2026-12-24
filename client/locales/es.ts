@@ -59,9 +59,11 @@ export default {
   backToHome: "Volver al inicio",
   somethingWentWrong: "¡Algo salió mal!",
   donate: "Donar",
+  copyText: "Copiar texto",
 
   xmrchat: "XMRChat",
-  heroDescription: "De propinas en criptomonedas a sus streamers favoritos.",
+  heroDescription:
+    "Creadores de contenido, ¡crea tu propia página de propinas por solo 0,01 XMR (${xmrToFiat}) y empieza hoy mismo a recibir superchats en cripto en tu pódcast o programa en directo!",
   findCreators: "Encontrar creadores",
   creatorsStartHere: "Los creadores comienzan aquí",
   fansTippingStats:
@@ -426,7 +428,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Espectadores, envíen mensajes y propinas con facilidad y privacidad. Streamers, conserven casi todas sus propinas en lugar de dar el 30-50% a las grandes tecnológicas.",
+      "Espectadores, envíen mensajes y propinas con facilidad y privacidad. Streamers, conserven sus propinas en lugar de perder el 30-50% a favor de las grandes tecnológicas.",
     title: "Mensajea y da propina con Monero",
     XMRChatTip: "XMRChat - Da propina a {path} con Monero",
     tip: "Dar propina a {path}",
@@ -616,4 +618,93 @@ export default {
     guide3: '3. Expande "Información detallada"',
     copyViewKey: 'Copia la "Clave de vista"',
   },
+
+  // PATRON
+  patronLoginTitle: "Inicio de sesión de mecenas",
+  patronLoginDes:
+    "Inicia sesión con la frase de recuperación que guardaste al convertirte en mecenas.",
+  recoveryKey: "Clave de recuperación",
+  savedRecoveryKey: "Clave de recuperación guardada",
+  recoverySavedBrowser: "Clave de recuperación guardada en este navegador.",
+  noSavedKeyBrowser: "No hay ninguna clave guardada en este navegador.",
+  recoveryPhrase: "Frase de recuperación",
+  patronAccountTitle: "Cuenta de mecenas",
+  patronAccountDes:
+    "Consulta tus membresías en distintas páginas y tu información de contacto.",
+  memberships: "Membresías",
+  joinedPagesAsPatron: "Todas las páginas a las que te has unido como mecenas.",
+  patronNameMember: "Nombre de mecenas: {memberName}",
+  renewMembership: "Renovar membresía",
+  contacts: "Contactos",
+  receivePatronRenewalReminder:
+    "Recibir un recordatorio de renovación 24 horas antes del vencimiento.",
+  emailOptional: "Correo electrónico (opcional)",
+  signalOptional: "Signal (opcional)",
+  updateContacts: "Actualizar contactos",
+  myPatronAccount: "Mi cuenta de mecenas",
+  extendOrUpdatePatron:
+    "¡Gracias por ser mecenas de {pageName}! Puedes ampliar tu membresía o actualizar tu nombre de mecenas a continuación.",
+  chooseMembershipLevelAndPatron:
+    "¡Hazte mecenas de {pageName}! Elige un nivel de membresía y tu nombre de mecenas. Como mecenas disfrutarás de:",
+  beingPatronEnjoyList: {
+    item1:
+      "Nombre único: mientras tu membresía esté activa, solo tú podrás enviar xmrchats con el nombre que elegiste",
+    item2: "Los xmrchats de los mecenas se marcan con un icono de estrella",
+    item3: "Posibilidad de dar Me gusta a los xmrchats",
+  },
+  loggedInAsPatron: "Sesión iniciada como mecenas",
+  membershipOnThisPage: "Tu membresía en esta página",
+  membershipLevels: "Niveles de membresía",
+  patronName: "Nombre de mecenas",
+  patronNameHelp:
+    "Solo letras, números y espacios. Este nombre queda reservado para ti mientras tu membresía esté activa y durante 30 días después de que venza.",
+  receiveRenewalBeforeExpiration:
+    "Recibir un recordatorio de renovación 24 horas antes del vencimiento.",
+  failedToStartMembership: "No se pudo iniciar la membresía",
+  becomePatron: "Hazte mecenas",
+  patronLogin: "Inicio de sesión de mecenas",
+  failedToUpdateName: "No se pudo actualizar el nombre",
+  updateName: "Actualizar nombre",
+  activeMembers: "Miembros activos",
+  showRecoveryKey: "Mostrar clave de recuperación",
+  savePatronRecoveryKeyTitle: "Guarda tu clave de recuperación de mecenas",
+  savePatronRecoveryKeyDes:
+    "Guarda esta clave de recuperación. La necesitarás para renovar tu membresía o gestionar tu cuenta de mecenas. XMRChat no almacena tu clave de recuperación.",
+  ISavedRecoveryKey: "He guardado la clave de recuperación",
+  membershipPayment: "Membresía:",
+  namePayment: "Nombre:",
+  streamerPatronsTitle: "Mecenas",
+  streamerPatronsDes:
+    "Los mecenas son tus seguidores que pagan una membresía. Puedes animar a tus fans a convertirse en miembros reconociendo a los mecenas durante tus programas. Los mecenas también tienen estas ventajas:",
+  patronPerksList: {
+    item1:
+      "Nombre único: los nombres elegidos por los mecenas solo pueden usarlos ellos; al resto se le impide usar los nombres de miembros activos",
+    item2: "Los xmrchats de los mecenas se marcan con un icono de estrella",
+    item3: "Posibilidad de dar Me gusta a los xmrchats",
+  },
+  price: "Precio",
+  duration: "Duración",
+  deleteMembershipLevelTitle: "Eliminar nivel de membresía",
+  deleteMembershipLevelText:
+    "¿Seguro que quieres eliminar este nivel de membresía? Los mecenas actuales conservarán su membresía.",
+  createMembershipLevel: "Crear nivel de membresía",
+  createNewMembershipLevel: "Crear un nuevo nivel de membresía",
+  editMembershipLevelTitle: "Editar nivel de membresía",
+  editMembershipLevelDes: "Edita los detalles del nivel de membresía",
+  maxLevels: "( Máximo 5 niveles )",
+  membershipLevel: "Nivel de membresía",
+  activeMemberships: "Membresías activas",
+  expiredMemberships: "Membresías vencidas",
+  durationDays: "Duración (días)",
+  deleteMessageTitle: "Eliminar mensaje",
+  deleteMessageDes: "¿Seguro que quieres eliminar este mensaje?",
+  message: "Mensaje",
+  sendAt: "Enviar el",
+  status: "Estado",
+  levels: "Niveles",
+  messagesTitle: "Mensajes",
+  messagesDes:
+    "Los mecenas que se registraron con SimpleX, Signal o correo electrónico recibirán tu mensaje.",
+  leaveEmptyToSendNow: "Déjalo vacío para enviar ahora",
+  previousMessages: "Mensajes anteriores",
 };

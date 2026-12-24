@@ -24,22 +24,22 @@ const columns = [
   },
   {
     key: "name",
-    label: "Membership Level",
+    label: t("membershipLevel"),
   },
   {
     key: "durationStart",
-    label: "Start",
+    label: t("start"),
   },
   {
     key: "durationEnd",
-    label: "End",
+    label: t("end"),
   },
 ];
 </script>
 
 <template>
   <div>
-    <h2 class="text-lg font-medium mb-4">Expired Memberships</h2>
+    <h2 class="text-lg font-medium mb-4">{{ $t("expiredMemberships") }}</h2>
     <UProgress
       v-if="pending"
       animation="carousel"

@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { StreamerPage, Tip, TipReplySettings } from "~/types";
 import { FiatEnum, TipDisplayMode } from "~/types/enums";
+import { formatXmrAmount, unitsToXmr } from "~/utils";
 
 const props = defineProps<{
   slug: string;
@@ -41,7 +42,7 @@ const getComputedPrice = (amount?: string) => {
   const xmr = unitsToXmr(amount);
   const fiat = xmrToFiat(xmr, props.page?.fiat);
   return generalState.tipDisplayValue === TipDisplayMode.XMR
-    ? `${xmr} XMR`
+    ? formatXmrAmount(xmr, props.page?.xmrUnit)
     : money(fiat.toFixed(2), props.page?.fiat);
 };
 
@@ -79,6 +80,7 @@ const { getDisappearText } = useTip({
         <TipValueToggle
           v-model="generalState.tipDisplayValue"
           :fiat="page?.fiat"
+          :xmrUnit="page?.xmrUnit"
         />
       </UTooltip>
     </div>

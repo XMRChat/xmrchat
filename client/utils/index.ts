@@ -1,5 +1,6 @@
 import { AxiosError, isAxiosError } from "axios";
 import type { Numberic, StreamerPage, TipReplySettings } from "~/types";
+import { XmrUnit } from "~/types/enums";
 import type { H3Error } from "h3";
 
 const getFirstErrorMessage = (message: any) => {
@@ -48,6 +49,16 @@ export const unitsToXmr = (v?: string) => {
   if (!v) return undefined;
   return parseInt(v) / 1e12;
 };
+
+export const formatXmrAmount = (xmrValue?: number, xmrUnit?: string) => {
+  if (xmrUnit === XmrUnit.MXMR) {
+    return `${xmrValue != null ? Number((xmrValue * 1000).toPrecision(12)) : xmrValue} mXMR`;
+  }
+  return `${xmrValue} XMR`;
+};
+
+export const xmrUnitLabel = (xmrUnit?: string) =>
+  xmrUnit === XmrUnit.MXMR ? "mXMR" : "XMR";
 
 export const arrayToObject = <T extends Record<K, any>, K extends keyof T>(
   array: T[],

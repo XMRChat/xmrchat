@@ -1,9 +1,11 @@
 <script lang="ts" setup>
-import { FiatEnum, TipDisplayMode } from "~/types/enums";
+import { FiatEnum, TipDisplayMode, type XmrUnit } from "~/types/enums";
+import { xmrUnitLabel } from "~/utils";
 
 const model = defineModel<TipDisplayMode | undefined>();
 const props = defineProps<{
   fiat?: FiatEnum;
+  xmrUnit?: XmrUnit;
 }>();
 
 const computedModel = computed({
@@ -23,7 +25,7 @@ const { getFiat } = useConstants();
       v-model="computedModel"
       :ui="{ inactive: 'bg-primary', active: 'bg-primary' }"
     />
-    <span class="text-xs">XMR</span>
+    <span class="text-xs">{{ xmrUnitLabel(props.xmrUnit) }}</span>
   </div>
 </template>
 

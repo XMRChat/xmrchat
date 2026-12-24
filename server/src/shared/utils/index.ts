@@ -4,3 +4,4 @@ export * from './tip';
 export * from './page';
 export * from './swap';
 export * from './template';
+export * from './xmr-unit';

@@ -125,6 +125,8 @@ useStreamerIdSeoMeta(computed(() => data.value?.page));
           :streamerId="streamerId"
           :bio="data.page.bio"
           :tipGoal="data.page.tipGoal"
+          :fiat="data.page.fiat"
+          :xmrUnit="data.page.xmrUnit"
         />
         <TipContent
           ref="contentRef"

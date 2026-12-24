@@ -39,6 +39,9 @@ export class PageDto {
   fiat: string;
 
   @Expose()
+  xmrUnit: string;
+
+  @Expose()
   tipDisplayMode: string;
 
   @Expose()

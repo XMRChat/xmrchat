@@ -52,13 +52,15 @@ watch(model, () => {
   <UModal v-model="model" :ui="{ container: 'items-center' }">
     <UCard>
       <template #header>
-        <h2 class="text-lg font-medium">Patron login</h2>
+        <h2 class="text-lg font-medium">{{ $t("patronLoginTitle") }}</h2>
       </template>
       <div class="grid gap-2">
-        <p>Log in with the recovery phrase you saved when you became a Patron.</p>
+        <p>
+          {{ $t("patronLoginDes") }}
+        </p>
 
         <UFormGroup
-          label="Recovery phrase"
+          :label="$t('recoveryPhrase')"
           :error="getValidationAttrs('phrase').error"
         >
           <UTextarea

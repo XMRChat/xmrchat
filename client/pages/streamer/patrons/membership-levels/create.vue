@@ -3,8 +3,8 @@
 <template>
   <div>
     <PageTitle
-      title="Create Membership Level"
-      description="Create a new membership level"
+      :title="$t('createMembershipLevel')"
+      :description="$t('createNewMembershipLevel')"
     />
     <MembershipLevelModifyForm />
   </div>

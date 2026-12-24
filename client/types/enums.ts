@@ -62,6 +62,11 @@ export enum FiatEnum {
   MXN = "mxn",
 }
 
+export enum XmrUnit {
+  XMR = "xmr",
+  MXMR = "mxmr",
+}
+
 export enum SwapStatusEnum {
   WAITING = "waiting",
   CONFIRMING = "confirming",

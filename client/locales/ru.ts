@@ -59,9 +59,11 @@ export default {
   backToHome: "Назад на главную",
   somethingWentWrong: "Что-то пошло не так!",
   donate: "Пожертвовать",
+  copyText: "Копировать текст",
 
   xmrchat: "XMRChat",
-  heroDescription: "Поддержите любимого стримера криптовалютой.",
+  heroDescription:
+    "Авторы контента, создайте собственную страницу для донатов всего за 0,01 XMR (${xmrToFiat}) и уже сегодня начните принимать криптосуперчаты на своём подкасте или в прямом эфире!",
   findCreators: "Найти авторов",
   creatorsStartHere: "Начало для авторов",
   fansTippingStats:
@@ -416,7 +418,7 @@ export default {
   // HEAD
   head: {
     description:
-      "Зрители, отправляйте сообщения и чаевые легко и конфиденциально. Стримеры, сохраняйте почти все свои чаевые, а не отдавайте 30–50 % крупным технокомпаниям.",
+      "Зрители, отправляйте сообщения и чаевые легко и конфиденциально. Стримеры, сохраняйте свои чаевые, а не теряйте 30–50 % в пользу крупных технокомпаний.",
     title: "Сообщения и чаевые с Monero",
     XMRChatTip: "XMRChat — чаевые для {path} через Monero",
     tip: "Оставить чаевые {path}",
@@ -604,4 +606,93 @@ export default {
     guide3: '3. Разверните "Подробная информация"',
     copyViewKey: 'Скопируйте "View Key"',
   },
+
+  // PATRON
+  patronLoginTitle: "Вход для патронов",
+  patronLoginDes:
+    "Войдите с помощью фразы восстановления, которую вы сохранили, когда стали патроном.",
+  recoveryKey: "Ключ восстановления",
+  savedRecoveryKey: "Сохранённый ключ восстановления",
+  recoverySavedBrowser: "Ключ восстановления сохранён в этом браузере.",
+  noSavedKeyBrowser: "В этом браузере нет сохранённого ключа.",
+  recoveryPhrase: "Фраза восстановления",
+  patronAccountTitle: "Аккаунт патрона",
+  patronAccountDes:
+    "Просматривайте свои членства на разных страницах и контактные данные.",
+  memberships: "Членства",
+  joinedPagesAsPatron: "Все страницы, к которым вы присоединились как патрон.",
+  patronNameMember: "Имя патрона: {memberName}",
+  renewMembership: "Продлить членство",
+  contacts: "Контакты",
+  receivePatronRenewalReminder:
+    "Получать напоминание о продлении за 24 часа до окончания срока.",
+  emailOptional: "Эл. почта (необязательно)",
+  signalOptional: "Signal (необязательно)",
+  updateContacts: "Обновить контакты",
+  myPatronAccount: "Мой аккаунт патрона",
+  extendOrUpdatePatron:
+    "Спасибо, что вы патрон {pageName}! Ниже вы можете продлить членство или изменить своё имя патрона.",
+  chooseMembershipLevelAndPatron:
+    "Станьте патроном {pageName}! Выберите уровень членства и своё имя патрона. Как патрон, вы получите:",
+  beingPatronEnjoyList: {
+    item1:
+      "Уникальное имя — пока ваше членство активно, только вы сможете отправлять xmrchats под выбранным именем",
+    item2: "xmrchats патронов отмечены значком звезды",
+    item3: "Возможность ставить лайки xmrchats",
+  },
+  loggedInAsPatron: "Вы вошли как патрон",
+  membershipOnThisPage: "Ваше членство на этой странице",
+  membershipLevels: "Уровни членства",
+  patronName: "Имя патрона",
+  patronNameHelp:
+    "Только буквы, цифры и пробелы. Это имя остаётся зарезервированным за вами, пока ваше членство активно, и ещё 30 дней после его окончания.",
+  receiveRenewalBeforeExpiration:
+    "Получать напоминание о продлении за 24 часа до окончания срока.",
+  failedToStartMembership: "Не удалось оформить членство",
+  becomePatron: "Стать патроном",
+  patronLogin: "Вход для патронов",
+  failedToUpdateName: "Не удалось обновить имя",
+  updateName: "Обновить имя",
+  activeMembers: "Активные участники",
+  showRecoveryKey: "Показать ключ восстановления",
+  savePatronRecoveryKeyTitle: "Сохраните ключ восстановления патрона",
+  savePatronRecoveryKeyDes:
+    "Пожалуйста, сохраните этот ключ восстановления. Он понадобится вам, чтобы продлить членство или управлять аккаунтом патрона. XMRChat не хранит ваш ключ восстановления.",
+  ISavedRecoveryKey: "Я сохранил(а) ключ восстановления",
+  membershipPayment: "Членство:",
+  namePayment: "Имя:",
+  streamerPatronsTitle: "Патроны",
+  streamerPatronsDes:
+    "Патроны — это ваши поклонники, которые платят за членство. Вы можете поощрять фанатов становиться участниками, отмечая патронов во время шоу. Также у патронов есть такие привилегии:",
+  patronPerksList: {
+    item1:
+      "Уникальное имя — имена, выбранные патронами, могут использовать только они, остальным запрещено использовать имена активных участников",
+    item2: "xmrchats патронов отмечены значком звезды",
+    item3: "Возможность ставить лайки xmrchats",
+  },
+  price: "Цена",
+  duration: "Срок",
+  deleteMembershipLevelTitle: "Удалить уровень членства",
+  deleteMembershipLevelText:
+    "Вы уверены, что хотите удалить этот уровень членства? Текущие патроны сохранят своё членство.",
+  createMembershipLevel: "Создать уровень членства",
+  createNewMembershipLevel: "Создать новый уровень членства",
+  editMembershipLevelTitle: "Редактировать уровень членства",
+  editMembershipLevelDes: "Редактировать данные уровня членства",
+  maxLevels: "( Не более 5 уровней )",
+  membershipLevel: "Уровень членства",
+  activeMemberships: "Активные членства",
+  expiredMemberships: "Истёкшие членства",
+  durationDays: "Срок (дней)",
+  deleteMessageTitle: "Удалить сообщение",
+  deleteMessageDes: "Вы уверены, что хотите удалить это сообщение?",
+  message: "Сообщение",
+  sendAt: "Отправить в",
+  status: "Статус",
+  levels: "Уровни",
+  messagesTitle: "Сообщения",
+  messagesDes:
+    "Патроны, зарегистрировавшиеся через SimpleX, Signal или электронную почту, получат ваше сообщение.",
+  leaveEmptyToSendNow: "Оставьте пустым, чтобы отправить сейчас",
+  previousMessages: "Предыдущие сообщения",
 };
