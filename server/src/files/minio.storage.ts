@@ -32,6 +32,7 @@ export class MinioStorage {
       const config = FILE_CONFIGS[fileType as FileType];
       const bucket = config.bucket;
       const generateThumbnail = config.generateThumbnail;
+      const generateCompressed = config.generateCompressed;
 
       const stream = file.stream;
       const buffer = await this.streamToBuffer(stream);
@@ -52,6 +53,11 @@ export class MinioStorage {
         );
       }
 
+      let compressed: string | undefined;
+      if (generateCompressed) {
+        compressed = await this.filesService.createCompressedImage(buffer, name);
+      }
+
       const info: CreateFileDto = {
         filename: name,
         originalName: file.originalname,
@@ -64,6 +70,7 @@ export class MinioStorage {
               isThumbnail: true,
             })
           : undefined,
+        compressed,
       };
 
       cb(null, info);
@@ -82,6 +89,12 @@ export class MinioStorage {
       await this.minioService.removeFile(
         MinioBucket.THUMBNAILS,
         `thumbnail-${file.filename}`,
+      );
+    }
+    if (config.generateCompressed) {
+      await this.minioService.removeFile(
+        MinioBucket.COMPRESSED,
+        `compressed-${file.filename}`,
       );
     }
 

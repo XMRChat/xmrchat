@@ -198,6 +198,7 @@ export interface UploadedFile {
   type: UploadedFile;
   url: string;
   thumbnail?: string;
+  compressed?: string;
   id: number;
 }
 

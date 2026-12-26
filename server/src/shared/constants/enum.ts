@@ -13,6 +13,7 @@ export enum MinioBucket {
   MEDIA = 'media',
   IMAGES = 'images',
   THUMBNAILS = 'thumbnails',
+  COMPRESSED = 'compressed',
 }
 
 export enum PageSettingCategory {

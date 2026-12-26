@@ -2,12 +2,16 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { FileType, MinioBucket } from 'src/shared/constants/enum';
 import { File as FileEntity } from './file.entity';
-import { Repository } from 'typeorm';
+import { In, Repository } from 'typeorm';
 import { ConfigService } from '@nestjs/config';
 import { Page } from 'src/pages/page.entity';
 import { MinioService } from './minio.service';
 import sharp from 'sharp';
 import { CreateFileDto } from './dtos/create-file.dto';
+import {
+  COMPRESSED_IMAGE_MAX_SIZE,
+  COMPRESSED_IMAGE_QUALITY,
+} from 'src/shared/constants/files';
 
 @Injectable()
 export class FilesService {
@@ -29,6 +33,7 @@ export class FilesService {
     type: FileType;
     url?: string;
     thumbnail?: string;
+    compressed?: string;
   }) {
     const entity = this.repo.create(payload);
 
@@ -39,14 +44,55 @@ export class FilesService {
     name: string;
     bucket: MinioBucket;
     isThumbnail?: boolean;
+    isCompressed?: boolean;
   }) {
-    const bucket = params.isThumbnail ? MinioBucket.THUMBNAILS : params.bucket;
-    const name = params.isThumbnail ? `thumbnail-${params.name}` : params.name;
-    return `/${bucket}/${name}`;
+    if (params.isThumbnail) {
+      return `/${MinioBucket.THUMBNAILS}/thumbnail-${params.name}`;
+    }
+
+    if (params.isCompressed) {
+      return `/${MinioBucket.COMPRESSED}/compressed-${params.name}`;
+    }
+
+    return `/${params.bucket}/${params.name}`;
   }
 
   getImageUrl(name: string, { isThumbnail } = { isThumbnail: false }) {
     return isThumbnail ? `/thumbnails/${name}` : `/images/${name}`;
+  }
+
+  async compressImage(buffer: Buffer) {
+    const image = sharp(buffer)
+      .rotate()
+      .resize(COMPRESSED_IMAGE_MAX_SIZE, COMPRESSED_IMAGE_MAX_SIZE, {
+        fit: 'inside',
+        withoutEnlargement: true,
+      });
+
+    const { format } = await sharp(buffer).metadata();
+
+    if (format === 'png') {
+      return image.png({ compressionLevel: 9 }).toBuffer();
+    }
+
+    return image.jpeg({ quality: COMPRESSED_IMAGE_QUALITY }).toBuffer();
+  }
+
+  async createCompressedImage(buffer: Buffer, filename: string) {
+    const compressedBuffer = await this.compressImage(buffer);
+    const compressedFilename = `compressed-${filename}`;
+
+    await this.minioService.uploadFile(
+      compressedBuffer,
+      MinioBucket.COMPRESSED,
+      compressedFilename,
+    );
+
+    return this.getFileUrl({
+      name: filename,
+      bucket: MinioBucket.COMPRESSED,
+      isCompressed: true,
+    });
   }
 
   async generateThumbnailsForCurrentLogos() {
@@ -75,6 +121,30 @@ export class FilesService {
       await this.repo.save(f);
 
       console.log('Saved file', f.filename);
+    }
+  }
+
+  async generateCompressedForExistingImages() {
+    const files = await this.repo.find({
+      where: {
+        type: In([FileType.PAGE_LOGO, FileType.PAGE_BANNER]),
+      },
+    });
+
+    for (const file of files) {
+      if (file.compressed) continue;
+
+      try {
+        const buffer = await this.minioService.getFile('images', file.filename);
+        file.compressed = await this.createCompressedImage(
+          buffer as Buffer,
+          file.filename,
+        );
+        await this.repo.save(file);
+        console.log('Saved compressed image', file.filename);
+      } catch (error) {
+        console.log('Failed to compress image', file.filename, error);
+      }
     }
   }
 }
