@@ -80,6 +80,11 @@ export class FilesService {
 
   async createCompressedImage(buffer: Buffer, filename: string) {
     const compressedBuffer = await this.compressImage(buffer);
+
+    if (compressedBuffer.length >= buffer.length) {
+      return undefined;
+    }
+
     const compressedFilename = `compressed-${filename}`;
 
     await this.minioService.uploadFile(
@@ -136,10 +141,20 @@ export class FilesService {
 
       try {
         const buffer = await this.minioService.getFile('images', file.filename);
-        file.compressed = await this.createCompressedImage(
+        const compressed = await this.createCompressedImage(
           buffer as Buffer,
           file.filename,
         );
+
+        if (!compressed) {
+          console.log(
+            'Skipped compressed image, original is smaller',
+            file.filename,
+          );
+          continue;
+        }
+
+        file.compressed = compressed;
         await this.repo.save(file);
         console.log('Saved compressed image', file.filename);
       } catch (error) {
