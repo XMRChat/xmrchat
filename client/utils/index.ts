@@ -76,6 +76,22 @@ export const arrayToObject = <T extends Record<K, any>, K extends keyof T>(
   );
 };
 
+/**
+ * Converts an XNO amount to raw (1 XNO = 10^30 raw) without floating point
+ * rounding. Returns undefined for anything that is not a positive decimal.
+ */
+export const xnoToRaw = (amount: Numberic): string | undefined => {
+  const text = typeof amount === "number" ? String(amount) : amount.trim();
+  // Also accepts the exponent form JavaScript prints for small numbers (1e-7)
+  const match = /^(\d+)(?:\.(\d+))?(?:e([+-]?\d+))?$/i.exec(text);
+  if (!match) return undefined;
+  const digits = match[1] + (match[2] || "");
+  const point = match[1].length + Number(match[3] || 0) + 30;
+  if (point <= 0) return undefined;
+  const raw = BigInt(digits.padEnd(point, "0").slice(0, point) || "0");
+  return raw > 0n ? raw.toString() : undefined;
+};
+
 export const generateWalletLink = (data: {
   ticker: string;
   address?: string;
@@ -96,6 +112,12 @@ export const generateWalletLink = (data: {
 
   if (data.ticker === "bch")
     return `bitcoincash:${data.address}?amount=${data.amount}`;
+
+  if (data.ticker === "xno") {
+    // Nano wallets read the amount in raw (1 XNO = 10^30 raw)
+    const raw = xnoToRaw(data.amount);
+    return raw ? `nano:${data.address}?amount=${raw}` : undefined;
+  }
 
   if (data.ticker === "usdt")
     return `usdt:${data.address}?amount=${data.amount}`;
