@@ -22,6 +22,7 @@ import { TwitchModule } from 'src/integrations/twitch/twitch.module';
 import { LiveStreamsModule } from 'src/live-streams/live-streams.module';
 import { CliUtilityService } from 'nest-commander';
 import { LinkVerificationsModule } from 'src/link-verifications/link-verifications.module';
+import { FilesModule } from 'src/files/files.module';
 
 @Module({
   providers: [
@@ -44,7 +45,8 @@ import { LinkVerificationsModule } from 'src/link-verifications/link-verificatio
     TypeOrmModule.forFeature([Page, Tip, Payment, User, File]),
     TwitchModule,
     LiveStreamsModule,
-    LinkVerificationsModule
+    LinkVerificationsModule,
+    FilesModule,
   ],
 })
 export class CommanderModule { }

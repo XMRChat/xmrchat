@@ -17,5 +17,8 @@ export class FileDto {
   thumbnail: string;
 
   @Expose()
+  compressed: string;
+
+  @Expose()
   createdAt: Date;
 }

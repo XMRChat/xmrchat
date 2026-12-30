@@ -18,4 +18,8 @@ export class CreateFileDto {
   @IsOptional()
   @IsString()
   thumbnail?: string;
+
+  @IsOptional()
+  @IsString()
+  compressed?: string;
 }

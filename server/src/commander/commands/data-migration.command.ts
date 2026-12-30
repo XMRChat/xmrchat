@@ -1,6 +1,7 @@
 import { Logger } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Command, CommandRunner, Option } from 'nest-commander';
+import { FilesService } from 'src/files/files.service';
 import { Page } from 'src/pages/page.entity';
 import { Tip } from 'src/tips/tip.entity';
 import { Repository } from 'typeorm';
@@ -15,6 +16,7 @@ export class DataMigrationCommand extends CommandRunner {
   constructor(
     @InjectRepository(Page) private readonly pagesRepo: Repository<Page>,
     @InjectRepository(Tip) private readonly tipsRepo: Repository<Tip>,
+    private readonly filesService: FilesService,
   ) {
     super();
   }
@@ -35,6 +37,12 @@ export class DataMigrationCommand extends CommandRunner {
     if (options.migration === 'add-expires-at-to-tips') {
       await this.addExpiresAtToTips();
       this.logger.log('Added expiresAt to tips');
+      return;
+    }
+
+    if (options.migration === 'generate-compressed-images') {
+      await this.filesService.generateCompressedForExistingImages();
+      this.logger.log('Generated compressed images');
       return;
     }
 

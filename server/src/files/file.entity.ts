@@ -29,6 +29,9 @@ export class File {
   @Column({ nullable: true })
   thumbnail: string;
 
+  @Column({ nullable: true })
+  compressed: string;
+
   @CreateDateColumn({ type: 'timestamptz' })
   createdAt: Date;
 }
